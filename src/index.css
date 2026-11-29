@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* ClearCall design tokens */
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu",
+    "Noto Sans Bengali", "Noto Sans Kannada", "Noto Sans Malayalam", system-ui, sans-serif;
+
+  --color-canvas: #f7f8f6;
+  --color-surface: #ffffff;
+  --color-ink: #162b3b;
+  --color-ink-soft: #4a5d6b;
+  --color-line: #e3e7e3;
+  --color-teal: #0b625b;
+  --color-teal-dark: #084a45;
+  --color-teal-soft: #e5f1ef;
+  --color-amber-soft: #fdf3dc;
+  --color-amber-line: #f0d58e;
+  --color-amber-ink: #7a4b00;
+  --color-danger-soft: #fdeceb;
+  --color-danger-line: #f3b9b4;
+  --color-danger-ink: #8f1d17;
+
+  --shadow-card: 0 1px 2px rgb(22 43 59 / 0.04), 0 4px 16px rgb(22 43 59 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(22 43 59 / 0.06), 0 12px 32px rgb(22 43 59 / 0.1);
+}
+
+/* Text size preference scales everything that uses rem */
+html { font-size: 112.5%; } /* 18px body */
+html[data-size="large"] { font-size: 125%; } /* 20px */
+html[data-size="xl"] { font-size: 140%; } /* ~22.4px */
+
+body {
+  /* Keep content clear of Android system bars (Capacitor SystemBars injects these). */
+  padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0)) var(--safe-area-inset-right, env(safe-area-inset-right, 0))
+    var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0)) var(--safe-area-inset-left, env(safe-area-inset-left, 0));
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* On narrow screens at Extra Large text, pinned action bars would cover the warning,
+   so they flow at the end of the content instead. */
+@media (max-width: 30rem) {
+  html[data-size="xl"] .cc-actions { position: static; }
+}
+
+@keyframes cc-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.cc-enter { animation: cc-fade-up 0.35s ease-out both; }
+
+@keyframes cc-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.cc-bar { animation: cc-bar 1s ease-in-out infinite; transform-origin: center; }
+
+@keyframes cc-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.cc-pulse { animation: cc-pulse 2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

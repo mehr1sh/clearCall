@@ -1,0 +1,11 @@
+services:
+  clearcall:
+    build: .
+    image: clearcall-web
+    ports:
+      - "3000:3000"
+    # Optional settings; the app runs without a .env file.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

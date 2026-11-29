@@ -1,0 +1,9 @@
+node_modules
+dist
+android
+assets
+.gradle-cache
+.git
+.env
+*.log
+coverage
