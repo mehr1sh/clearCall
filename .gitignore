@@ -35,6 +35,7 @@ models/
 datasets/*
 !datasets/manifest.json
 !datasets/README.md
+!datasets/legit-scripts.json
 tmp/
 .sessions/
 *.wav

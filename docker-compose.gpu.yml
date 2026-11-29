@@ -1,0 +1,18 @@
+# GPU override for the model service. Requires the NVIDIA Container Toolkit.
+# docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+services:
+  ml:
+    build:
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cu128
+    image: clearcall-ml-gpu
+    environment:
+      ASR_DEVICE: cuda
+      YAMA_DEVICE: auto
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

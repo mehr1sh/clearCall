@@ -7,3 +7,11 @@ assets
 .env
 *.log
 coverage
+models
+datasets
+.venv
+.cache
+tmp
+__pycache__
+*.wav
+*.mp3

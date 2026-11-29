@@ -1,0 +1,13 @@
+torch>=2.5
+torchaudio>=2.5
+transformers>=4.46
+huggingface_hub>=0.26
+sentencepiece
+soundfile
+numpy
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart
+thx01
+pytest
+httpx

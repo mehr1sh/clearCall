@@ -67,7 +67,7 @@ export function Screen({
   title, onBack, backLabel, right, children, footer,
 }: { title?: string; onBack?: () => void; backLabel?: string; right?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
+    <div className="mx-auto flex min-h-[var(--app-h)] w-full max-w-xl flex-col">
       <header className="flex min-h-16 items-center gap-2 px-4 pt-3 sm:px-6">
         {onBack ? <IconButton icon={ArrowLeft} label={backLabel ?? 'Back'} onClick={onBack} className="-ml-2" /> : <Logo />}
         {title && <h1 className="min-w-0 flex-1 text-xl font-bold leading-tight [overflow-wrap:break-word]">{title}</h1>}

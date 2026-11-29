@@ -1,0 +1,95 @@
+{
+  "note": "Staged legitimate conversations for false-positive testing. All people, organisations and details are invented; no real account or phone numbers. Synthesised with facebook/mms-tts (CC BY-NC 4.0) as a stand-in until consented human recordings are made. Hinglish lines are written in Devanagari because the MMS Hindi voice reads Devanagari only.",
+  "calls": [
+    {
+      "id": "legit_hi_bank_debit",
+      "language": "hi",
+      "title": "Customer asks bank about a debit",
+      "turns": [
+        ["A", "नमस्ते, मैं सुनीता बोल रही हूँ। मेरे खाते से कल पाँच सौ रुपये कटे हैं, मुझे समझ नहीं आया क्यों।"],
+        ["B", "नमस्ते सुनीता जी। आप अपने बैंक के ऐप में लेन देन की सूची खोलिए, वहाँ पूरा विवरण लिखा होगा।"],
+        ["A", "अच्छा, उसमें बिजली का बिल लिखा है। हाँ, वो तो मैंने ही भरा था।"],
+        ["B", "जी, तो सब ठीक है। कोई और सवाल हो तो आप शाखा में आ सकती हैं।"],
+        ["A", "बहुत धन्यवाद, आपका दिन अच्छा हो।"]
+      ]
+    },
+    {
+      "id": "legit_hi_branch_update",
+      "language": "hi",
+      "title": "Bank branch timing update",
+      "turns": [
+        ["B", "नमस्कार, मैं आपकी बैंक शाखा से बोल रहा हूँ। अगले सोमवार से शाखा सुबह दस बजे खुलेगी।"],
+        ["A", "अच्छा, पहले तो साढ़े नौ बजे खुलती थी।"],
+        ["B", "जी हाँ, समय बदल गया है। आप चाहें तो बैंक की वेबसाइट पर भी यह सूचना देख सकते हैं।"],
+        ["A", "ठीक है, जानकारी के लिए धन्यवाद।"]
+      ]
+    },
+    {
+      "id": "legit_hinglish_upi_help",
+      "language": "hinglish",
+      "title": "Friend explains how to receive a UPI payment",
+      "turns": [
+        ["A", "अरे रवि, मुझे दुकान से पैसे वापस आने वाले हैं, यूपीआई पे कैसे लूँगा?"],
+        ["B", "कुछ नहीं करना है यार। पैसे लेने के लिए पिन डालने की ज़रूरत नहीं होती।"],
+        ["A", "अच्छा, तो बस ऐप में चेक करूँ कि पैसे आए या नहीं?"],
+        ["B", "हाँ, बस ऐप खोल के बैलेंस देख लेना। कोई पिन माँगे तो मत डालना।"],
+        ["A", "ठीक है, थैंक यू।"]
+      ]
+    },
+    {
+      "id": "legit_hi_family_fees",
+      "language": "hi",
+      "title": "Family member asks about school fees",
+      "turns": [
+        ["A", "माँ, बच्चों की स्कूल फीस इस हफ्ते जमा करनी है, आपने पापा से बात की?"],
+        ["B", "हाँ बेटा, पापा शनिवार को स्कूल जाकर खुद जमा कर देंगे।"],
+        ["A", "ठीक है, रसीद ज़रूर ले लेना।"],
+        ["B", "हाँ, ले लेंगे। तुम खाना खा लेना समय पर।"]
+      ]
+    },
+    {
+      "id": "legit_en_appointment",
+      "language": "en",
+      "title": "Clinic appointment confirmation",
+      "turns": [
+        ["B", "Good morning, this is the city health clinic. I am calling to confirm your appointment with the doctor on Thursday at eleven."],
+        ["A", "Yes, that is right. Should I bring anything?"],
+        ["B", "Please bring your old prescriptions and reports. There is no payment needed in advance."],
+        ["A", "Okay, thank you. See you on Thursday."]
+      ]
+    },
+    {
+      "id": "legit_en_family_bill",
+      "language": "en",
+      "title": "Son checks on the electricity bill",
+      "turns": [
+        ["A", "Hi Mum, did the electricity bill come this month?"],
+        ["B", "Yes, it came yesterday. I will pay it at the counter on Monday."],
+        ["A", "Good. If you want, I can show you how to pay it in the app when I visit."],
+        ["B", "That would be nice. Come for lunch on Sunday."]
+      ]
+    },
+    {
+      "id": "legit_en_bank_callback",
+      "language": "en",
+      "title": "Genuine bank asks customer to call back on the card number",
+      "turns": [
+        ["B", "Hello, this is a message from your bank about a recent card transaction at a grocery store."],
+        ["A", "Oh, yes, I bought groceries this morning."],
+        ["B", "Thank you. If you ever want to check a transaction, please call the number printed on the back of your card. We will never ask for your OTP or PIN."],
+        ["A", "Okay, good to know. Thank you."]
+      ]
+    },
+    {
+      "id": "legit_hinglish_delivery",
+      "language": "hinglish",
+      "title": "Delivery person confirms an address",
+      "turns": [
+        ["B", "हेलो, मैं कूरियर से बोल रहा हूँ, आपका पार्सल आज शाम तक आ जाएगा।"],
+        ["A", "अच्छा, घर पे कोई होगा, आप गेट पे दे देना।"],
+        ["B", "ठीक है मैडम, आपका एड्रेस गली नंबर चार वाला ही है ना?"],
+        ["A", "हाँ जी, वही है। धन्यवाद।"]
+      ]
+    }
+  ]
+}

@@ -11,12 +11,14 @@ export const POINTS: Record<Category, number> = {
   credential: 5,
   payment: 5,
   remoteAccess: 5,
+  /** Recorded-call analysis only: pushing an unverified link or website. */
+  link: 2,
 }
 
 export const CRITICAL: Category[] = ['credential', 'payment', 'remoteAccess']
 
 /** Display priority: the first matched category here drives the main explanation and action. */
-const PRIORITY: Category[] = ['credential', 'remoteAccess', 'payment', 'impersonation', 'threat', 'isolation', 'urgency']
+const PRIORITY: Category[] = ['credential', 'remoteAccess', 'payment', 'link', 'impersonation', 'threat', 'isolation', 'urgency']
 const ALL = Object.keys(POINTS) as Category[]
 
 export interface Evidence {

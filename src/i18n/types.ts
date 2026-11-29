@@ -4,7 +4,7 @@ export type Lang = 'en' | 'hi' | 'ta' | 'te' | 'bn' | 'mr' | 'kn' | 'ml'
 export type ScenarioId = 'police' | 'upi' | 'kyc'
 
 /** Scam behaviour categories used by the detection engine. */
-export type Category = 'impersonation' | 'threat' | 'urgency' | 'isolation' | 'credential' | 'payment' | 'remoteAccess'
+export type Category = 'impersonation' | 'threat' | 'urgency' | 'isolation' | 'credential' | 'payment' | 'remoteAccess' | 'link'
 
 /** Voice commands understood by ClearCall. */
 export type Command = 'repeat' | 'explain' | 'what' | 'stop' | 'start' | 'police' | 'upi' | 'kyc'

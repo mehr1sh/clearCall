@@ -75,7 +75,7 @@ export function Session({ scenario, onStop, onFlagged }: {
   const progress = Math.min(1, (analysed + (phase === 'analysing' && analysed <= idx ? 0.5 : 0)) / lines.length)
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-xl flex-col">
+    <div className="mx-auto flex h-[var(--app-h)] w-full max-w-xl flex-col">
       <header className="px-4 pt-4 sm:px-6">
         <div className="flex items-center gap-3 rounded-3xl bg-ink p-4 text-white shadow-lift">
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/10">

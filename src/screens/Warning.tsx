@@ -58,7 +58,7 @@ export function Warning({ scenario, lastLine, onStop, onChangeLanguage }: {
     : { box: 'border-amber-line bg-amber-soft', ink: 'text-amber-ink', badge: 'bg-amber-ink', Icon: AlertTriangle }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
+    <div className="mx-auto flex min-h-[var(--app-h)] w-full max-w-xl flex-col">
       <main className="cc-enter flex flex-1 flex-col gap-5 px-4 py-5 sm:px-6" aria-labelledby="warn-title">
         <section role="alert" className={`rounded-3xl border-2 p-5 sm:p-6 ${tone.box}`}>
           <div className="flex flex-wrap items-center gap-3">

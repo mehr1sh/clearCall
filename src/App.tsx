@@ -13,6 +13,12 @@ import { Scenarios } from './screens/Scenarios'
 import { Session } from './screens/Session'
 import { Warning } from './screens/Warning'
 import { Settings } from './screens/Settings'
+import { AudioSelect, type AnalysisSource } from './screens/AudioSelect'
+import { Processing, type OpenSession } from './screens/Processing'
+import { RecordedSession } from './screens/RecordedSession'
+import type { SampleInfo } from './analysis/types'
+import { api } from './lib/api'
+import type { Lang } from './i18n/types'
 
 export type Route =
   | { name: 'setup' }
@@ -21,6 +27,9 @@ export type Route =
   | { name: 'session'; id: ScenarioId; run: number }
   | { name: 'warning'; id: ScenarioId; lastLine: number }
   | { name: 'settings' }
+  | { name: 'import'; sample?: SampleInfo }
+  | { name: 'processing'; source: AnalysisSource; language: Lang | null; run: number }
+  | { name: 'recording'; session: OpenSession }
 
 function Router() {
   const { prefs, t } = usePrefs()
@@ -47,6 +56,17 @@ function Router() {
     setToast(t('sessionEnded'))
   }, [resetTo, t])
 
+  /** Ends a recorded-call session. The backend has already deleted its audio and transcript. */
+  const endRecording = useCallback((cleared: boolean) => {
+    stopSpeaking()
+    resetTo({ name: 'home' })
+    setToast(cleared ? t('sessionCleared') : t('sessionEnded'))
+  }, [resetTo, t])
+
+  const onAnalysed = useCallback((session: OpenSession) => {
+    setStack((s) => [...s.filter((r) => r.name !== 'processing' && r.name !== 'import'), { name: 'recording', session }])
+  }, [])
+
   const onFlagged = useCallback((lastLine: number) => {
     setStack((s) => {
       const top = s[s.length - 1]
@@ -65,6 +85,7 @@ function Router() {
         if (runBackHandlers()) return
         const r = routeRef.current
         if (r.name === 'session' || r.name === 'warning') endSession()
+        else if (r.name === 'recording') endRecording(false)
         else if (stackLen.current > 1) pop()
         else CapApp.exitApp()
       }),
@@ -72,7 +93,7 @@ function Router() {
       CapApp.addListener('pause', () => { stopSpeaking(); stopCommandRecognition() }),
     ]
     return () => { subs.forEach((p) => p.then((s) => s.remove())) }
-  }, [endSession, pop])
+  }, [endSession, endRecording, pop])
 
   const scenario = 'id' in route ? SCENARIOS.find((s) => s.id === route.id)! : null
   const toSettings = () => push({ name: 'settings' })
@@ -82,18 +103,37 @@ function Router() {
       {route.name === 'setup' && <Setup onDone={() => resetTo({ name: 'home' })} />}
       {route.name === 'home' && <Home onStart={() => push({ name: 'scenarios' })} onSettings={toSettings} />}
       {route.name === 'scenarios' && (
-        <Scenarios onBack={pop} onPick={(id) => push({ name: 'session', id, run: Date.now() })} onChangeLanguage={toSettings} />
+        <Scenarios
+          onBack={pop}
+          onPick={(id) => push({ name: 'session', id, run: Date.now() })}
+          onChangeLanguage={toSettings}
+          onSample={(sample) => push({ name: 'import', sample })}
+          onImport={() => push({ name: 'import' })}
+        />
       )}
       {route.name === 'session' && scenario && <Session key={route.run} scenario={scenario} onStop={endSession} onFlagged={onFlagged} />}
       {route.name === 'warning' && scenario && (
         <Warning scenario={scenario} lastLine={route.lastLine} onStop={endSession} onChangeLanguage={toSettings} />
+      )}
+      {route.name === 'import' && (
+        <AudioSelect sample={route.sample} onBack={pop} onAnalyse={(source, language) => push({ name: 'processing', source, language, run: Date.now() })} />
+      )}
+      {route.name === 'processing' && (
+        <Processing key={route.run} source={route.source} language={route.language} onDone={onAnalysed} onCancel={pop} />
+      )}
+      {route.name === 'recording' && (
+        <RecordedSession key={route.session.id} session={route.session} onEnd={endRecording} onChangeLanguage={toSettings} />
       )}
       {route.name === 'settings' && (
         <Settings
           onBack={pop}
           onResetAll={() => resetTo({ name: 'setup' })}
           // Drop any session or warning state still held in navigation history.
-          onClearTemp={() => setStack((s) => s.filter((r) => r.name !== 'session' && r.name !== 'warning'))}
+          onClearTemp={() => setStack((s) => {
+            // Recorded sessions also hold audio on the backend: delete it there too.
+            for (const r of s) if (r.name === 'recording') void api.remove(r.session.id, r.session.token)
+            return s.filter((r) => !['session', 'warning', 'processing', 'recording'].includes(r.name))
+          })}
         />
       )}
 

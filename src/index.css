@@ -24,6 +24,9 @@
   --shadow-lift: 0 2px 4px rgb(22 43 59 / 0.06), 0 12px 32px rgb(22 43 59 / 0.1);
 }
 
+/* Height of the app viewport: the phone screen, or the phone frame on desktop. */
+:root { --app-h: 100dvh; }
+
 /* Text size preference scales everything that uses rem */
 html { font-size: 112.5%; } /* 18px body */
 html[data-size="large"] { font-size: 125%; } /* 20px */
@@ -51,6 +54,28 @@ body {
 @media (max-width: 30rem) {
   html[data-size="xl"] .cc-actions { position: static; }
 }
+
+/* Desktop demo: the app runs in a 390 x 844 iframe inside a phone frame (real phone viewport). */
+html[data-framed] body { padding: 0; background: #e9ece8; }
+.cc-desktop { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 2rem; padding: 16px; }
+.cc-phone {
+  flex: none;
+  border-radius: 56px;
+  background: #101b24;
+  box-shadow: 0 30px 80px rgb(22 43 59 / 0.28), inset 0 0 0 2px #2a3a47;
+  transform-origin: center;
+}
+.cc-screen { display: block; border: 0; border-radius: 42px; background: var(--color-canvas); }
+.cc-demo-panel {
+  width: 17rem;
+  font-size: 16px;
+  border-radius: 24px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+@media (max-width: 1100px) { .cc-demo-panel { display: none; } }
 
 @keyframes cc-fade-up {
   from { opacity: 0; transform: translateY(8px); }

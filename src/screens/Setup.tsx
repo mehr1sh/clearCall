@@ -22,7 +22,7 @@ export function Setup({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
+    <div className="mx-auto flex min-h-[var(--app-h)] w-full max-w-xl flex-col">
       <header className="flex items-center justify-between px-4 pt-5 sm:px-6">
         <Logo />
         <span className="text-sm font-medium text-ink-soft">{t('stepOf', { n: step, total: TOTAL })}</span>

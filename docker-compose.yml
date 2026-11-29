@@ -1,10 +1,45 @@
+# ClearCall: web (3000) → api (8787) → ml (8001). Only port 3000 is published.
+# CPU:  docker compose up --build
+# GPU:  docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build  (NVIDIA Container Toolkit)
+# Models must be downloaded first into ./models (scripts/download_models.sh).
 services:
-  clearcall:
+  web:
     build: .
     image: clearcall-web
     ports:
       - "3000:3000"
-    # Optional settings; the app runs without a .env file.
+    depends_on: [api]
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: clearcall-api
+    environment:
+      ML_URL: http://ml:8001
+      SAMPLES_MANIFEST: /data/manifest.json
+      SAMPLES_ROOT: /data
+    volumes:
+      - ./datasets:/data:ro
+    tmpfs:
+      - /tmp
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  ml:
+    build:
+      context: .
+      dockerfile: docker/ml.Dockerfile
+    image: clearcall-ml
+    volumes:
+      - ./models:/models:ro
+    environment:
+      PRELOAD: "1"
+      ASR_DEVICE: cpu
+      YAMA_DEVICE: cpu
     env_file:
       - path: .env
         required: false
