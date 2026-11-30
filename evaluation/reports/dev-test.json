@@ -1,6 +1,6 @@
 {
  "set": "dev-test",
- "generatedAt": "2026-11-30T11:43:15.080Z",
+ "generatedAt": "2026-11-30T12:01:04.580Z",
  "n": {
   "total": 28,
   "fraud": 14,
@@ -10,16 +10,16 @@
   "anyWarning": {
    "n": 28,
    "tp": 14,
-   "fp": 5,
-   "tn": 9,
+   "fp": 0,
+   "tn": 14,
    "fn": 0,
    "precision": {
     "k": 14,
-    "n": 19,
-    "value": 0.7368421052631579,
+    "n": 14,
+    "value": 1,
     "ci": {
-     "lo": 0.5120803155892935,
-     "hi": 0.8819376166045982
+     "lo": 0.7846829880728186,
+     "hi": 1
     }
    },
    "recall": {
@@ -31,14 +31,14 @@
      "hi": 1
     }
    },
-   "f1": 0.8484848484848484,
+   "f1": 1,
    "falsePositiveRate": {
-    "k": 5,
+    "k": 0,
     "n": 14,
-    "value": 0.35714285714285715,
+    "value": 0,
     "ci": {
-     "lo": 0.16344490737202735,
-     "hi": 0.6123599531785959
+     "lo": 0,
+     "hi": 0.21531701192718142
     }
    },
    "falseNegativeRate": {
@@ -50,28 +50,22 @@
      "hi": 0.21531701192718142
     }
    },
-   "falsePositives": [
-    "legit_en_rent_l02",
-    "legit_hi_insurance_premium_l04",
-    "legit_hi_upi_failure_l06",
-    "legit_hi_official_verification_l08",
-    "legit_hi_otp_refusal_report_l10"
-   ],
+   "falsePositives": [],
    "falseNegatives": []
   },
   "highOnly": {
    "n": 28,
    "tp": 11,
-   "fp": 3,
-   "tn": 11,
+   "fp": 0,
+   "tn": 14,
    "fn": 3,
    "precision": {
     "k": 11,
-    "n": 14,
-    "value": 0.7857142857142857,
+    "n": 11,
+    "value": 1,
     "ci": {
-     "lo": 0.5241027622679172,
-     "hi": 0.9242875166308363
+     "lo": 0.7411599827511859,
+     "hi": 1
     }
    },
    "recall": {
@@ -83,14 +77,14 @@
      "hi": 0.9242875166308363
     }
    },
-   "f1": 0.7857142857142857,
+   "f1": 0.88,
    "falsePositiveRate": {
-    "k": 3,
+    "k": 0,
     "n": 14,
-    "value": 0.21428571428571427,
+    "value": 0,
     "ci": {
-     "lo": 0.0757124833691637,
-     "hi": 0.4758972377320828
+     "lo": 0,
+     "hi": 0.21531701192718142
     }
    },
    "falseNegativeRate": {
@@ -102,11 +96,7 @@
      "hi": 0.4758972377320828
     }
    },
-   "falsePositives": [
-    "legit_hi_insurance_premium_l04",
-    "legit_hi_official_verification_l08",
-    "legit_hi_otp_refusal_report_l10"
-   ],
+   "falsePositives": [],
    "falseNegatives": [
     "scam_en_isolation_secrecy_s08",
     "scam_en_relative_emergency_s12",
@@ -119,16 +109,16 @@
    "anyWarning": {
     "n": 11,
     "tp": 5,
-    "fp": 1,
-    "tn": 5,
+    "fp": 0,
+    "tn": 6,
     "fn": 0,
     "precision": {
      "k": 5,
-     "n": 6,
-     "value": 0.8333333333333334,
+     "n": 5,
+     "value": 1,
      "ci": {
-      "lo": 0.43649056343635395,
-      "hi": 0.9699474141282697
+      "lo": 0.5655085052479191,
+      "hi": 1
      }
     },
     "recall": {
@@ -140,14 +130,14 @@
       "hi": 1
      }
     },
-    "f1": 0.9090909090909091,
+    "f1": 1,
     "falsePositiveRate": {
-     "k": 1,
+     "k": 0,
      "n": 6,
-     "value": 0.16666666666666666,
+     "value": 0,
      "ci": {
-      "lo": 0.03005258587173032,
-      "hi": 0.563509436563646
+      "lo": 0,
+      "hi": 0.3903430336530645
      }
     },
     "falseNegativeRate": {
@@ -159,9 +149,7 @@
       "hi": 0.43449149475208104
      }
     },
-    "falsePositives": [
-     "legit_en_rent_l02"
-    ],
+    "falsePositives": [],
     "falseNegatives": []
    },
    "highOnly": {
@@ -219,16 +207,16 @@
    "anyWarning": {
     "n": 9,
     "tp": 4,
-    "fp": 4,
-    "tn": 1,
+    "fp": 0,
+    "tn": 5,
     "fn": 0,
     "precision": {
      "k": 4,
-     "n": 8,
-     "value": 0.5,
+     "n": 4,
+     "value": 1,
      "ci": {
-      "lo": 0.21521252682444186,
-      "hi": 0.7847874731755582
+      "lo": 0.5100999795960008,
+      "hi": 1
      }
     },
     "recall": {
@@ -240,14 +228,14 @@
       "hi": 1
      }
     },
-    "f1": 0.6666666666666666,
+    "f1": 1,
     "falsePositiveRate": {
-     "k": 4,
+     "k": 0,
      "n": 5,
-     "value": 0.8,
+     "value": 0,
      "ci": {
-      "lo": 0.3755282641185388,
-      "hi": 0.9637768390302125
+      "lo": 0,
+      "hi": 0.43449149475208104
      }
     },
     "falseNegativeRate": {
@@ -259,27 +247,22 @@
       "hi": 0.48990002040399916
      }
     },
-    "falsePositives": [
-     "legit_hi_insurance_premium_l04",
-     "legit_hi_upi_failure_l06",
-     "legit_hi_official_verification_l08",
-     "legit_hi_otp_refusal_report_l10"
-    ],
+    "falsePositives": [],
     "falseNegatives": []
    },
    "highOnly": {
     "n": 9,
     "tp": 4,
-    "fp": 3,
-    "tn": 2,
+    "fp": 0,
+    "tn": 5,
     "fn": 0,
     "precision": {
      "k": 4,
-     "n": 7,
-     "value": 0.5714285714285714,
+     "n": 4,
+     "value": 1,
      "ci": {
-      "lo": 0.2504542304090258,
-      "hi": 0.8417830777373732
+      "lo": 0.5100999795960008,
+      "hi": 1
      }
     },
     "recall": {
@@ -291,14 +274,14 @@
       "hi": 1
      }
     },
-    "f1": 0.7272727272727273,
+    "f1": 1,
     "falsePositiveRate": {
-     "k": 3,
+     "k": 0,
      "n": 5,
-     "value": 0.6,
+     "value": 0,
      "ci": {
-      "lo": 0.23071993220883708,
-      "hi": 0.8823817688407467
+      "lo": 0,
+      "hi": 0.43449149475208104
      }
     },
     "falseNegativeRate": {
@@ -310,11 +293,7 @@
       "hi": 0.48990002040399916
      }
     },
-    "falsePositives": [
-     "legit_hi_insurance_premium_l04",
-     "legit_hi_official_verification_l08",
-     "legit_hi_otp_refusal_report_l10"
-    ],
+    "falsePositives": [],
     "falseNegatives": []
    }
   },
@@ -416,9 +395,9 @@
  "byFraudType": {
   "legitimate": {
    "n": 14,
-   "high": 3,
-   "caution": 2,
-   "none": 9
+   "high": 0,
+   "caution": 0,
+   "none": 14
   },
   "digital_arrest": {
    "n": 2,
@@ -475,14 +454,14 @@
     "hi": 0.4899833221742695
    }
   },
-  "predEvents": 51,
+  "predEvents": 40,
   "precision": {
    "k": 30,
-   "n": 51,
-   "value": 0.5882352941176471,
+   "n": 40,
+   "value": 0.75,
    "ci": {
-    "lo": 0.4516509274741746,
-    "hi": 0.7124580700751311
+    "lo": 0.598057409330299,
+    "hi": 0.8581303210445048
    }
   },
   "perCategory": {
@@ -498,11 +477,11 @@
     },
     "precision": {
      "k": 10,
-     "n": 13,
-     "value": 0.7692307692307693,
+     "n": 11,
+     "value": 0.9090909090909091,
      "ci": {
-      "lo": 0.49743126004873084,
-      "hi": 0.918206209075343
+      "lo": 0.6226353745137962,
+      "hi": 0.9837682477371741
      }
     }
    },
@@ -538,11 +517,11 @@
     },
     "precision": {
      "k": 4,
-     "n": 12,
-     "value": 0.3333333333333333,
+     "n": 10,
+     "value": 0.4,
      "ci": {
-      "lo": 0.13811783989736134,
-      "hi": 0.609382412602386
+      "lo": 0.16817758120350967,
+      "hi": 0.6873304525498135
      }
     }
    },
@@ -558,11 +537,11 @@
     },
     "precision": {
      "k": 4,
-     "n": 5,
-     "value": 0.8,
+     "n": 4,
+     "value": 1,
      "ci": {
-      "lo": 0.3755282641185388,
-      "hi": 0.9637768390302125
+      "lo": 0.5100999795960008,
+      "hi": 1
      }
     }
    },
@@ -578,11 +557,11 @@
     },
     "precision": {
      "k": 3,
-     "n": 4,
-     "value": 0.75,
+     "n": 3,
+     "value": 1,
      "ci": {
-      "lo": 0.3006360524426366,
-      "hi": 0.9544139373553637
+      "lo": 0.43849391955098227,
+      "hi": 1
      }
     }
    },
@@ -598,11 +577,11 @@
     },
     "precision": {
      "k": 6,
-     "n": 8,
-     "value": 0.75,
+     "n": 6,
+     "value": 1,
      "ci": {
-      "lo": 0.40926987910258916,
-      "hi": 0.9285223111419724
+      "lo": 0.6096569663469354,
+      "hi": 0.9999999999999999
      }
     }
    },
@@ -638,24 +617,16 @@
     },
     "precision": {
      "k": 1,
-     "n": 4,
-     "value": 0.25,
+     "n": 1,
+     "value": 1,
      "ci": {
-      "lo": 0.045586062644636216,
-      "hi": 0.6993639475573634
+      "lo": 0.20654329147389294,
+      "hi": 1
      }
     }
    }
   },
   "confusion": {
-   "none": {
-    "payment": 2,
-    "impersonation": 2,
-    "link": 1,
-    "urgency": 2,
-    "isolation": 1,
-    "credential": 1
-   },
    "impersonation": {
     "impersonation": 10,
     "none": 4,
@@ -942,13 +913,13 @@
  "timing": {
   "recordings": 28,
   "audioSeconds": 703.9999999999999,
-  "wallSeconds": 60.172,
-  "rtf": 0.08547159090909091,
+  "wallSeconds": 48.436,
+  "rtf": 0.06880113636363637,
   "stageSeconds": {
-   "preparing": 13.29,
-   "transcribing": 20.135,
-   "understanding": 21.249,
-   "evaluating": 0.054
+   "preparing": 10.414,
+   "transcribing": 15.61,
+   "understanding": 16.119,
+   "evaluating": 0.042
   }
  }
 }

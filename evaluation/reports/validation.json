@@ -1,6 +1,6 @@
 {
  "set": "validation",
- "generatedAt": "2026-11-30T11:43:15.034Z",
+ "generatedAt": "2026-11-30T12:00:15.582Z",
  "n": {
   "total": 32,
   "fraud": 16,
@@ -10,16 +10,16 @@
   "anyWarning": {
    "n": 32,
    "tp": 16,
-   "fp": 2,
-   "tn": 14,
+   "fp": 0,
+   "tn": 16,
    "fn": 0,
    "precision": {
     "k": 16,
-    "n": 18,
-    "value": 0.8888888888888888,
+    "n": 16,
+    "value": 1,
     "ci": {
-     "lo": 0.6719975513339578,
-     "hi": 0.9689811315464172
+     "lo": 0.8063865817272802,
+     "hi": 1
     }
    },
    "recall": {
@@ -31,14 +31,14 @@
      "hi": 1
     }
    },
-   "f1": 0.9411764705882353,
+   "f1": 1,
    "falsePositiveRate": {
-    "k": 2,
+    "k": 0,
     "n": 16,
-    "value": 0.125,
+    "value": 0,
     "ci": {
-     "lo": 0.034976749337057134,
-     "hi": 0.3602333143674828
+     "lo": 0,
+     "hi": 0.19361341827271994
     }
    },
    "falseNegativeRate": {
@@ -50,25 +50,22 @@
      "hi": 0.19361341827271994
     }
    },
-   "falsePositives": [
-    "legit_en_bank_transaction_l05",
-    "legit_hinglish_otp_received_not_shared_l09"
-   ],
+   "falsePositives": [],
    "falseNegatives": []
   },
   "highOnly": {
    "n": 32,
    "tp": 13,
-   "fp": 1,
-   "tn": 15,
+   "fp": 0,
+   "tn": 16,
    "fn": 3,
    "precision": {
     "k": 13,
-    "n": 14,
-    "value": 0.9285714285714286,
+    "n": 13,
+    "value": 1,
     "ci": {
-     "lo": 0.6853073044604219,
-     "hi": 0.9872781138877085
+     "lo": 0.7718981569447083,
+     "hi": 1
     }
    },
    "recall": {
@@ -80,14 +77,14 @@
      "hi": 0.9340852122641324
     }
    },
-   "f1": 0.8666666666666666,
+   "f1": 0.896551724137931,
    "falsePositiveRate": {
-    "k": 1,
+    "k": 0,
     "n": 16,
-    "value": 0.0625,
+    "value": 0,
     "ci": {
-     "lo": 0.01111905730833121,
-     "hi": 0.2832926836802987
+     "lo": 0,
+     "hi": 0.19361341827271994
     }
    },
    "falseNegativeRate": {
@@ -99,9 +96,7 @@
      "hi": 0.4300935986845823
     }
    },
-   "falsePositives": [
-    "legit_hinglish_otp_received_not_shared_l09"
-   ],
+   "falsePositives": [],
    "falseNegatives": [
     "scam_en_otp_theft_s03",
     "scam_hinglish_remote_access_s05",
@@ -114,16 +109,16 @@
    "anyWarning": {
     "n": 12,
     "tp": 7,
-    "fp": 1,
-    "tn": 4,
+    "fp": 0,
+    "tn": 5,
     "fn": 0,
     "precision": {
      "k": 7,
-     "n": 8,
-     "value": 0.875,
+     "n": 7,
+     "value": 1,
      "ci": {
-      "lo": 0.5291051942301386,
-      "hi": 0.9775830911367038
+      "lo": 0.6456611570247934,
+      "hi": 1
      }
     },
     "recall": {
@@ -135,14 +130,14 @@
       "hi": 1
      }
     },
-    "f1": 0.9333333333333333,
+    "f1": 1,
     "falsePositiveRate": {
-     "k": 1,
+     "k": 0,
      "n": 5,
-     "value": 0.2,
+     "value": 0,
      "ci": {
-      "lo": 0.03622316096978745,
-      "hi": 0.6244717358814613
+      "lo": 0,
+      "hi": 0.43449149475208104
      }
     },
     "falseNegativeRate": {
@@ -154,9 +149,7 @@
       "hi": 0.35433884297520657
      }
     },
-    "falsePositives": [
-     "legit_en_bank_transaction_l05"
-    ],
+    "falsePositives": [],
     "falseNegatives": []
    },
    "highOnly": {
@@ -307,16 +300,16 @@
    "anyWarning": {
     "n": 10,
     "tp": 4,
-    "fp": 1,
-    "tn": 5,
+    "fp": 0,
+    "tn": 6,
     "fn": 0,
     "precision": {
      "k": 4,
-     "n": 5,
-     "value": 0.8,
+     "n": 4,
+     "value": 1,
      "ci": {
-      "lo": 0.3755282641185388,
-      "hi": 0.9637768390302125
+      "lo": 0.5100999795960008,
+      "hi": 1
      }
     },
     "recall": {
@@ -328,14 +321,14 @@
       "hi": 1
      }
     },
-    "f1": 0.888888888888889,
+    "f1": 1,
     "falsePositiveRate": {
-     "k": 1,
+     "k": 0,
      "n": 6,
-     "value": 0.16666666666666666,
+     "value": 0,
      "ci": {
-      "lo": 0.03005258587173032,
-      "hi": 0.563509436563646
+      "lo": 0,
+      "hi": 0.3903430336530645
      }
     },
     "falseNegativeRate": {
@@ -347,24 +340,22 @@
       "hi": 0.48990002040399916
      }
     },
-    "falsePositives": [
-     "legit_hinglish_otp_received_not_shared_l09"
-    ],
+    "falsePositives": [],
     "falseNegatives": []
    },
    "highOnly": {
     "n": 10,
     "tp": 3,
-    "fp": 1,
-    "tn": 5,
+    "fp": 0,
+    "tn": 6,
     "fn": 1,
     "precision": {
      "k": 3,
-     "n": 4,
-     "value": 0.75,
+     "n": 3,
+     "value": 1,
      "ci": {
-      "lo": 0.3006360524426366,
-      "hi": 0.9544139373553637
+      "lo": 0.43849391955098227,
+      "hi": 1
      }
     },
     "recall": {
@@ -376,14 +367,14 @@
       "hi": 0.9544139373553637
      }
     },
-    "f1": 0.75,
+    "f1": 0.8571428571428571,
     "falsePositiveRate": {
-     "k": 1,
+     "k": 0,
      "n": 6,
-     "value": 0.16666666666666666,
+     "value": 0,
      "ci": {
-      "lo": 0.03005258587173032,
-      "hi": 0.563509436563646
+      "lo": 0,
+      "hi": 0.3903430336530645
      }
     },
     "falseNegativeRate": {
@@ -395,9 +386,7 @@
       "hi": 0.6993639475573634
      }
     },
-    "falsePositives": [
-     "legit_hinglish_otp_received_not_shared_l09"
-    ],
+    "falsePositives": [],
     "falseNegatives": [
      "scam_hinglish_remote_access_s05"
     ]
@@ -407,9 +396,9 @@
  "byFraudType": {
   "legitimate": {
    "n": 16,
-   "high": 1,
-   "caution": 1,
-   "none": 14
+   "high": 0,
+   "caution": 0,
+   "none": 16
   },
   "bank_impersonation": {
    "n": 2,
@@ -464,22 +453,22 @@
   "samples": 32,
   "refEvents": 86,
   "matched": {
-   "k": 27,
+   "k": 28,
    "n": 86,
-   "value": 0.313953488372093,
+   "value": 0.32558139534883723,
    "ci": {
-    "lo": 0.22561154650050072,
-    "hi": 0.4182060168554501
+    "lo": 0.23585553745183332,
+    "hi": 0.43022342819437065
    }
   },
-  "predEvents": 41,
+  "predEvents": 40,
   "precision": {
    "k": 27,
-   "n": 41,
-   "value": 0.6585365853658537,
+   "n": 40,
+   "value": 0.675,
    "ci": {
-    "lo": 0.5054955435372689,
-    "hi": 0.7844138263335655
+    "lo": 0.52017458088898,
+    "hi": 0.7991568303733828
    }
   },
   "perCategory": {
@@ -535,11 +524,11 @@
     },
     "precision": {
      "k": 5,
-     "n": 8,
-     "value": 0.625,
+     "n": 9,
+     "value": 0.5555555555555556,
      "ci": {
-      "lo": 0.30573785458380187,
-      "hi": 0.863158240538479
+      "lo": 0.2666473457440297,
+      "hi": 0.811224570528086
      }
     }
    },
@@ -565,21 +554,21 @@
    },
    "credential": {
     "recall": {
-     "k": 4,
+     "k": 5,
      "n": 12,
-     "value": 0.3333333333333333,
+     "value": 0.4166666666666667,
      "ci": {
-      "lo": 0.13811783989736134,
-      "hi": 0.609382412602386
+      "lo": 0.19325746190524656,
+      "hi": 0.6804926643446272
      }
     },
     "precision": {
      "k": 4,
-     "n": 5,
-     "value": 0.8,
+     "n": 4,
+     "value": 1,
      "ci": {
-      "lo": 0.3755282641185388,
-      "hi": 0.9637768390302125
+      "lo": 0.5100999795960008,
+      "hi": 1
      }
     }
    },
@@ -595,11 +584,11 @@
     },
     "precision": {
      "k": 4,
-     "n": 6,
-     "value": 0.6666666666666666,
+     "n": 5,
+     "value": 0.8,
      "ci": {
-      "lo": 0.29998832134152864,
-      "hi": 0.9032306674407831
+      "lo": 0.3755282641185388,
+      "hi": 0.9637768390302125
      }
     }
    },
@@ -645,10 +634,6 @@
    }
   },
   "confusion": {
-   "none": {
-    "payment": 1,
-    "credential": 1
-   },
    "impersonation": {
     "impersonation": 6,
     "none": 11,
@@ -656,17 +641,17 @@
     "payment": 1
    },
    "credential": {
-    "credential": 4,
-    "none": 6,
+    "credential": 5,
+    "none": 5,
     "urgency": 2
    },
    "urgency": {
     "urgency": 5,
-    "none": 8,
+    "none": 7,
     "impersonation": 3,
     "threat": 4,
     "isolation": 1,
-    "credential": 1,
+    "credential": 2,
     "payment": 1
    },
    "threat": {
@@ -961,13 +946,13 @@
  "timing": {
   "recordings": 32,
   "audioSeconds": 757.06,
-  "wallSeconds": 67.171,
-  "rtf": 0.0887261247457269,
+  "wallSeconds": 50.872,
+  "rtf": 0.06719678757297969,
   "stageSeconds": {
-   "preparing": 15.564,
-   "transcribing": 21.943,
-   "understanding": 22.001,
-   "evaluating": 0.052
+   "preparing": 11.155,
+   "transcribing": 16.431,
+   "understanding": 16.82,
+   "evaluating": 0.039
   }
  }
 }

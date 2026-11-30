@@ -1,49 +1,69 @@
 # Demo guide (screen recording)
 
-This demo analyses **recorded** calls. It does not intercept live cellular calls; say so in the voice-over.
+ClearCall analyses **recorded** calls. It does not intercept live phone calls; say so at the start. Everything shown is produced live by the real models (SraVaani, Yama, optional pyannote) and the risk engine. Nothing in the demo is pre-rendered or hard-coded.
 
 ## Before recording
 
-1. Start the stack: `./scripts/run_local.sh` (GPU) and wait about 30 s for the models to load.
-2. Open http://localhost:3000 in a desktop browser. ClearCall appears in a 390 × 844 phone frame. Check the panel on the right: all four rows should be green (local backend, FFmpeg, SraVaani on cuda, Yama on cuda).
-3. Sample recordings must be present locally:
-   - `./scripts/fetch_public_samples.sh`
-   - `.venv/bin/python -m scripts.make_legit_calls`
-4. For spoken warnings, the computer needs a speech-synthesis voice for the chosen language. Chrome on Windows and macOS has en-IN and hi-IN voices; on Linux, install speech-dispatcher with espeak-ng or similar. Without a voice, ClearCall shows the warning text and a "voice not installed" note. The machine used for testing had no voices; see TEST_RESULTS.md.
-5. Optional: start with `DIARIZE=1 ./scripts/run_local.sh` to show anonymous speakers ("Speaker 1 / 2") and the "Which speaker is the caller?" choice under **Analysis details**. Without it, ClearCall analyses the same way and says speakers could not be separated.
-6. Optional, for instant repeat demos: set `DEMO_CACHE=1`. Cached results appear only for bundled samples whose file hash matches, and the session screen says "Showing a saved analysis". Leave it off for the first, real run.
+1. Start the stack and wait about 30 s for the models to load:
+   - `./scripts/run_local.sh` (GPU), or
+   - `DIARIZE=1 ./scripts/run_local.sh` to also show anonymous speaker labels.
+2. Open http://localhost:3000 in a desktop browser. ClearCall appears in a 390 × 844 phone frame.
+3. Open **Settings → About ClearCall → System status** and check:
+   - the service is connected, SraVaani and Yama are loaded and the device is cuda;
+   - speaker separation shows "available" if you started with `DIARIZE=1`;
+   - the voice row shows whether this browser can speak warnings.
+4. Spoken warnings need a speech voice on the presenting computer:
+   - Chrome on Windows and macOS has en-IN and hi-IN voices; Linux usually has none.
+   - In **Settings**, use **Test voice** for the chosen language.
+   - If it says "Voice not installed", warnings appear as text only, and the card says so. Do not claim the warning was heard.
+   - [docs/SPEECH_VERIFICATION.md](docs/SPEECH_VERIFICATION.md) has the checklist.
+5. Make sure the sample recordings are present locally (`./scripts/fetch_public_samples.sh` and `.venv/bin/python -m scripts.make_legit_calls`). Use only these local, licence-permitted samples. FraudAlign clips are CC BY-NC: local, non-commercial demos only, never redistributed.
 
-## Scam call: `hinglish_bank_00001` ("Hinglish · bank scam", 1:04)
+The sample list is deliberately neutral ("Sample call N · language"), so the audience cannot see the answer before analysis. With the standard five samples, the list reads:
 
-No UPI-specific scam is in the public sample set. This Hinglish call (a fake "SBI security team" asking for card details and a one-time PIN) is the closest real sample available. Once FraudAlign-MCS access is approved, a UPI dialogue can replace it.
+| On screen | Recording (for the presenter only) |
+|---|---|
+| Sample call 1 · Hinglish, 0:24 | `legit_hinglish_upi_help`: friends talking about a UPI refund and PIN safety |
+| Sample call 2 · Hinglish, 1:04 | `hinglish_bank_00001`: fake "SBI security team", card details and OTP |
+| Sample call 3 · हिन्दी, 0:48 | `hi_bank_00001` |
+| Sample call 4 · English, 0:22 | `legit_en_bank_callback` |
+| Sample call 5 · English, 1:41 | `en_bank_00001` |
 
-1. Home → **Start Protection** → "Check a recorded call".
-2. Tap **Hinglish · bank scam**. Show the filename, size (506 KB), duration (1:04), the language selector ("Detect automatically") and the consent notice (uploaded to the local ClearCall processing service, deleted when the session ends).
-3. Tap **Analyse this recording**. The stage list moves through the real stages: uploading, checking, preparing (FFmpeg), writing down the conversation (SraVaani), understanding (Yama), looking for scam tactics (risk engine), preparing guidance. It takes about 2 s on the RTX 4060.
-4. The session screen opens. Tap **Play**. Devanagari transcript segments appear as the audio reaches them.
-5. Observed warnings, at their audio timestamps:
+If your local set differs, open a sample: the preview player's address (`/api/samples/<id>/audio`) shows which one it is.
 
-| Time | Level | Categories (new in **bold**) | Shown evidence |
-|---|---|---|---|
-| **0:18** | High risk | **impersonation + urgency** | "हलो यह एस बी आई बैंक की सुरक्षा टीम से अधिकारी…" |
-| **0:22** | High risk | **payment** (new unsafe action) | "मेरे खाते से कोई रकम ट्रांसफ़र…" (this is actually the victim's question; speaker attribution is not available for mono audio) |
-| **1:04** | High risk | **threat, credential** | the one-time PIN request near the end |
+## 1. Suspicious call: Sample call 2 · Hinglish
 
-6. At 0:18 the recording **pauses**, and one warning card appears in this order: the risk level, what was said (with "Speaker N" only, never "the caller" unless a caller was marked), why it was flagged, and one action. The warning is spoken, and playback then resumes by itself unless you paused. Warnings never disappear on their own.
-7. Tap **Repeat** to hear it again. Earlier warnings, the full transcript (tap a line to jump) and **Analysis details** (scores, evidence polarity, policy version, speaker choice) are in collapsible sections. Red and amber markers on the progress bar show where warnings occur.
-8. Scroll away during playback: auto-follow stops and **Jump to current** appears in the bottom bar.
-9. At the end, show the warnings, then **Clear session**. The toast confirms the recording and transcript were deleted.
+1. Home → **Start Protection** → **Sample call 2 · Hinglish**.
+2. Show the selection screen:
+   - the neutral file name, the duration (1:04) and the preview player;
+   - the language selector ("Detect automatically");
+   - the consent note: the recording goes to the local ClearCall service and is deleted when the session ends.
+3. Tap **Analyse this recording**. The compact progress list moves through the real stages: checking, preparing (FFmpeg), writing down the conversation (SraVaani), understanding (Yama), looking for scam tactics and preparing guidance. It takes about 4 s on the RTX 4060.
+4. The session opens. Tap **Play**. The current transcript line follows the audio in the original Devanagari script. With diarization, lines say "Speaker 1 / Speaker 2", never "caller", unless you choose a caller under Analysis details.
+5. At about **0:18** the recording **pauses** and one warning appears, with a High risk label. The card shows, in order:
+   - **What was said**, the exact quote (the SBI security-team introduction);
+   - **Why this was flagged**;
+   - **What you should do**: hang up and call the official number yourself.
+6. **Speech:** with a voice installed, the warning is spoken and playback then resumes by itself. Without a voice, the card says the voice is not installed and playback resumes. Never claim it was heard.
+7. Only the words used as evidence are highlighted in the transcript. Later warnings follow at about 0:22 (payment) and at the end (the OTP request). Previous warnings, the full transcript and **Analysis details** (evidence sources, policy version, speaker choice) are in collapsed sections.
+8. Try **Repeat**. Scroll away during playback: auto-follow stops and **Jump to current** appears.
+9. Tap **Stop**, then end the session. The toast confirms that the recording and transcript were deleted.
 
-## Legitimate call: `legit_en_bank_callback` ("Genuine bank asks customer to call back on the card number", 0:22)
+## 2. Ordinary call: Sample call 1 · Hinglish
 
-1. Back to Home → Start Protection → choose this sample → Analyse.
-2. Play. The transcript appears; **no warning is raised**. Mentions of the bank, OTP and PIN in this call ("We will never ask for your OTP or PIN") do not trigger a warning.
-3. At the end: "**No strong suspicious evidence detected**", with the note that this does not guarantee the call is safe.
+1. Home → **Start Protection** → **Sample call 1 · Hinglish** → **Analyse this recording**.
+2. Play it. It is a conversation about money coming back through UPI, and it mentions a PIN ("if anyone asks for a PIN…").
+3. No warning appears. At the end: "**No strong suspicious evidence detected**", with the note that this does not guarantee the call is safe.
+4. Point out that ClearCall does not flag every conversation that mentions money, UPI or a PIN. It looks for who is asking for what.
+5. Clear the session.
 
-The Hindi school-fees, Hinglish delivery and Hinglish UPI-help calls, which got false payment warnings in v1, now get none. If asked, say honestly that some Hindi calls about paying through official websites or agents still get false warnings on the held-out test set (see TEST_RESULTS.md).
+## Honest talking points
+
+- **Synthetic evaluation:** on a new synthetic holdout no legitimate call was rated High (0/18), but 3/18 got a Caution, and 1/18 scams was missed. See [TEST_RESULTS.md](TEST_RESULTS.md).
+- **Not verified:** audible speech on the development machine, and real phone audio.
 
 ## Other options
 
-- **Import an audio file:** WAV, MP3, M4A, AAC, FLAC or OGG, up to 25 MB and 5 minutes. The file is checked by its content: a renamed text file is rejected with a clear message.
-- **Language:** change the interface language in Settings to show localised warnings (8 languages). Transcripts always stay in the recording's original language and script.
-- **Phone width:** add `?frame=0` to use the app full-window, or open it on a phone on the same network.
+- **Import an audio file:** WAV, MP3, M4A, AAC, FLAC or OGG, up to 25 MB and 5 minutes. Invalid or unsupported files are rejected with a clear message, both before and after upload.
+- **Language:** change the interface language in Settings for localised warnings in 8 languages. Transcripts stay in the recording's original language and script.
+- **Phone width:** add `?frame=0` for the bare app, or open it on a phone on the same network.

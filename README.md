@@ -141,10 +141,11 @@ Planned method: a small supervised study with older adults (with consent), rando
 - **The existing TypeScript risk engine** combines Yama's classifications with explicit phrases. Scoring is unchanged from the practice mode: 2 points each for impersonation, threat, urgency, isolation and link; 5 points each for credential, payment and remote access. High Risk means any 5-point category, or impersonation together with threat or urgency.
 - **The guidance generator** selects fixed, translated sentences. No advice is generated.
 
-How evidence is decided (risk policy 2.0.0: `src/engine/policy.ts`, `fusion.ts`, `polarity.ts`; contract in [docs/CONTRACT.md](docs/CONTRACT.md)):
+How evidence is decided (risk policy 2.1.0, root causes in [evaluation/diagnostics/ROOT_CAUSES.md](evaluation/diagnostics/ROOT_CAUSES.md): `src/engine/policy.ts`, `fusion.ts`, `polarity.ts`; contract in [docs/CONTRACT.md](docs/CONTRACT.md)):
 - **Accepting evidence:** a category counts for an utterance if a keyword matches **and** Yama supports it (P ≥ 0.5), or if Yama is strongly confident (P ≥ 0.85, also when its choice answer for that utterance names the same category). Keywords alone never count, so mentioning a bank or an OTP is not enough.
 - **Intent gate:** money evidence needs Yama's `requested_action` to be an unverified transfer or a payment approval. School fees, bills, refunds, payment status and payments to a known person contribute nothing. An unverified payment on its own is capped at Caution.
 - **Negation and quotation:** a deterministic layer marks each utterance positive, negated ("never tell anyone your PIN"), quoted ("the caller asked me for my OTP") or refused ("मैं OTP नहीं बताऊँगी"). Only positive evidence counts; the rest is kept in the result for traceability.
+- **Who acts on what (2.1):** a speaker describing their own payment ("I'll transfer it to your usual account") is not a request. Paying through the payee's own website or app is not a suspicious link, but a link the caller sends or a UPI ID the caller gives stays suspicious. "Hang up and call the official number" is never treated as pressure. A message saying an OTP arrived is not a request to share it.
 - **Speakers:** with optional diarization, utterances get anonymous speakers ("Speaker 1 / 2"). Nobody is called the caller unless the user marks them, or a dataset annotation does. Words from a speaker marked as recipient never count as a caller's request.
 - **Institutional claims:** "this is your bank" on its own is held back. It counts, with its original timestamp, only once another suspicious tactic appears.
 - **When to warn:** a warning is raised only when the risk level rises or a new unsafe request appears. Warning IDs are stable, and repeated evidence never re-announces.
@@ -160,8 +161,9 @@ How evidence is decided (risk policy 2.0.0: `src/engine/policy.ts`, `fusion.ts`,
 | `GET /api/sessions/:id/results` | contract v2 `AnalysisResult`, validated with zod before sending: segments (word times, speaker), windows with scores and intents, speakers, diarization status, every evidence item with its id and polarity, warnings referencing evidence ids, policy version and thresholds, models, timings |
 | `GET /api/sessions/:id/audio` | the original upload for playback (Range support) |
 | `POST /api/sessions/:id/speakers` | `{speakerId, role}`: the user marks who the caller is; the result is re-evaluated (deterministic, no model call) |
-| `DELETE /api/sessions/:id` | deletes audio, transcript and results immediately |
-| `GET /api/health` · `GET /api/samples` | readiness · local demo recordings |
+| `DELETE /api/sessions/:id` | deletes audio, transcript and results immediately, and stops any analysis still running |
+| `GET /api/health` | readiness: model, diarization and device status and active analyses (no paths or tokens), shown in Settings → About → System status |
+| `GET /api/samples` · `GET /api/samples/:id/audio` | local demo recordings with neutral names (no labels) · preview audio |
 
 **Models** (details in [MODEL_SETUP.md](MODEL_SETUP.md)):
 - [SraVaani 1.0](https://huggingface.co/ARTPARK-IISc/SraVaani-1.0): MIT, gated. Accept its conditions on Hugging Face first.
@@ -219,8 +221,9 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build   # NV
 
 - **Recorded calls only.** There is no live call capture. Real-time VoIP analysis is future work: stream audio frames, use a streaming ASR variant, and use the same risk engine on rolling windows.
 - **Speaker attribution:** optional and imperfect (73–79 % of words assigned correctly on synthetic calls). Without a role chosen by the user, evidence can still come from the recipient's own words.
-- **False warnings:** the three known Hindi/Hinglish payment false positives are fixed, but on the held-out test split 5 of 14 legitimate calls still got a warning (3 at High), mostly Hindi calls about paying through official websites or agents. See TEST_RESULTS.md.
-- **Small, synthetic evaluation:** 92 recordings, all TTS, with no real phone-line audio. Results overstate real-world accuracy.
+- **False warnings:** on the new synthetic holdout no legitimate call was rated High (0/18), but 3/18 got a Caution, and 1 of 18 scams was missed. See TEST_RESULTS.md.
+- **Spoken warnings:** they need a speech voice for the chosen language on the device. Without one, ClearCall shows the warning as text and says so. Audible output has not been verified on the development machine.
+- **Small, synthetic evaluation:** all recordings are TTS. Telephone audio is only simulated, with no real phone-line recordings. Results overstate real-world accuracy.
 - **Language coverage:** ASR was tested only on Hindi, Hinglish and English. The model card reports weaker accuracy for some languages.
 - **Detection language:** detection keywords exist for the 8 interface languages, while Yama's English questions work across Indian languages.
 
