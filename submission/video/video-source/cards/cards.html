@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--canvas:#f7f8f6;--surface:#fff;--ink:#162b3b;--soft:#4a5d6b;--line:#e3e7e3;--teal:#0b625b;--tealsoft:#e5f1ef;--amber:#7a4b00;--ambersoft:#fdf3dc;--red:#8f1d17;--redsoft:#fdeceb}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;background:var(--canvas);font-family:"Noto Sans",sans-serif;color:var(--ink);overflow:hidden}
+.page{display:none;width:1920px;height:1080px;padding:90px 120px;position:relative}.page.on{display:block}
+h1{font-size:64px;font-weight:700;letter-spacing:-.5px}h1 small{display:block;font-size:30px;color:var(--teal);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.row{display:flex;gap:22px;margin-top:70px;align-items:stretch}
+.step{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:30px 26px;position:relative}
+.step b{display:block;font-size:30px;margin-bottom:12px}.step span{font-size:24px;color:var(--soft);line-height:1.4}
+.step .n{width:52px;height:52px;border-radius:16px;background:var(--tealsoft);color:var(--teal);font-weight:700;font-size:26px;display:grid;place-items:center;margin-bottom:18px}
+.step.opt{border-style:dashed}.arrow{align-self:center;font-size:40px;color:var(--teal)}
+.note{position:absolute;left:120px;right:120px;bottom:210px;font-size:28px;color:var(--soft);line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:36px 40px}
+.card h2{font-size:34px;margin-bottom:20px}.card li{font-size:28px;line-height:1.55;list-style:none;padding-left:40px;position:relative;margin-bottom:6px}
+.card li:before{content:"";position:absolute;left:4px;top:15px;width:16px;height:16px;border-radius:50%;background:var(--teal)}
+.card.warn{background:var(--ambersoft);border-color:#f0d58e}.card.warn li:before{background:var(--amber)}
+.stats{display:flex;gap:28px;margin-top:60px}
+.stat{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:36px}
+.stat .big{font-size:96px;font-weight:700;color:var(--teal);line-height:1}.stat .big.red{color:var(--red)}.stat .lbl{font-size:28px;margin-top:16px;line-height:1.4}
+.caveat{margin-top:44px;background:var(--ambersoft);border:2px solid #f0d58e;color:var(--amber);border-radius:22px;padding:24px 32px;font-size:28px;font-weight:600}
+#phonebg{background:var(--canvas);padding:0}
+.phone{position:absolute;left:744px;top:42px;width:432px;height:932px;border-radius:58px;background:#162b3b;box-shadow:0 30px 80px rgba(22,43,59,.25)}
+.screen{position:absolute;left:752px;top:50px;width:416px;height:900px;border-radius:50px;background:#000}
+.tag{position:absolute;left:60px;top:44px;font-size:24px;color:var(--soft);font-weight:600}
+.tag i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#c62828;margin-right:10px;vertical-align:middle}
+</style></head><body>
+<section class="page" id="bezel" style="background:transparent;padding:0"><div style="position:absolute;left:752px;top:50px;width:416px;height:900px;border-radius:50px;box-shadow:0 0 0 8px #162b3b,0 0 0 3000px #f7f8f6"></div><div class="tag"><i></i>Real screen recording<br><span style="font-weight:400">ClearCall prototype · local backend · real models</span></div></section>
+<section class="page" id="phonebg"><div class="tag"><i></i>Real screen recording<br><span style="font-weight:400">ClearCall prototype · local backend · real models</span></div><div class="phone"></div><div class="screen"></div></section>
+<section class="page" id="pipeline">
+ <h1><small>How it works</small>One recording, five clear steps</h1>
+ <div class="row">
+  <div class="step"><div class="n">1</div><b>FFmpeg</b><span>checks and converts the audio to 16 kHz</span></div><div class="arrow">→</div>
+  <div class="step"><div class="n">2</div><b>SraVaani 1.0</b><span>speech to text in the original language and script</span></div><div class="arrow">→</div>
+  <div class="step opt"><div class="n">3</div><b>pyannote</b><span>optional: separates anonymous speakers</span></div><div class="arrow">→</div>
+  <div class="step"><div class="n">4</div><b>Yama Indic</b><span>reads intent: what is asked, pressure, claimed identity</span></div><div class="arrow">→</div>
+  <div class="step"><div class="n">5</div><b>Risk engine</b><span>rules decide; every warning cites its evidence</span></div>
+ </div>
+ <p class="note">All pretrained and run locally: no training, no paid APIs. Speaker separation never decides who the caller is on its own.</p>
+</section>
+<section class="page" id="privacy">
+ <h1><small>Privacy and honest limits</small>Built to be trusted</h1>
+ <div class="grid">
+  <div class="card"><h2>Privacy</h2><ul><li>Runs on a locally run backend</li><li>Audio and transcript are temporary</li><li>Deleted when the session ends or expires</li><li>No call-history archive, no paid APIs</li></ul></div>
+  <div class="card warn"><h2>Current limits</h2><ul><li>Analyses recorded calls; no SIM-call interception</li><li>Evaluated mainly on synthetic audio</li><li>Speaker roles are experimental</li><li>Spoken warnings need an installed voice</li></ul></div>
+ </div>
+</section>
+<section class="page" id="results">
+ <h1><small>Early evaluation</small>Independent synthetic holdout</h1>
+ <div class="stats">
+  <div class="stat"><div class="big">11/12</div><div class="lbl">scam calls received a warning<br>(10/12 rated High Risk)</div></div>
+  <div class="stat"><div class="big">0/12</div><div class="lbl">ordinary calls rated High Risk</div></div>
+  <div class="stat"><div class="big red">2/12</div><div class="lbl">ordinary calls still got a Caution</div></div>
+ </div>
+ <div class="caveat">Small synthetic evaluation set; preliminary results, not real-world accuracy.</div>
+ <p class="note">Next: real, consented recordings · native-speaker review · a pilot with older adults and first-time digital banking users.</p>
+</section>
+<script>if (new URLSearchParams(location.search).get('id') === 'bezel') { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent' }
+document.getElementById(new URLSearchParams(location.search).get('id')).classList.add('on')</script>
+</body></html>

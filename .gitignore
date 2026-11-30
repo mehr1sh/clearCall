@@ -66,3 +66,11 @@ server/dist/
 !datasets/holdout-next/
 # UI layout fixture built from a local FraudAlign transcript (CC BY-NC): local only
 src/test/fixtures/analysis-v2.json
+
+# Submission media and build intermediates (large; distributed separately)
+submission/video/*.mp4
+submission/video/work/
+submission/video/video-source/animation/frames/
+submission/video/video-source/animation/out/*.mp4
+submission/pitch-deck/source/node_modules/
+submission/pitch-deck/source/out/

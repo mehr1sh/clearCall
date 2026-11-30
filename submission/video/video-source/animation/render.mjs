@@ -1,0 +1,24 @@
+// Usage: node render.mjs <scene> <frames> [stillTime stillName ...]
+import { createRequire } from 'module';
+import { mkdirSync, rmSync } from 'fs';
+import { execFileSync } from 'child_process';
+import path from 'path';
+import os from 'os';
+const require = createRequire(import.meta.url);
+const PW = process.env.PW_CORE || '/tmp/claude-1000/-home-mehirizz-IIITH-3-1-ehhe/4683bce9-fbfd-4d23-a57e-3381abc9a41f/scratchpad/pw/node_modules/playwright-core';
+const { chromium } = require(PW);
+const dir = path.dirname(new URL(import.meta.url).pathname);
+const [scene, nStr, ...stills] = process.argv.slice(2);
+const N = +nStr;
+const fdir = path.join(dir, 'frames', scene);
+rmSync(fdir, { recursive: true, force: true }); mkdirSync(fdir, { recursive: true });
+const browser = await chromium.launch({ executablePath: path.join(os.homedir(), '.cache/ms-playwright/chromium-1248/chrome-linux64/chrome') });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+await page.goto('file://' + path.join(dir, scene + '.html'));
+await page.evaluate(() => document.fonts.ready);
+const shot = async (t, file) => { await page.evaluate((t) => window.seek(t), t); await page.screenshot({ path: file, type: 'png' }); };
+for (let i = 0; i < stills.length; i += 2) await shot(+stills[i], path.join(dir, 'out', stills[i + 1]));
+for (let f = 0; f < N; f++) await shot(f / 30, path.join(fdir, String(f).padStart(5, '0') + '.png'));
+await browser.close();
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(fdir, '%05d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', path.join(dir, 'out', scene + '.mp4')]);
+console.log('done', scene);
