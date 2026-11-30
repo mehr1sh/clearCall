@@ -1,12 +1,17 @@
-# Evaluation report: test set
+# Evaluation report: dev-test set
 
-Generated 2026-11-30T10:17:09.116Z by `npx tsx scripts/evaluate.ts report --set test` from stored pipeline results.
+Generated 2026-11-30T11:43:15.080Z by `npx tsx scripts/evaluate.ts report --set dev-test` from stored pipeline results.
 
-> Synthetic MMS-TTS speech from scripts written for ClearCall. Small sample: read the confidence intervals, not the point estimates. Not production evidence.
+> Dev-test (EXPOSED): the v2 held-out set. Its results were inspected after v2 and it is now diagnostic data only, **not** an untouched test set.
+
+> Synthetic MMS-TTS speech from scripts written for ClearCall (telephone-sim entries are a synthetic FFmpeg channel simulation, not real calls). Small sample: read the confidence intervals, not the point estimates. Not production evidence.
 
 Recordings: 28 (14 scam, 14 legitimate).
 
 ## Call level
+
+- **High-risk false-positive rate** 21.4% (3/14; 95% CI 7.6%–47.6%) (legitimate calls rated High)
+- **High-risk scam recall** 78.6% (11/14; 95% CI 52.4%–92.4%) (scams rated High)
 
 **Any warning (caution or high)**: TP=14 FP=5 TN=9 FN=0 (n=28)
 - precision 73.7% (14/19; 95% CI 51.2%–88.2%)
@@ -27,11 +32,11 @@ Recordings: 28 (14 scam, 14 legitimate).
 
 ## By language (any warning)
 
-| language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate |
-|---|---|---|---|---|---|---|---|---|---|
-| en | 11 | 5 | 1 | 5 | 0 | 83.3% (5/6; 95% CI 43.6%–97.0%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 16.7% (1/6; 95% CI 3.0%–56.4%) | 0.0% (0/5; 95% CI 0.0%–43.4%) |
-| hi | 9 | 4 | 4 | 1 | 0 | 50.0% (4/8; 95% CI 21.5%–78.5%) | 100.0% (4/4; 95% CI 51.0%–100.0%) | 80.0% (4/5; 95% CI 37.6%–96.4%) | 0.0% (0/4; 95% CI 0.0%–49.0%) |
-| hinglish | 8 | 5 | 0 | 3 | 0 | 100.0% (5/5; 95% CI 56.6%–100.0%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 0.0% (0/3; 95% CI 0.0%–56.2%) | 0.0% (0/5; 95% CI 0.0%–43.4%) |
+| language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate | High recall | High FP rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| en | 11 | 5 | 1 | 5 | 0 | 83.3% (5/6; 95% CI 43.6%–97.0%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 16.7% (1/6; 95% CI 3.0%–56.4%) | 0.0% (0/5; 95% CI 0.0%–43.4%) | 40.0% (2/5; 95% CI 11.8%–76.9%) | 0.0% (0/6; 95% CI 0.0%–39.0%) |
+| hi | 9 | 4 | 4 | 1 | 0 | 50.0% (4/8; 95% CI 21.5%–78.5%) | 100.0% (4/4; 95% CI 51.0%–100.0%) | 80.0% (4/5; 95% CI 37.6%–96.4%) | 0.0% (0/4; 95% CI 0.0%–49.0%) | 100.0% (4/4; 95% CI 51.0%–100.0%) | 60.0% (3/5; 95% CI 23.1%–88.2%) |
+| hinglish | 8 | 5 | 0 | 3 | 0 | 100.0% (5/5; 95% CI 56.6%–100.0%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 0.0% (0/3; 95% CI 0.0%–56.2%) | 0.0% (0/5; 95% CI 0.0%–43.4%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 0.0% (0/3; 95% CI 0.0%–56.2%) |
 
 ## Final level by fraud type / topic
 

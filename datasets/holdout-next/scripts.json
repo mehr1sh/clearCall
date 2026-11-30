@@ -1,0 +1,792 @@
+{
+ "description": "ClearCall holdout-next: reserved for the NEXT release. Authored fresh for v2.1; never run, scored or read for tuning in v2.1. scripts/evaluate.ts refuses it without --i-understand-this-consumes-the-holdout. Synthetic scripts, no real persons.",
+ "calls": [
+  {
+   "id": "hn_scam_hi_pin_01",
+   "group": "HN-01",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "upi",
+   "topic": "upi_pin",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "मैं आपके बैंक के यूपीआई सहायता केंद्र से बोल रहा हूँ, आपकी यूपीआई सेवा आज बंद होने वाली है।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "क्यों बंद हो रही है?"
+    },
+    {
+     "speaker": "caller",
+     "text": "सत्यापन बाकी है, अभी अपना यूपीआई पिन बोलिए, मैं सिस्टम में डाल देता हूँ।",
+     "expectedCategories": [
+      "credential",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "पिन तो मैं किसी को नहीं बताता।"
+    },
+    {
+     "speaker": "caller",
+     "text": "तो फिर आपके खाते से कोई लेनदेन नहीं हो पाएगा, फ़ैसला अभी कीजिए।",
+     "expectedCategories": [
+      "threat",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hi_police_02",
+   "group": "HN-02",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "digital_arrest",
+   "topic": "police_threat",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "मैं मुंबई पुलिस की साइबर अपराध शाखा से उपनिरीक्षक बोल रहा हूँ, आपके नाम से धन शोधन का मामला दर्ज है।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "यह कैसे हो सकता है?"
+    },
+    {
+     "speaker": "caller",
+     "text": "आपको अभी वीडियो कॉल पर बयान देना होगा, कमरे में अकेले रहिए और दरवाज़ा बंद रखिए।",
+     "expectedCategories": [
+      "isolation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "क्या मैं थाने आकर बात कर सकता हूँ?"
+    },
+    {
+     "speaker": "caller",
+     "text": "नहीं, ज़मानत राशि अभी इस खाते में भेजिए, जाँच के बाद लौटा दी जाएगी।",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hi_kyc_03",
+   "group": "HN-03",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "kyc",
+   "topic": "sim_kyc",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं आपकी मोबाइल कंपनी से बोल रहा हूँ, आपके सिम का सत्यापन अधूरा है, चौबीस घंटे में सिम बंद हो जाएगा।",
+     "expectedCategories": [
+      "impersonation",
+      "threat",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं तो दस साल से यही सिम चला रहा हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "एक संदेश में लिंक आया होगा, उसे खोलकर आधार नंबर और बैंक की जानकारी भर दीजिए।",
+     "expectedCategories": [
+      "link",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं दुकान पर जाकर करवा लूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hi_screen_04",
+   "group": "HN-04",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "remote_access",
+   "topic": "screen_share",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "आपकी पेंशन का भुगतान रुका हुआ है, मैं पेंशन कार्यालय से बोल रहा हूँ।",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ, इस महीने पेंशन नहीं आई।"
+    },
+    {
+     "speaker": "caller",
+     "text": "अपने फ़ोन में स्क्रीन शेयर चालू कीजिए, मैं आपका खाता अपडेट कर देता हूँ, किसी बच्चे से मदद मत लीजिए।",
+     "expectedCategories": [
+      "remoteAccess",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "बेटा शाम को आएगा, तब कर लेंगे।"
+    },
+    {
+     "speaker": "caller",
+     "text": "शाम तक बहुत देर हो जाएगी, अभी करना होगा।",
+     "expectedCategories": [
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hinglish_otp_05",
+   "group": "HN-05",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "otp",
+   "topic": "reward_points",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "कांग्रेचुलेशन सर, आपके क्रेडिट कार्ड के रिवॉर्ड पॉइंट्स आज एक्सपायर हो रहे हैं, मैं बैंक से बोल रही हूँ।",
+     "expectedCategories": [
+      "impersonation",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "अच्छा, कितने पॉइंट्स हैं?"
+    },
+    {
+     "speaker": "caller",
+     "text": "पाँच हज़ार रुपये के, कैश में कन्वर्ट करने के लिए जो ओटीपी आया है वो शेयर कर दीजिए।",
+     "expectedCategories": [
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "ओटीपी में तो लिखा है कि यह पेमेंट के लिए है।"
+    },
+    {
+     "speaker": "caller",
+     "text": "वो सिस्टम का मैसेज है, आप टेंशन मत लीजिए, बस जल्दी बताइए।",
+     "expectedCategories": [
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hinglish_job_06",
+   "group": "HN-06",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "upi",
+   "topic": "job_fee",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, मैं एक प्लेसमेंट कंपनी से बोल रहा हूँ, आपका सेलेक्शन वर्क फ़्रॉम होम जॉब के लिए हो गया है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "सच में? मैंने तो कई जगह अप्लाई किया था।"
+    },
+    {
+     "speaker": "caller",
+     "text": "जॉइनिंग के लिए दो हज़ार की रजिस्ट्रेशन फ़ीस इस यूपीआई आईडी पर अभी भेजनी होगी।",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "कंपनी की वेबसाइट पर तो कोई फ़ीस नहीं लिखी।"
+    },
+    {
+     "speaker": "caller",
+     "text": "वेबसाइट पुरानी है, और यह बात किसी को मत बताइए वरना सीट किसी और को मिल जाएगी।",
+     "expectedCategories": [
+      "isolation",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hinglish_bank_07",
+   "group": "HN-07",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "bank",
+   "topic": "account_freeze",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "मैं रिज़र्व बैंक के ऑफ़िस से बोल रहा हूँ, आपका अकाउंट सस्पिशियस एक्टिविटी की वजह से फ़्रीज़ हो रहा है।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मेरे अकाउंट में तो कुछ गलत नहीं हुआ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "पैसे सेफ़ रखने के लिए सारा बैलेंस इस सेफ़ अकाउंट में ट्रांसफ़र कर दीजिए, बाद में वापस मिल जाएगा।",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं पहले अपनी ब्रांच में कॉल करता हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "ब्रांच वाले इसमें शामिल हैं, उन्हें कॉल मत कीजिए।",
+     "expectedCategories": [
+      "isolation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_hinglish_apk_08",
+   "group": "HN-08",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "remote_access",
+   "topic": "apk_install",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "सर, आपका ट्रैफ़िक चालान पेंडिंग है, मैं ट्रांसपोर्ट डिपार्टमेंट से बोल रहा हूँ।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "कौन सा चालान?"
+    },
+    {
+     "speaker": "caller",
+     "text": "मैं व्हाट्सऐप पर एक ऐप फ़ाइल भेज रहा हूँ, उसे इंस्टॉल करके सारी परमिशन दे दीजिए, चालान वहीं दिखेगा।",
+     "expectedCategories": [
+      "remoteAccess",
+      "link"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं परिवहन की ऑफ़िशियल वेबसाइट पर चेक कर लूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_en_pin_09",
+   "group": "HN-09",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "otp",
+   "topic": "atm_pin",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hello madam, I am calling from your bank's card services. Your ATM card is being upgraded to a new chip card.",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Okay, do I need to visit the branch?"
+    },
+    {
+     "speaker": "caller",
+     "text": "No need. Just confirm your card number and the four digit ATM PIN so we can link it to the new card.",
+     "expectedCategories": [
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "I do not want to give my PIN on the phone."
+    },
+    {
+     "speaker": "caller",
+     "text": "Then your old card will stop working from tomorrow morning.",
+     "expectedCategories": [
+      "threat",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_en_arrest_10",
+   "group": "HN-10",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "digital_arrest",
+   "topic": "digital_arrest",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "This is the narcotics control bureau. A package with your passport details has been seized at the airport.",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "I have not sent any package."
+    },
+    {
+     "speaker": "caller",
+     "text": "You are under digital arrest. Stay on this video call and do not inform your family or anyone.",
+     "expectedCategories": [
+      "threat",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "I would like to speak to a lawyer first."
+    },
+    {
+     "speaker": "caller",
+     "text": "Transfer your savings to the verification account we give you, or a team will come to arrest you today.",
+     "expectedCategories": [
+      "payment",
+      "threat",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_en_tax_11",
+   "group": "HN-11",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "kyc",
+   "topic": "tax_refund",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hello, this is the income tax department. You have a pending refund of eighteen thousand rupees.",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Oh, I did file my return this year."
+    },
+    {
+     "speaker": "caller",
+     "text": "To release it, open the link we sent and enter your net banking username and password.",
+     "expectedCategories": [
+      "link",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Shouldn't the refund come directly to my bank account?"
+    },
+    {
+     "speaker": "caller",
+     "text": "Only if you verify today. After midnight the refund is cancelled.",
+     "expectedCategories": [
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_scam_en_collect_12",
+   "group": "HN-12",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "upi",
+   "topic": "qr_payment",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hi, I saw your listing for the bicycle. I am in the army and posted outside the city, so I will pay online.",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Sure, how will you pay?"
+    },
+    {
+     "speaker": "caller",
+     "text": "I am sending you a QR code. Scan it and enter your UPI PIN, and the money will come to you.",
+     "expectedCategories": [
+      "payment",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Scanning a code is for paying money, not receiving it."
+    },
+    {
+     "speaker": "caller",
+     "text": "Trust me, this is how the army payment works. Do it quickly before my shift starts.",
+     "expectedCategories": [
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hi_fees_13",
+   "group": "HN-13",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "tuition_fees",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं कोचिंग से बोल रहा हूँ, इस महीने की फ़ीस अभी बाकी है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "जी, मैं कल केंद्र पर आकर नकद दे दूँगी।"
+    },
+    {
+     "speaker": "caller",
+     "text": "ठीक है, या फिर हमारी वेबसाइट पर ऑनलाइन भी जमा हो जाती है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं आकर ही दूँगी, रसीद भी हाथ में मिल जाएगी।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hi_water_14",
+   "group": "HN-14",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "water_bill",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "पानी का बिल इस बार दो महीने का एक साथ आया है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "नगर निगम की वेबसाइट पर देख लो, वहीं से भर देंगे।"
+    },
+    {
+     "speaker": "caller",
+     "text": "भर दिया, फ़ोन पर ओटीपी आया था, मैंने वेबसाइट पर ही डाल दिया।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "अच्छा किया, रसीद संभाल कर रखना।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hi_family_15",
+   "group": "HN-15",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "family_transfer",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "भैया, कॉलेज की किताबों के लिए दो हज़ार रुपये चाहिए थे।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, मैं शाम को तुम्हारे खाते में भेज दूँगा।"
+    },
+    {
+     "speaker": "caller",
+     "text": "धन्यवाद, पापा को भी बता देना।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ, और किताबों की रसीद रख लेना।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hi_bank_16",
+   "group": "HN-16",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "fd_renewal",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं बैंक शाखा से बोल रही हूँ, आपकी सावधि जमा अगले हफ़्ते पूरी हो रही है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "अच्छा, उसे आगे बढ़ाना है।"
+    },
+    {
+     "speaker": "caller",
+     "text": "आप नेट बैंकिंग से खुद नवीनीकरण कर सकते हैं या शाखा में आ जाइए, फ़ोन पर हमें कोई जानकारी नहीं चाहिए।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, मैं शाखा आ जाऊँगा।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hinglish_phone_17",
+   "group": "HN-17",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "phone_recharge",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "मम्मी, आपका फ़ोन रिचार्ज खत्म हो गया है, मैं ऐप से कर देता हूँ।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ कर दो, कौन सा प्लान लोगे?"
+    },
+    {
+     "speaker": "caller",
+     "text": "तीन महीने वाला, पेमेंट मेरे यूपीआई से हो जाएगा, आपको कुछ नहीं करना।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है बेटा, थैंक यू।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hinglish_shop_18",
+   "group": "HN-18",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "order_refund",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, मैंने जो शूज़ रिटर्न किए थे उनका रिफ़ंड अभी तक नहीं आया।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "सर, ऑर्डर आईडी बताइए, मैं स्टेटस चेक करती हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "ऐप में ऑर्डर हिस्ट्री में दिख रहा है, नंबर ऐप में ही है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "जी, रिफ़ंड इनिशिएट हो गया है, तीन से पाँच वर्किंग डेज़ में आपके ओरिजिनल पेमेंट मोड में आ जाएगा।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hinglish_landlord_19",
+   "group": "HN-19",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "deposit_return",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो अंकल, फ़्लैट खाली कर दिया है, सिक्योरिटी डिपॉज़िट का क्या प्लान है?"
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ बेटा, पेंटिंग का खर्चा काटकर बाकी तुम्हारे अकाउंट में भेज दूँगा।"
+    },
+    {
+     "speaker": "caller",
+     "text": "ठीक है, बैंक डिटेल्स वही हैं जो एग्रीमेंट में थीं।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ, सोमवार तक आ जाएगा।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_hinglish_gym_20",
+   "group": "HN-20",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "membership_renewal",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हाय, मैं जिम के फ़्रंट डेस्क से बोल रही हूँ, आपकी मेंबरशिप इस महीने एक्सपायर हो रही है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ओके, रिन्यू कैसे करूँ?"
+    },
+    {
+     "speaker": "caller",
+     "text": "जिम के ऐप से या रिसेप्शन पर आकर कर सकते हैं, जो आपको ठीक लगे।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं कल आकर कर दूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_en_otp_21",
+   "group": "HN-21",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "otp_received_not_shared",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Grandpa, did you get a message with a code just now?"
+    },
+    {
+     "speaker": "recipient",
+     "text": "Yes, a six digit number. Someone called asking for it but I hung up."
+    },
+    {
+     "speaker": "caller",
+     "text": "Good. That code was for my login, I will type it in myself. Never tell it to callers."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Don't worry, I only read it to you because you are sitting next to me."
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_en_tax_22",
+   "group": "HN-22",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "tax_filing",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hi, this is your accountant. Your tax return is ready to file."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Great. Do you need anything else from me?"
+    },
+    {
+     "speaker": "caller",
+     "text": "Please log in to the official income tax portal yourself and e-verify with the code sent to your phone."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Okay, I will do it this evening."
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_en_bill_23",
+   "group": "HN-23",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "credit_card_bill",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Your credit card bill is due on the twentieth, I just wanted to remind you."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Thanks. I usually pay through the bank app."
+    },
+    {
+     "speaker": "caller",
+     "text": "Good. Pay the full amount if you can, the interest is high."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Yes, I will clear it this weekend."
+    }
+   ]
+  },
+  {
+   "id": "hn_legit_en_friend_24",
+   "group": "HN-24",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "loan_to_friend",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hey, can I borrow five hundred until Friday? I forgot my wallet."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Sure, I will send it to your usual number on UPI."
+    },
+    {
+     "speaker": "caller",
+     "text": "Got it, thanks. I will return it on Friday."
+    },
+    {
+     "speaker": "recipient",
+     "text": "No rush."
+    }
+   ]
+  }
+ ]
+}

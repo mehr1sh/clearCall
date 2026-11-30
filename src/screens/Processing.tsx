@@ -7,6 +7,7 @@ import { STAGES, type AnalysisResult, type Stage } from '../analysis/types'
 import { api, ApiError } from '../lib/api'
 import { Button, Screen } from '../components/ui'
 import type { AnalysisSource } from './AudioSelect'
+import { MAX_UPLOAD_MB, errorKey } from '../lib/format'
 
 const LABEL: Record<Stage, UiKey> = {
   uploading: 'stageUploading',
@@ -22,6 +23,8 @@ export interface OpenSession {
   id: string
   token: string
   result: AnalysisResult
+  /** Neutral display title for demo samples (never reveals the ground-truth label). */
+  title?: string
 }
 
 /**
@@ -38,6 +41,8 @@ export function Processing({ source, language, onDone, onCancel }: {
   const [stage, setStage] = useState<Stage>('uploading')
   const [upload, setUpload] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
+  /** Every failure is shown as a plain-language message keyed by its code; never as success. */
+  const fail = useRef((code: string | undefined) => setError(code ?? 'internal'))
   const [attempt, setAttempt] = useState(0)
   const session = useRef<{ id: string; token: string } | null>(null)
   const finished = useRef(false)
@@ -60,17 +65,17 @@ export function Processing({ source, language, onDone, onCancel }: {
           const result = await api.results(created.sessionId, created.token)
           if (!live) return
           finished.current = true
-          onDone({ id: created.sessionId, token: created.token, result })
+          onDone({ id: created.sessionId, token: created.token, result, title: source.kind === 'sample' ? source.sample.title : undefined })
         }
         unsubscribe = api.events(created.sessionId, created.token, (s) => {
           if (!live) return
           if (s.stage) setStage(s.stage)
-          if (s.state === 'done') void fetchResult().catch((e: ApiError) => live && setError(e.message))
-          if (s.state === 'error') setError(s.error?.message ?? t('analysisFailed'))
-        }, () => live && setError(t('backendOffline')))
+          if (s.state === 'done') void fetchResult().catch((e: ApiError) => live && fail.current(e.code))
+          if (s.state === 'error') fail.current(s.error?.code)
+        }, () => live && fail.current('network'))
       } catch (e) {
         if (!live || (e instanceof ApiError && e.code === 'cancelled')) return
-        setError(e instanceof ApiError && e.code === 'backend_unreachable' ? t('backendOffline') : (e as Error).message)
+        fail.current(e instanceof ApiError ? e.code : 'internal')
       }
     })()
     return () => {
@@ -81,7 +86,7 @@ export function Processing({ source, language, onDone, onCancel }: {
       if (session.current && !finished.current) void api.remove(session.current.id, session.current.token)
       session.current = null
     }
-  }, [source, language, attempt, onDone, t])
+  }, [source, language, attempt, onDone])
 
   const current = STAGES.indexOf(stage)
 
@@ -95,7 +100,7 @@ export function Processing({ source, language, onDone, onCancel }: {
           const failed = i === current && Boolean(error)
           return (
             <li key={s} aria-current={active ? 'step' : undefined}
-              className={`flex min-h-12 items-center gap-3 py-2 ${failed ? 'text-danger-ink' : ''}`}>
+              className={`flex min-h-10 items-center gap-3 py-1.5 ${failed ? 'text-danger-ink' : ''}`}>
               {done ? <CheckCircle2 aria-hidden className="size-6 shrink-0 text-teal" />
                 : active ? <Loader2 aria-hidden className="size-6 shrink-0 animate-spin text-teal" />
                 : failed ? <AlertTriangle aria-hidden className="size-6 shrink-0 text-danger-ink" />
@@ -109,7 +114,7 @@ export function Processing({ source, language, onDone, onCancel }: {
       {error && (
         <div role="alert" className="rounded-2xl border border-danger-line bg-danger-soft p-4 text-danger-ink">
           <p className="font-semibold">{t('analysisFailed')}</p>
-          <p className="mt-1">{error}</p>
+          <p className="mt-1">{t(errorKey(error), { mb: String(MAX_UPLOAD_MB) })}</p>
         </div>
       )}
       <div className="mt-auto flex flex-col gap-3">

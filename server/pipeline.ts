@@ -11,7 +11,7 @@ import { normalise } from './audio/normalization'
 import { buildWindows, guessLanguage, segmentWords } from './detection/context-analyzer'
 import { evaluate } from './detection/risk-engine'
 import { verifyGuidanceKeys } from './detection/guidance'
-import { ml, type DiarizeResult } from './ml-client'
+import { CancelledError, ml, type DiarizeResult } from './ml-client'
 import { finish, setStage, type Session } from './sessions/session-manager'
 import { alignWords, attributeSegments, overlapSeconds, speakersFromTurns, unknownWordRate } from './speakers/alignment'
 import { applyAnnotationRoles, applyRoleMapping, roleFromAnnotation, type ReferenceTurn } from './speakers/roles'
@@ -71,7 +71,10 @@ export async function sha256File(file: string): Promise<string> {
 export async function runPipeline(s: Session, input: PipelineInput): Promise<AnalysisResult> {
   const timings: Partial<Record<Stage, number>> = {}
   let t = Date.now()
+  const cancel = s.abort.signal
   const mark = (next: Stage | null, done: Stage) => {
+    // A deleted (cancelled, ended or expired) session stops between stages; nothing more is sent.
+    if (cancel.aborted) throw new CancelledError()
     timings[done] = Date.now() - t
     t = Date.now()
     if (next) setStage(s, next)
@@ -102,7 +105,7 @@ export async function runPipeline(s: Session, input: PipelineInput): Promise<Ana
   let speakers: SpeakerInfo[] = []
   let diarization: DiarizationInfo = { status: 'skipped', model: null, device: null, overlapSeconds: 0, unknownWordRate: 1 }
   if (norm.channelMode === 'split') {
-    const parts = await Promise.all(norm.channels.map((f) => ml.transcribe(f)))
+    const parts = await Promise.all(norm.channels.map((f) => ml.transcribe(f, cancel)))
     asrDevice = parts[0].device
     segments = parts
       .flatMap((p, c) =>
@@ -118,8 +121,8 @@ export async function runPipeline(s: Session, input: PipelineInput): Promise<Ana
     speakers = speakersFromTurns(segments.map((x) => ({ speakerId: x.speakerId!, start: x.startSeconds, end: x.endSeconds })))
     diarization = { status: 'channels', model: null, device: null, overlapSeconds: 0, unknownWordRate: 0 }
   } else {
-    const diarizing: Promise<DiarizeResult | Error> = config.diarizeUrl ? ml.diarize(norm.mono).catch((e: Error) => e) : Promise.resolve(new Error('skipped'))
-    const r = await ml.transcribe(norm.mono)
+    const diarizing: Promise<DiarizeResult | Error> = config.diarizeUrl ? ml.diarize(norm.mono, cancel).catch((e: Error) => e) : Promise.resolve(new Error('skipped'))
+    const r = await ml.transcribe(norm.mono, cancel)
     asrDevice = r.device
     text = r.text
     const d = await diarizing
@@ -156,7 +159,8 @@ export async function runPipeline(s: Session, input: PipelineInput): Promise<Ana
       ...windows.map((w) => ({ id: w.id, text: w.text })),
       ...segments.map((x) => ({ id: x.id, text: x.text, ...(x.speakerRole === 'recipient' ? { axes: [...AXES, 'recipient_response'] } : {}) })),
     ]
-    const c = await ml.classify(items, undefined, AXES)
+    if (cancel.aborted) throw new CancelledError()
+    const c = await ml.classify(items, undefined, AXES, cancel)
     clfDevice = c.device
     schemaVersion = c.schemaVersion
     const byId = new Map(c.results.map((r) => [r.id, r]))
@@ -215,6 +219,7 @@ export async function runPipeline(s: Session, input: PipelineInput): Promise<Ana
     cached: false,
     createdAt: new Date().toISOString(),
   })
+  if (cancel.aborted) throw new CancelledError()
   if (input.allowCache && config.demoCache) await writeCache(sha256, result)
   finish(s, result)
   return result

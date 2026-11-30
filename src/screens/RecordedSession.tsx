@@ -1,18 +1,67 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Pause, Play, RotateCcw, Square, AlertTriangle, ShieldAlert, ShieldCheck, Info, Repeat, Hand, Phone, Trash2, ChevronDown, ArrowLeft, LocateFixed, Quote } from 'lucide-react'
 import { usePrefs } from '../state/prefs'
 import type { AnalysisResult, AnalysisWarning, AudioEvidence, Segment, SpeakerInfo, SpeakerRole } from '../analysis/types'
 import { guidanceFor } from '../engine/guidance'
 import { api } from '../lib/api'
-import { dial, speak, stopSpeaking, useSpeaking } from '../lib/speech'
+import { dial, speak, stopSpeaking, type SpeakResult } from '../lib/speech'
+import { useWarningPlayback } from '../lib/warningPlayback'
 import { Button, IconButton, RiskBadge, VoiceBars } from '../components/ui'
 import { VoiceCommand } from '../components/VoiceCommand'
-import type { Command } from '../i18n'
+import { LANGUAGES, type Command } from '../i18n'
 import { fmtTime, levelAt, warningsHeard } from '../analysis/playback'
 
 /** A role is shown only when there is real evidence for it (never from roleSource 'unknown'). */
 const knownRole = (sp: SpeakerInfo | undefined): SpeakerRole =>
   sp && sp.role !== 'unknown' && sp.roleSource !== 'unknown' ? sp.role : 'unknown'
+
+type SpeechIssue = 'noVoice' | 'timeout' | 'failed'
+/** Why a warning was not heard, or null when it was spoken (or deliberately stopped). */
+export function speechIssue(r: SpeakResult | null): SpeechIssue | null {
+  if (!r || r.spoken) return null
+  const o = r.outcome ?? r.reason
+  if (o === 'no-voice' || o === 'unsupported') return 'noVoice'
+  if (o === 'timeout') return 'timeout'
+  if (o === 'cancelled' || o === 'stopped') return null
+  return 'failed'
+}
+
+/**
+ * Wraps only the exact evidence phrases in <mark>. Whole segments are never coloured just because
+ * one term in them contributed to a warning.
+ */
+export function highlight(text: string, needles: string[]): ReactNode {
+  const ranges: [number, number][] = []
+  const lower = text.toLowerCase()
+  for (const n of needles) {
+    const q = n.trim()
+    if (!q) continue
+    let i = text.indexOf(q)
+    if (i < 0) i = lower.indexOf(q.toLowerCase())
+    if (i >= 0) ranges.push([i, i + q.length])
+  }
+  if (!ranges.length) return text
+  ranges.sort((a, b) => a[0] - b[0])
+  const merged: [number, number][] = []
+  for (const r of ranges) {
+    const last = merged[merged.length - 1]
+    if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1])
+    else merged.push([...r])
+  }
+  const out: ReactNode[] = []
+  let at = 0
+  merged.forEach(([a, b], k) => {
+    if (a > at) out.push(<Fragment key={`t${k}`}>{text.slice(at, a)}</Fragment>)
+    out.push(<mark key={`m${k}`} data-evidence className="rounded bg-amber-soft px-0.5 text-inherit underline decoration-amber-ink decoration-2 underline-offset-4">{text.slice(a, b)}</mark>)
+    at = b
+  })
+  if (at < text.length) out.push(<Fragment key="end">{text.slice(at)}</Fragment>)
+  return out
+}
+
+/** The precise words to mark for one evidence item: the matched phrase when it is in the text, else the quote. */
+const evidenceNeedle = (e: AudioEvidence, segText: string) =>
+  e.phrase && segText.toLowerCase().includes(e.phrase.toLowerCase()) ? e.phrase : e.text
 
 /**
  * Plays the original recording and reveals the transcript and warnings on the audio clock.
@@ -21,7 +70,7 @@ const knownRole = (sp: SpeakerInfo | undefined): SpeakerRole =>
  * Warnings stay on screen until a newer one replaces them; they never auto-dismiss.
  */
 export function RecordedSession({ session, onEnd, onChangeLanguage }: {
-  session: { id: string; token: string; result: AnalysisResult }
+  session: { id: string; token: string; result: AnalysisResult; title?: string }
   onEnd: (cleared: boolean) => void
   onChangeLanguage: () => void
 }) {
@@ -36,14 +85,23 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
   const [playing, setPlaying] = useState(false)
   const [ended, setEnded] = useState(false)
   const [active, setActive] = useState<AnalysisWarning | null>(null)
-  const [noVoice, setNoVoice] = useState(false)
+  const [issue, setIssue] = useState<SpeechIssue | null>(null)
   /** False once the user scrolls away; auto-scroll then stops until "Jump to current". */
   const [following, setFollowing] = useState(true)
   const [roleBusy, setRoleBusy] = useState(false)
   const [roleError, setRoleError] = useState(false)
-  const speaking = useSpeaking()
-  const announced = useRef(new Set<string>())
-  const heldForWarning = useRef(false)
+  /** Warnings already reached on the audio clock (only the newest due one is spoken). */
+  const seen = useRef(new Set<string>())
+
+  // Spoken-warning lifecycle (spec 6.2): pause → speak → resume only if still appropriate.
+  const { machine, snapshot } = useWarningPlayback({
+    isMediaPlaying: () => Boolean(audioRef.current && !audioRef.current.paused),
+    pauseMedia: () => audioRef.current?.pause(),
+    playMedia: () => audioRef.current?.play().catch(() => {}),
+    speak: (text) => speak(text, bcp47, prefs.speed),
+    cancelSpeech: stopSpeaking,
+  }, prefs.lang)
+  const speaking = snapshot.phase === 'speaking'
 
   const segs = r.transcript.segments
   const showAll = ended
@@ -55,32 +113,29 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
   const shown = active ?? (heard.length ? heard[heard.length - 1] : null)
   const earlier = heard.filter((w) => w.id !== shown?.id).reverse()
 
+  /** User-requested speech (Repeat, voice commands): the recording is paused first, never talked over. */
   const say = useCallback(async (text: string) => {
+    await machine.userPause()
     const res = await speak(text, bcp47, prefs.speed)
-    if (res.reason === 'no-voice' || res.reason === 'unsupported') setNoVoice(true)
+    setIssue(speechIssue(res))
     return res
-  }, [bcp47, prefs.speed])
+  }, [machine, bcp47, prefs.speed])
 
   const announce = useCallback(async (w: AnalysisWarning) => {
-    const a = audioRef.current
     setActive(w)
     navigator.vibrate?.([200, 100, 200])
-    if (a && !a.paused) { heldForWarning.current = true; a.pause() }
-    await say(guidanceFor(w, locale).spoken)
-    if (heldForWarning.current && audioRef.current) {
-      heldForWarning.current = false
-      void audioRef.current.play().catch(() => {})
-    }
-  }, [say, locale])
+    const res = await machine.warningDue({ id: w.id, at: w.timestampSeconds, text: guidanceFor(w, locale).spoken })
+    if (res) setIssue(speechIssue(res))
+  }, [machine, locale])
 
   const onTime = useCallback(() => {
     const a = audioRef.current
     if (!a) return
     const now = a.currentTime
     setTime(now)
-    const due = r.warnings.filter((w) => w.timestampSeconds <= now + 0.05 && !announced.current.has(w.id))
-    if (due.length && !heldForWarning.current) {
-      due.forEach((w) => announced.current.add(w.id))
+    const due = r.warnings.filter((w) => w.timestampSeconds <= now + 0.05 && !seen.current.has(w.id))
+    if (due.length) {
+      due.forEach((w) => seen.current.add(w.id))
       void announce(due[due.length - 1])
     }
   }, [r.warnings, announce])
@@ -125,41 +180,56 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
   const togglePlay = () => {
     const a = audioRef.current
     if (!a) return
-    heldForWarning.current = false
-    if (a.paused) {
-      stopSpeaking()
+    // While a warning is being spoken the recording is held, but the session is still running:
+    // Pause then stops the speech and stays paused (spec 6.2).
+    if (a.paused && !speaking) {
       setFollowing(true)
       if (ended) replay()
-      else void a.play().catch(() => {})
-    } else a.pause()
+      else void machine.userPlay()
+    } else void machine.userPause()
   }
 
   const seek = (to: number) => {
     const a = audioRef.current
     if (!a) return
     a.currentTime = to
-    for (const w of r.warnings) if (w.timestampSeconds > to + 0.05) announced.current.delete(w.id)
+    machine.seeked(to + 0.05)
+    for (const w of r.warnings) if (w.timestampSeconds > to + 0.05) seen.current.delete(w.id)
     if (active && active.timestampSeconds > to + 0.05) setActive(null)
     setTime(to)
   }
 
   const replay = () => {
-    stopSpeaking()
-    heldForWarning.current = false
-    announced.current.clear()
+    machine.reset()
+    void stopSpeaking()
+    seen.current.clear()
     setActive(null)
+    setIssue(null)
     setEnded(false)
     setFollowing(true)
     const a = audioRef.current
-    if (a) { a.currentTime = 0; void a.play().catch(() => {}) }
+    if (a) { a.currentTime = 0; void machine.userPlay() }
   }
 
   const end = async (clear: boolean) => {
-    stopSpeaking()
+    await machine.endSession()
     audioRef.current?.pause()
     await api.remove(session.id, session.token)
     onEnd(clear)
   }
+
+  /** Exact evidence words per segment, only for warnings already reached (positive evidence only). */
+  const marks = useMemo(() => {
+    const m = new Map<string, string[]>()
+    const byId = new Map(segs.map((s) => [s.id, s.text]))
+    for (const w of heard) for (const e of w.evidence) {
+      if ((e.polarity ?? 'positive') !== 'positive') continue
+      const segText = byId.get(e.segmentId)
+      if (segText == null) continue
+      m.set(e.segmentId, [...(m.get(e.segmentId) ?? []), evidenceNeedle(e, segText)])
+    }
+    return m
+  }, [heard, segs])
 
   const g = shown ? guidanceFor(shown, locale) : null
   const run = useCallback((cmd: Command) => {
@@ -205,6 +275,8 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
   }
   const userCaller = r.speakers?.find((s) => s.role === 'caller' && s.roleSource !== 'unknown')?.speakerId ?? null
 
+  /** Diarization did not run or failed: say so; never invent speaker labels. */
+  const speakersUnknown = Boolean(r.diarization && r.diarization.status !== 'ok' && r.diarization.status !== 'channels') && !(r.speakers && r.speakers.length >= 2)
   const statusText = level === 'high' ? t('statusDanger') : level === 'caution' ? t('statusCaution') : t('statusNone')
   const progress = duration > 0 ? Math.min(1, time / duration) : 0
   const tone = shown?.riskLevel === 'high'
@@ -234,7 +306,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
           Extra Large text a pinned header would take too much of a phone screen. */}
       <header className="cc-rec-top flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line px-3 py-2">
         <IconButton icon={ArrowLeft} label={t('stop')} onClick={() => void end(false)} />
-        <h1 className="min-w-0 flex-1 basis-[9rem] text-lg font-bold leading-snug [overflow-wrap:anywhere]">{r.source.filename}</h1>
+        <h1 className="min-w-0 flex-1 basis-[9rem] text-lg font-bold leading-snug [overflow-wrap:anywhere]">{session.title ?? r.source.filename}</h1>
         <span role="status" aria-live="polite" className="ml-auto"><RiskBadge risk={level} label={statusText} /></span>
       </header>
 
@@ -270,7 +342,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
           </h2>
           {segs.length === 0 ? <p className="rounded-2xl bg-surface p-4 text-ink-soft">{t('noSpeech')}</p>
             : current ? (
-              <p lang={langAttr(current.language)} className="rounded-3xl border border-teal/30 bg-teal-soft px-5 py-4 text-xl leading-relaxed [overflow-wrap:break-word]">{current.text}</p>
+              <p lang={langAttr(current.language)} className="rounded-3xl border border-teal/30 bg-teal-soft px-5 py-4 text-xl leading-relaxed [overflow-wrap:break-word]">{highlight(current.text, marks.get(current.id) ?? [])}</p>
             ) : <p className="rounded-3xl border border-line bg-surface px-5 py-4 text-ink-soft">{t('transcriptPending')}</p>}
         </section>
 
@@ -286,7 +358,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
             {ev && (
               <div className="mt-4">
                 <h3 className="text-base font-semibold text-ink-soft">{saidHeading(shown, ev)}{evSpeaker && <> · {evSpeaker}</>} · <span className="tabular-nums">{fmtTime(ev.timestampSeconds)}</span></h3>
-                <blockquote lang={langAttr(segs.find((s) => s.id === ev.segmentId)?.language ?? '')} className={`mt-1 border-l-4 pl-4 text-lg leading-relaxed [overflow-wrap:break-word] ${tone.line}`}>“{ev.text}”</blockquote>
+                <blockquote lang={langAttr(segs.find((s) => s.id === ev.segmentId)?.language ?? '')} className={`mt-1 border-l-4 pl-4 text-lg leading-relaxed [overflow-wrap:break-word] ${tone.line}`}>“{highlight(ev.text, ev.phrase ? [evidenceNeedle(ev, ev.text)] : [])}”</blockquote>
               </div>
             )}
 
@@ -297,7 +369,12 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
             <p className="mt-4 flex items-start gap-3 rounded-2xl bg-ink p-4 text-lg font-bold leading-snug text-white">
               <Hand aria-hidden className="mt-0.5 size-6 shrink-0" /><span><span className="sr-only">{t('whatToDo')}: </span>{g.action}</span>
             </p>
-            {noVoice && <p className="mt-2 flex items-start gap-2 text-sm text-ink-soft"><Info aria-hidden className="mt-0.5 size-4 shrink-0" />{t('voiceUnavailable')}</p>}
+            {issue && (
+              <p data-testid="speech-issue" className="mt-2 flex items-start gap-2 text-ink-soft">
+                <Info aria-hidden className="mt-1 size-4 shrink-0" />
+                {issue === 'noVoice' ? `${t('voiceUnavailable')} (${LANGUAGES.find((l) => l.code === prefs.lang)?.native ?? prefs.lang})` : issue === 'timeout' ? t('voiceTimeout') : t('voiceFailed')}
+              </p>
+            )}
             <div className="mt-3 flex flex-col gap-2">
               {prefs.contact && (
                 <Button variant="secondary" icon={Phone} className="w-full border-2 border-teal text-teal" onClick={() => dial(prefs.contact!.phone)}>
@@ -337,6 +414,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
 
           <details ref={transcriptRef} className="group py-1">
             <summary className={summary}><ChevronDown aria-hidden className="size-5 shrink-0 transition-transform group-open:rotate-180" /><span className="flex-1">{t('fullTranscript')}</span></summary>
+            {speakersUnknown && <p className="flex items-start gap-2 pb-2 text-ink-soft"><Info aria-hidden className="mt-1 size-4 shrink-0" />{t('speakersUnavailable')}</p>}
             <ol aria-label={t('transcriptLabel')} className="flex flex-col gap-4 pb-4">
               {visible.map((s) => {
                 const label = speakerLabel(s.speakerId, s.speaker)
@@ -346,7 +424,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
                     <button type="button" onClick={() => seek(s.startSeconds)} className="flex min-h-12 w-full flex-col items-start rounded-2xl px-3 py-2 text-left hover:bg-teal-soft/50"
                       aria-current={isNow ? 'true' : undefined}>
                       <span className="text-sm font-medium text-ink-soft"><span className="tabular-nums">{fmtTime(s.startSeconds)}</span>{label && <> · {label}</>}</span>
-                      <span lang={langAttr(s.language)} className={`mt-0.5 [overflow-wrap:break-word] ${isNow ? 'font-semibold text-teal-dark' : ''} ${s.riskCategories.length ? 'border-l-4 border-amber-line pl-2' : ''}`}>{s.text}</span>
+                      <span lang={langAttr(s.language)} className={`mt-0.5 [overflow-wrap:break-word] ${isNow ? 'font-semibold text-teal-dark' : ''}`}>{highlight(s.text, marks.get(s.id) ?? [])}</span>
                     </button>
                   </li>
                 )
@@ -394,7 +472,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
                   </div>
                   {roleError && <p role="alert" className="mt-2 text-danger-ink">{t('roleSaveFailed')}</p>}
                 </fieldset>
-              ) : (r.diarization && r.diarization.status !== 'ok' && r.diarization.status !== 'channels') ? (
+              ) : speakersUnknown ? (
                 <p className="text-ink-soft">{t('speakersUnavailable')}</p>
               ) : null}
               <p className="text-sm text-ink-soft [overflow-wrap:anywhere]">{r.models.asr.id} · {r.models.classifier.id}{r.diarization?.model ? ` · ${r.diarization.model}` : ''}{r.policy ? ` · ${r.policy.version}` : ''}</p>
@@ -424,7 +502,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
         ) : (
           <div className="flex flex-wrap items-center gap-3">
             <IconButton icon={RotateCcw} label={t('restart')} onClick={replay} className="border border-line" />
-            <IconButton icon={playing ? Pause : Play} label={playing ? t('pause') : t('play')} onClick={togglePlay}
+            <IconButton icon={playing || speaking ? Pause : Play} label={playing || speaking ? t('pause') : t('play')} onClick={togglePlay}
               className="size-14 bg-teal text-white hover:bg-teal-dark" />
             <Button variant="danger" icon={Square} className="min-w-[6rem] flex-1 px-3" onClick={() => void end(false)}>{t('stop')}</Button>
           </div>

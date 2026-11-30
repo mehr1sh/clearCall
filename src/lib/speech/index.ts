@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import { ClearCallSpeech, type RecognitionResult, type SpeakResult, type SpeechCapabilities, type Speed } from './plugin'
+import { checkVoice, type VoiceState, type VoiceStatus } from './voices'
 
-export type { RecognitionResult, SpeakResult, SpeechCapabilities, Speed }
+export type { RecognitionResult, SpeakResult, SpeechCapabilities, Speed, VoiceState, VoiceStatus }
+export type SpeakOutcome = NonNullable<SpeakResult['outcome']>
+
+/** Fill in `outcome`/`started` for plugins (older Android builds) that only report spoken/reason. */
+export function normaliseSpeakResult(r: SpeakResult): SpeakResult {
+  if (r.outcome) return { ...r, started: r.started ?? r.outcome === 'ended' }
+  const outcome: SpeakOutcome = r.spoken ? 'ended'
+    : r.reason === 'stopped' ? 'cancelled'
+    : r.reason === 'no-voice' || r.reason === 'unsupported' || r.reason === 'timeout' ? r.reason
+    : 'error'
+  return { ...r, outcome, started: r.started ?? r.spoken }
+}
 
 export const RATE: Record<Speed, number> = { slow: 0.8, normal: 1, fast: 1.2 }
 
@@ -20,9 +33,9 @@ export async function speak(text: string, language: string, speed: Speed): Promi
   const ticket = ++speakTicket
   setSpeaking(true)
   try {
-    return await ClearCallSpeech.speak({ text, language, rate: RATE[speed] })
-  } catch {
-    return { spoken: false, reason: 'error' }
+    return normaliseSpeakResult(await ClearCallSpeech.speak({ text, language, rate: RATE[speed] }))
+  } catch (err) {
+    return { spoken: false, reason: 'error', outcome: 'error', started: false, errorDetail: String(err) }
   } finally {
     // A newer utterance may have started meanwhile; only it may clear the flag.
     if (ticket === speakTicket) setSpeaking(false)
@@ -78,4 +91,31 @@ export function useSpeechCapabilities(language: string) {
     return () => { live = false }
   }, [language])
   return caps
+}
+
+/**
+ * Voice status for a BCP-47 tag. Browser: real voice list (waits for 'voiceschanged').
+ * Native Android: derived from the plugin's capability report (no voice names available there).
+ */
+export async function getVoiceStatus(language: string): Promise<VoiceStatus> {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const c = await ClearCallSpeech.getSpeechCapabilities({ language })
+      return { state: !c.tts ? 'unsupported' : c.ttsVoiceForLanguage ? 'available' : 'unavailable', language }
+    }
+    return await checkVoice(language)
+  } catch {
+    return { state: 'unavailable', language }
+  }
+}
+
+/** Voice status for the selected language; 'loading' until the check settles, re-checked on change. */
+export function useVoiceStatus(language: string): VoiceStatus {
+  const [st, setSt] = useState<VoiceStatus | null>(null)
+  useEffect(() => {
+    let live = true
+    getVoiceStatus(language).then((v) => live && setSt(v))
+    return () => { live = false }
+  }, [language])
+  return st && st.language === language ? st : { state: 'loading', language }
 }

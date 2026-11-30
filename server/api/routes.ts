@@ -20,9 +20,9 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { config } from '../config'
 import { AudioError } from '../audio/validation'
 import { hasFfmpeg, probe } from '../audio/metadata'
-import { MlError, ml } from '../ml-client'
+import { CancelledError, MlError, ml } from '../ml-client'
 import { runPipeline, setSpeakerRole, type PipelineInput } from '../pipeline'
-import { createSession, deleteSession, fail, getOwned, status, type Session } from '../sessions/session-manager'
+import { createSession, deleteSession, fail, getOwned, sessionCount, status, type Session } from '../sessions/session-manager'
 import { SPEAKER_ROLES, type ReadinessInfo, type SampleInfo, type SpeakerRole } from '../../src/analysis/types'
 import type { Lang } from '../../src/i18n/types'
 import { LOCALES } from '../../src/i18n'
@@ -67,12 +67,16 @@ async function loadSamples(): Promise<(SampleInfo & { abs: string; entry: Manife
     return []
   }
   const out: (SampleInfo & { abs: string; entry: ManifestEntry })[] = []
+  let n = 0
   for (const e of entries.filter((x) => x.demo)) {
     const abs = path.resolve(config.samplesRoot, e.file)
     if (!abs.startsWith(path.resolve(config.samplesRoot) + path.sep)) continue // no path escape
     try {
       const st = await stat(abs)
-      out.push({ id: e.id, filename: path.basename(e.file), language: e.language, label: e.label, title: e.title ?? e.id, durationSeconds: await durationOf(abs), sizeBytes: st.size, abs, entry: e })
+      n += 1
+      // Neutral name and title: the manifest's file name and title would reveal the expected answer.
+      const ext = path.extname(e.file).toLowerCase() || '.audio'
+      out.push({ id: e.id, filename: `sample-call-${n}${ext}`, language: e.language, title: `Sample call ${n}`, durationSeconds: await durationOf(abs), sizeBytes: st.size, abs, entry: e })
     } catch {
       /* listed but not downloaded on this machine */
     }
@@ -95,6 +99,7 @@ function owned(req: FastifyRequest, reply: FastifyReply): Session | null {
 
 function start(s: Session, input: Parameters<typeof runPipeline>[1]) {
   runPipeline(s, input).catch((e: unknown) => {
+    if (e instanceof CancelledError || s.abort.signal.aborted) return // session already deleted
     if (e instanceof AudioError) fail(s, e.code, e.message)
     else if (e instanceof MlError) fail(s, e.code, e.message)
     else {
@@ -105,19 +110,43 @@ function start(s: Session, input: Parameters<typeof runPipeline>[1]) {
   })
 }
 
+/** Only id, device, loaded and schema version leave the server: no paths, errors with paths, or tokens. */
+function strip<T extends { id: string; device: string; loaded: boolean; schemaVersion?: string }>(m: T) {
+  return { id: m.id, device: m.device, loaded: m.loaded, ...(m.schemaVersion ? { schemaVersion: m.schemaVersion } : {}) }
+}
+
 export async function routes(app: FastifyInstance) {
   app.get('/api/health', async (): Promise<ReadinessInfo> => {
     const h = await ml.health().catch((e: Error) => ({ error: e.message }))
     const okMl = !('error' in h)
+    let diarization: ReadinessInfo['diarization'] = { status: 'disabled', device: null, model: null }
+    if (config.diarizeUrl) {
+      const d = await ml.diarizeHealth().catch(() => null)
+      // A lazily loaded service reports loaded=false until first use but is still usable.
+      diarization = d && !d.error ? { status: 'ok', device: d.device, model: d.model } : { status: 'unavailable', device: null, model: null }
+    }
     return {
       backend: 'ok',
       apiBase: config.apiBase,
       ffmpeg: await hasFfmpeg(),
-      ml: okMl ? { reachable: true, asr: h.asr, classifier: h.classifier } : { reachable: false, asr: null, classifier: null, error: h.error },
+      ml: okMl
+        ? { reachable: true, asr: strip(h.asr), classifier: strip(h.classifier) }
+        : { reachable: false, asr: null, classifier: null, error: 'The local model service is not running.' },
+      diarization,
+      activeSessions: sessionCount(),
     }
   })
 
   app.get('/api/samples', async () => ({ samples: (await loadSamples()).map(({ abs: _abs, entry: _entry, ...rest }) => rest) }))
+
+  // Preview a bundled sample before analysis (demo samples only; no path from the client is used).
+  app.get('/api/samples/:id/audio', async (req, reply) => {
+    const sample = (await loadSamples()).find((x) => x.id === (req.params as { id: string }).id)
+    if (!sample) return reply.code(404).send({ error: { code: 'unknown_sample', message: 'That sample recording is not available on this machine.' } })
+    const mime = ({ '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.flac': 'audio/flac', '.ogg': 'audio/ogg' } as Record<string, string>)[path.extname(sample.abs).toLowerCase()] ?? 'application/octet-stream'
+    reply.header('cache-control', 'no-store').header('content-length', sample.sizeBytes).type(mime)
+    return reply.send(createReadStream(sample.abs))
+  })
 
   app.post('/api/sessions', async (req, reply) => {
     const s = await createSession()

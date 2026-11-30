@@ -1,9 +1,20 @@
 /**
  * End-to-end evaluation through the real pipeline (API → FFmpeg → SraVaani → Yama → risk engine).
  *
- *   npx tsx scripts/evaluate.ts run    [--set regression|validation|test] [--api URL]
- *   npx tsx scripts/evaluate.ts report [--set regression|validation|test]          (default: every set with results)
+ *   npx tsx scripts/evaluate.ts run    [--set regression|validation|dev-test] [--api URL]
+ *   npx tsx scripts/evaluate.ts run    --set holdout-2.1 --final                    (ONCE, with frozen code)
+ *   npx tsx scripts/evaluate.ts report [--set regression|validation|dev-test|holdout-2.1]  (default: every non-holdout-next set with results)
  *   npx tsx scripts/evaluate.ts sweep  [--set validation] [--th key=v ...] [--grid key=v1,v2 ...]
+ *
+ * Splits (v2.1): regression (32, inspected in v1), validation (v2 dev, used for tuning), dev-test (the v2 held-out
+ * set, EXPOSED since v2: diagnostic only; `--set test` is accepted as an alias), holdout-2.1 (fresh, run once with
+ * --final; refuses to overwrite an existing final run), holdout-next (reserved for the next release: every command
+ * refuses it unless --i-understand-this-consumes-the-holdout is given). sweep is refused on everything but validation.
+ *
+ * Every `run` also writes a reproducible run record (gitignored) to datasets/eval/runs/<set>-<timestamp>.json:
+ * per recording the audio sha256, transcript, classifications, decision, warnings and processing time, plus the
+ * model ids/revisions (from /api/health and local model files) and a config hash (policy version + thresholds +
+ * contract/schema version).
  *
  * Sets come from `set` in datasets/manifest.json (see evaluation/README.md). Results are written per set to
  * datasets/eval/<set>/results.json (gitignored); the legacy datasets/eval/results.json is read as the
@@ -16,6 +27,7 @@
  *
  * The dataset's label, type and reference are never sent to the API; they are used only here, for scoring.
  */
+import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -23,11 +35,14 @@ import type { AnalysisResult } from '../src/analysis/types'
 import { callMetrics, cer, CATEGORIES, der, eventMatch, mergeConfusion, rate, speakerAssignment, warningEvents, wer, type CallMetrics, type ErrorCount, type Rate, type RefTurn } from '../evaluation/metrics'
 
 const API = argValue('--api') ?? process.env.EVAL_API ?? 'http://127.0.0.1:8787/api'
-const ROOT = path.resolve('datasets')
+const ROOT = path.resolve(process.env.EVAL_DATASETS_ROOT ?? 'datasets') // override only for smoke tests of the harness
 const OUT = path.join(ROOT, 'eval')
 const REPORTS = path.resolve('evaluation', 'reports')
-const SETS = ['regression', 'validation', 'test'] as const
+const SETS = ['regression', 'validation', 'dev-test', 'holdout-2.1', 'holdout-next'] as const
 type SetName = (typeof SETS)[number]
+const HOLDOUTS: readonly SetName[] = ['holdout-2.1', 'holdout-next']
+const CONSUME_FLAG = '--i-understand-this-consumes-the-holdout'
+const MIN_LANG_N = 5
 
 interface Sample {
   id: string; file: string; language: string; label: 'fraud' | 'legitimate'; fraudType: string | null
@@ -45,15 +60,72 @@ function argValue(flag: string): string | undefined {
 function argValues(flag: string): string[] {
   return process.argv.flatMap((a, i) => (a === flag && process.argv[i + 1] ? [process.argv[i + 1]] : []))
 }
+const hasFlag = (f: string) => process.argv.includes(f)
 function setArg(): SetName | undefined {
-  const s = argValue('--set')
+  let s = argValue('--set')
+  if (s === 'test') s = 'dev-test' // legacy name of the exposed v2 held-out set
   if (s && !SETS.includes(s as SetName)) throw new Error(`--set must be one of ${SETS.join(', ')}`)
   return s as SetName | undefined
 }
 
+/**
+ * Holdout guard, applied before anything is read or sent. Every command
+ * goes through here. Throws with the reason; returns the set list the command may touch.
+ */
+function guardSets(cmd: string, only: SetName | undefined, flags: { final: boolean; consume: boolean }): SetName[] {
+  if (only === 'holdout-next' && !flags.consume)
+    throw new Error(`holdout-next is reserved for the next release; refusing ${cmd} without ${CONSUME_FLAG}`)
+  if (cmd === 'sweep' && only && only !== 'validation')
+    throw new Error(`sweep is restricted to the validation set (got --set ${only}); ${HOLDOUTS.includes(only) ? 'holdouts' : 'test results'} must never be used for tuning`)
+  if (cmd === 'run' && only === 'holdout-2.1' && !flags.final)
+    throw new Error('holdout-2.1 is run ONCE with frozen code: pass --final to confirm')
+  if (only) return [only]
+  // No --set: never touch a holdout implicitly (a stored holdout-2.1 result may still be reported).
+  return SETS.filter((s) => !HOLDOUTS.includes(s) || (cmd === 'report' && s === 'holdout-2.1'))
+}
+const flags = () => ({ final: hasFlag('--final'), consume: hasFlag(CONSUME_FLAG) })
+
 async function manifest(): Promise<Sample[]> {
   const samples = (JSON.parse(await readFile(path.join(ROOT, 'manifest.json'), 'utf8')) as { samples: Sample[] }).samples
-  return samples.map((s) => ({ ...s, set: s.set ?? 'regression' }))
+  return samples.map((s) => ({ ...s, set: s.set === ('test' as SetName) ? 'dev-test' : (s.set ?? 'regression') }))
+}
+
+const sha256 = (b: Buffer | string) => createHash('sha256').update(b).digest('hex')
+
+/** Model identity: ids from /api/health plus hashes of the local model config files (and HF refs if present). */
+async function modelRevisions(): Promise<Record<string, unknown>> {
+  const health = await fetch(`${API}/health`).then((r) => r.json()).catch((e: Error) => ({ error: e.message }))
+  const local: Record<string, string> = {}
+  for (const dir of ['sravaani', 'yama-indic']) {
+    for (const f of ['config.json', 'model_meta.json', 'README.md']) {
+      const p = path.resolve('models', dir, f)
+      if (existsSync(p)) local[`${dir}/${f}`] = sha256(await readFile(p))
+    }
+  }
+  for (const card of ['SraVaani-1.0.README.md', 'yama-indic.README.md']) {
+    const p = path.resolve('models', 'cards', card)
+    if (existsSync(p)) local[`cards/${card}`] = sha256(await readFile(p))
+  }
+  const refs = path.resolve('models', 'hf-cache-probe')
+  if (existsSync(refs)) {
+    const { readdir } = await import('node:fs/promises')
+    for (const d of await readdir(refs)) {
+      const main = path.join(refs, d, 'refs', 'main')
+      if (existsSync(main)) local[`hf:${d}`] = (await readFile(main, 'utf8')).trim()
+    }
+  }
+  return { health, localFileSha256: local }
+}
+
+/** Hash of everything that decides the outcome besides the models: policy version, thresholds, contract/schema version. */
+function configHash(r: Pick<Partial<AnalysisResult>, 'policy' | 'contractVersion' | 'models'>): { hash: string; inputs: unknown } {
+  const inputs = {
+    policyVersion: r.policy?.version ?? null,
+    thresholds: r.policy?.thresholds ? Object.fromEntries(Object.entries(r.policy.thresholds).sort()) : null,
+    contractVersion: r.contractVersion ?? null,
+    classifierSchemaVersion: (r.models?.classifier as { schemaVersion?: string } | undefined)?.schemaVersion ?? null,
+  }
+  return { hash: sha256(JSON.stringify(inputs)), inputs }
 }
 
 async function analyse(file: string, name: string): Promise<{ result: AnalysisResult; wallMs: number }> {
@@ -77,22 +149,44 @@ async function analyse(file: string, name: string): Promise<{ result: AnalysisRe
 
 async function run() {
   const only = setArg()
+  const sets = guardSets('run', only, flags())
   const all = await manifest()
-  for (const set of SETS) {
-    if (only && set !== only) continue
+  for (const set of sets) {
+    if (set === 'holdout-2.1' && existsSync(path.join(OUT, set, 'results.json')))
+      throw new Error('holdout-2.1 already has a final run (datasets/eval/holdout-2.1/results.json); it is run only once. Move that file away deliberately if a rerun is truly intended, and say so in the report.')
     const samples = all.filter((s) => s.set === set && existsSync(path.join(ROOT, s.file)))
     if (!samples.length) continue
     const rows: Row[] = []
+    const startedAt = new Date().toISOString()
+    const models = await modelRevisions()
+    const records: unknown[] = []
     for (const sample of samples) {
       // Uploaded as a plain file named only by its id: no label, type or reference reaches the API.
       try {
         const { result, wallMs } = await analyse(sample.file, `${sample.id}${path.extname(sample.file)}`)
         rows.push({ sample, result, wallMs })
+        records.push({
+          id: sample.id, file: sample.file, audioSha256: sha256(await readFile(path.join(ROOT, sample.file))),
+          configHash: configHash(result).hash, models: result.models, policy: result.policy,
+          transcript: result.transcript, windows: result.windows, segmentScores: result.segmentScores, segmentIntents: result.segmentIntents,
+          evidence: result.evidence, decision: result.final, warnings: result.warnings,
+          processing: { wallMs, timings: result.timings },
+        })
         console.log(`${set.padEnd(10)} ${sample.id.padEnd(48)} ${result.final.level.padEnd(8)} warnings=${result.warnings.length} ${(wallMs / 1000).toFixed(1)}s`)
       } catch (e) {
         console.error(`${set.padEnd(10)} ${sample.id.padEnd(48)} FAILED: ${(e as Error).message}`)
+        records.push({ id: sample.id, file: sample.file, audioSha256: sha256(await readFile(path.join(ROOT, sample.file))), error: (e as Error).message })
       }
     }
+    const hashes = [...new Set(rows.map((r) => configHash(r.result).hash))]
+    const runFile = path.join(OUT, 'runs', `${set}-${startedAt.replace(/[:.]/g, '-')}.json`)
+    await mkdir(path.dirname(runFile), { recursive: true })
+    await writeFile(runFile, JSON.stringify({
+      set, startedAt, finishedAt: new Date().toISOString(), api: API, final: set === 'holdout-2.1',
+      models, configHashes: hashes, config: rows[0] ? configHash(rows[0].result).inputs : null,
+      recordings: records,
+    }, null, 1))
+    console.log(`run record: ${path.relative(process.cwd(), runFile)} (config hash ${hashes.join(', ') || 'n/a'})`)
     await mkdir(path.join(OUT, set), { recursive: true })
     await writeFile(path.join(OUT, set, 'results.json'), JSON.stringify(rows))
   }
@@ -102,10 +196,14 @@ async function run() {
 async function load(set: SetName): Promise<Row[] | null> {
   let file = path.join(OUT, set, 'results.json')
   if (!existsSync(file) && set === 'regression' && existsSync(path.join(OUT, 'results.json'))) file = path.join(OUT, 'results.json')
+  if (!existsSync(file) && set === 'dev-test' && existsSync(path.join(OUT, 'test', 'results.json'))) file = path.join(OUT, 'test', 'results.json')
   if (!existsSync(file)) return null
   const byId = new Map((await manifest()).map((s) => [s.id, s]))
   const rows = JSON.parse(await readFile(file, 'utf8')) as Row[]
-  return rows.map((r) => ({ ...r, sample: { ...r.sample, ...(byId.get(r.sample.id) ?? {}) } })).filter((r) => r.sample.set === set)
+  return rows
+    .map((r) => ({ ...r, sample: { ...r.sample, ...(byId.get(r.sample.id) ?? {}) } }))
+    .map((r) => ({ ...r, sample: { ...r.sample, set: r.sample.set === ('test' as SetName) ? 'dev-test' : r.sample.set } }))
+    .filter((r) => r.sample.set === set)
 }
 
 async function reference(s: Sample): Promise<Reference | null> {
@@ -243,15 +341,19 @@ function markdown(r: SetReport): string {
   const L: string[] = []
   L.push(`# Evaluation report: ${r.set} set`, '')
   L.push(`Generated ${r.generatedAt} by \`npx tsx scripts/evaluate.ts report --set ${r.set}\` from stored pipeline results.`, '')
-  if (r.set === 'regression') L.push('> Regression/development set: every recording was inspected during development. These numbers are **not** a fresh holdout.', '')
-  else L.push('> Synthetic MMS-TTS speech from scripts written for ClearCall. Small sample: read the confidence intervals, not the point estimates. Not production evidence.', '')
+  L.push(`> ${SET_NOTE[r.set]}`, '')
+  if (r.set !== 'regression') L.push('> Synthetic MMS-TTS speech from scripts written for ClearCall (telephone-sim entries are a synthetic FFmpeg channel simulation, not real calls). Small sample: read the confidence intervals, not the point estimates. Not production evidence.', '')
   L.push(`Recordings: ${r.n.total} (${r.n.fraud} scam, ${r.n.legitimate} legitimate).`, '')
-  L.push('## Call level', '', cmLine('Any warning (caution or high)', r.callLevel.anyWarning), '', cmLine('High risk only', r.callLevel.highOnly), '')
-  L.push('## By language (any warning)', '', '| language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate |', '|---|---|---|---|---|---|---|---|---|---|')
+  const h = r.callLevel.highOnly
+  L.push('## Call level', '', `- **High-risk false-positive rate** ${fmtRate(h.falsePositiveRate)} (legitimate calls rated High)`, `- **High-risk scam recall** ${fmtRate(h.recall)} (scams rated High)`, '')
+  L.push(cmLine('Any warning (caution or high)', r.callLevel.anyWarning), '', cmLine('High risk only', r.callLevel.highOnly), '')
+  L.push('## By language (any warning)', '', '| language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate | High recall | High FP rate |', '|---|---|---|---|---|---|---|---|---|---|---|---|')
   for (const [l, m] of Object.entries(r.byLanguage)) {
-    const a = m.anyWarning
-    L.push(`| ${l} | ${a.n} | ${a.tp} | ${a.fp} | ${a.tn} | ${a.fn} | ${fmtRate(a.precision)} | ${fmtRate(a.recall)} | ${fmtRate(a.falsePositiveRate)} | ${fmtRate(a.falseNegativeRate)} |`)
+    const a = m.anyWarning, hi = m.highOnly
+    L.push(`| ${l} | ${a.n} | ${a.tp} | ${a.fp} | ${a.tn} | ${a.fn} | ${fmtRate(a.precision)} | ${fmtRate(a.recall)} | ${fmtRate(a.falsePositiveRate)} | ${fmtRate(a.falseNegativeRate)} | ${fmtRate(hi.recall)} | ${fmtRate(hi.falsePositiveRate)} |`)
   }
+  const thin = Object.entries(r.byLanguage).filter(([, m]) => m.anyWarning.n < MIN_LANG_N).map(([l, m]) => `${l} (n=${m.anyWarning.n})`)
+  if (thin.length) L.push('', `**Insufficient examples** (fewer than ${MIN_LANG_N} recordings) for: ${thin.join(', ')}. Do not draw per-language conclusions for these.`)
   L.push('', '## Final level by fraud type / topic', '', '| type | n | high | caution | none |', '|---|---|---|---|---|')
   for (const [t, e] of Object.entries(r.byFraudType).sort()) L.push(`| ${t} | ${e.n} | ${e.high} | ${e.caution} | ${e.none} |`)
   L.push('', '## Event level', '')
@@ -288,10 +390,10 @@ function markdown(r: SetReport): string {
 
 async function report() {
   const only = setArg()
+  const sets = guardSets('report', only, flags())
   await mkdir(REPORTS, { recursive: true })
   let any = false
-  for (const set of SETS) {
-    if (only && set !== only) continue
+  for (const set of sets) {
     const rows = await load(set)
     if (!rows?.length) { console.log(`${set}: no results (run \`scripts/evaluate.ts run --set ${set}\` first)`); continue }
     any = true
@@ -324,7 +426,8 @@ function applyKV(o: Overrides, key: string[], v: number) {
 
 async function sweep() {
   const set = setArg() ?? 'validation'
-  if (set !== 'validation') throw new Error(`sweep is restricted to the validation set (got --set ${set}); test results must never be used for tuning`)
+  guardSets('sweep', set, flags())
+  if (set !== 'validation') throw new Error(`sweep is restricted to the validation set (got --set ${set})`)
   const rows = await load('validation')
   if (!rows?.length) throw new Error('no validation results: run `scripts/evaluate.ts run --set validation` first')
   // Loaded lazily so `report` keeps working while the engine is being changed.
@@ -358,6 +461,14 @@ async function sweep() {
   }
   await mkdir(REPORTS, { recursive: true })
   await writeFile(path.join(REPORTS, 'validation-sweep.json'), JSON.stringify(lines.map((l) => ({ thresholds: l.label, anyWarning: l.any, highOnly: l.high })), null, 1))
+}
+
+const SET_NOTE: Record<SetName, string> = {
+  regression: 'Regression/development set: every recording was inspected during development. These numbers are **not** a fresh holdout.',
+  validation: 'Dev validation set: used for tuning thresholds and policy. Not a holdout.',
+  'dev-test': 'Dev-test (EXPOSED): the v2 held-out set. Its results were inspected after v2 and it is now diagnostic data only, **not** an untouched test set.',
+  'holdout-2.1': 'Holdout-2.1 (final): authored fresh for v2.1 and run once with frozen code. Never used for tuning.',
+  'holdout-next': 'Holdout-next: reserved for the next release. If you are reading this, the holdout has been consumed.',
 }
 
 const cmd = process.argv[2] ?? 'report'

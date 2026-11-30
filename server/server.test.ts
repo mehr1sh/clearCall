@@ -232,6 +232,21 @@ describe('API sessions (fake model service)', async () => {
     expect(list.samples.map((s: { id: string }) => s.id)).toEqual(['ok'])
     const r = await app.inject({ method: 'POST', url: '/api/sessions', payload: { sampleId: 'evil' } })
     expect(r.statusCode).toBe(404)
+    expect((await app.inject({ url: '/api/samples/evil/audio' })).statusCode).toBe(404)
+  })
+
+  it('lists samples without revealing the expected result, and serves a preview', async () => {
+    writeFileSync(path.join(tmp, 'manifest.json'), JSON.stringify({ samples: [{ id: 'legit_x', file: 'a.mp3', language: 'en', label: 'legitimate', title: 'Genuine bank call', demo: true }, { id: 'hidden', file: 'a.wav', language: 'en', label: 'fraud', demo: false }] }))
+    const list = (await app.inject({ url: '/api/samples' })).json() as { samples: Record<string, unknown>[] }
+    expect(list.samples).toHaveLength(1)
+    expect(list.samples[0]).toMatchObject({ id: 'legit_x', filename: 'sample-call-1.mp3', title: 'Sample call 1' })
+    expect(list.samples[0]).not.toHaveProperty('label')
+    expect(JSON.stringify(list)).not.toMatch(/Genuine|legitimate|fraud/)
+    const audio = await app.inject({ url: '/api/samples/legit_x/audio' })
+    expect(audio.statusCode).toBe(200)
+    expect(audio.headers['content-type']).toBe('audio/mpeg')
+    expect(audio.rawPayload.equals(readFileSync(path.join(tmp, 'a.mp3')))).toBe(true)
+    expect((await app.inject({ url: '/api/samples/hidden/audio' })).statusCode).toBe(404) // not a demo sample
   })
 })
 

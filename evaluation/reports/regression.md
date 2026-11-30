@@ -1,12 +1,15 @@
 # Evaluation report: regression set
 
-Generated 2026-11-30T10:10:35.171Z by `npx tsx scripts/evaluate.ts report --set regression` from stored pipeline results.
+Generated 2026-11-30T11:43:14.962Z by `npx tsx scripts/evaluate.ts report --set regression` from stored pipeline results.
 
 > Regression/development set: every recording was inspected during development. These numbers are **not** a fresh holdout.
 
 Recordings: 32 (24 scam, 8 legitimate).
 
 ## Call level
+
+- **High-risk false-positive rate** 0.0% (0/8; 95% CI 0.0%–32.4%) (legitimate calls rated High)
+- **High-risk scam recall** 70.8% (17/24; 95% CI 50.8%–85.1%) (scams rated High)
 
 **Any warning (caution or high)**: TP=22 FP=0 TN=8 FN=2 (n=32)
 - precision 100.0% (22/22; 95% CI 85.1%–100.0%)
@@ -26,11 +29,11 @@ Recordings: 32 (24 scam, 8 legitimate).
 
 ## By language (any warning)
 
-| language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate |
-|---|---|---|---|---|---|---|---|---|---|
-| en | 13 | 8 | 0 | 3 | 2 | 100.0% (8/8; 95% CI 67.6%–100.0%) | 80.0% (8/10; 95% CI 49.0%–94.3%) | 0.0% (0/3; 95% CI 0.0%–56.2%) | 20.0% (2/10; 95% CI 5.7%–51.0%) |
-| hi | 10 | 7 | 0 | 3 | 0 | 100.0% (7/7; 95% CI 64.6%–100.0%) | 100.0% (7/7; 95% CI 64.6%–100.0%) | 0.0% (0/3; 95% CI 0.0%–56.2%) | 0.0% (0/7; 95% CI 0.0%–35.4%) |
-| hinglish | 9 | 7 | 0 | 2 | 0 | 100.0% (7/7; 95% CI 64.6%–100.0%) | 100.0% (7/7; 95% CI 64.6%–100.0%) | 0.0% (0/2; 95% CI 0.0%–65.8%) | 0.0% (0/7; 95% CI 0.0%–35.4%) |
+| language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate | High recall | High FP rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| en | 13 | 8 | 0 | 3 | 2 | 100.0% (8/8; 95% CI 67.6%–100.0%) | 80.0% (8/10; 95% CI 49.0%–94.3%) | 0.0% (0/3; 95% CI 0.0%–56.2%) | 20.0% (2/10; 95% CI 5.7%–51.0%) | 50.0% (5/10; 95% CI 23.7%–76.3%) | 0.0% (0/3; 95% CI 0.0%–56.2%) |
+| hi | 10 | 7 | 0 | 3 | 0 | 100.0% (7/7; 95% CI 64.6%–100.0%) | 100.0% (7/7; 95% CI 64.6%–100.0%) | 0.0% (0/3; 95% CI 0.0%–56.2%) | 0.0% (0/7; 95% CI 0.0%–35.4%) | 71.4% (5/7; 95% CI 35.9%–91.8%) | 0.0% (0/3; 95% CI 0.0%–56.2%) |
+| hinglish | 9 | 7 | 0 | 2 | 0 | 100.0% (7/7; 95% CI 64.6%–100.0%) | 100.0% (7/7; 95% CI 64.6%–100.0%) | 0.0% (0/2; 95% CI 0.0%–65.8%) | 0.0% (0/7; 95% CI 0.0%–35.4%) | 100.0% (7/7; 95% CI 64.6%–100.0%) | 0.0% (0/2; 95% CI 0.0%–65.8%) |
 
 ## Final level by fraud type / topic
 

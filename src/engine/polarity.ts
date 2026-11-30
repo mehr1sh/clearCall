@@ -22,6 +22,7 @@
  */
 import type { EvidencePolarity } from '../analysis/types'
 import { normalise } from './match'
+import { RULES_2_1 } from './policy'
 
 const SHARE_EN = '(share|give|tell|send|enter|type|install|pay|transfer|disclose|reveal|read out|say|provide|ask)'
 
@@ -78,6 +79,29 @@ const QUOTED: RegExp[] = [
   /\bkoi\s+(\S+\s+){0,4}?(mange|maange|puche|bole)\b/,
 ]
 
+/**
+ * Reporting frames that do not depend on the exact reporting verb, because ASR often mishears it
+ * ("वो मेरा ओटीपी मान रहा था" for "माँग रहा था"): a third-person subject with a past-progressive
+ * verb ("वो … X रहा था", "he was …ing"), or "I got a call / someone called me". Used only when the
+ * same segment does not also address a direct request to the listener (`DIRECT_REQUEST`), so a
+ * caller cannot hide "अपना OTP बताइए" behind a report.
+ */
+const REPORT_FRAME: RegExp[] = [
+  /(^|\s)(वो|वह|वे|उसने|उन्होंने|कोई)\s+(\S+\s+){0,4}?\S+\s+(रहा|रही|रहे)\s+(था|थी|थे)(\s|$)/,
+  /(फोन|फ़ोन|कॉल|मैसेज)\s+(\S+\s+)?(आया|आई)\s+(था|थी)/,
+  /\b(woh|wo|vo|voh|koi)\s+(\S+\s+){0,4}?\S+\s+(raha|rahi|rahe)\s+(tha|thi|the)\b/,
+  /\b(he|she|they|someone|somebody|the caller|a man|a woman)\s+(was|were)\s+\S+ing\b/,
+  /\b(i|we)\s+(got|received|had)\s+(a|this|that|some)\s+(\S+\s+)?(call|phone call|message|sms)\b/,
+  /\b(someone|somebody|a man|a woman|a caller)\s+(called|rang|phoned|messaged|texted)\s+(me|us)\b/,
+]
+/** A request addressed to the listener in the same segment (keeps a reporting frame from hiding it). */
+const DIRECT_REQUEST: RegExp[] = [
+  /(बताइए|बताइये|बताओ|बता दो|बता दीजिए|बोलिए|बोलो|दीजिए|दीजिये|भेजिए|भेजो|डालिए|डालो|पढ़िए|पढ़ो|शेयर कीजिए|शेयर करो)(\s|$)/,
+  /\b(bataiye|batao|bata do|boliye|bolo|dijiye|bhejiye|bhejo|daliye|dalo|padhiye|padho)\b/,
+  /\b(tell|give|send|share|read)\s+(me|us)\b/,
+  /\b(please|kindly)\s+(tell|give|send|share|read|confirm|enter|install|click|open)\b/,
+]
+
 /** Start of a segment that carries a prohibition back to the previous one ("तो मत देना", "then don't"). */
 const CARRY_NEGATION = [
   /^(तो|तब|पर|लेकिन)\s+(\S+\s+){0,2}?(मत|नहीं|कभी नहीं)/,
@@ -110,6 +134,7 @@ export function polarityOf(text: string, next?: string | null): EvidencePolarity
     return FIRST_PERSON.test(` ${n} `) || FIRST_PERSON_VERB.test(n) ? 'refused' : 'negated'
   }
   if (anyMatch(QUOTED, raw) || anyMatch(QUOTED, n)) return 'quoted'
+  if (RULES_2_1.reportFrame && anyMatch(REPORT_FRAME, ` ${n} `) && !anyMatch(DIRECT_REQUEST, ` ${n} `)) return 'quoted'
   if (next && anyMatch(CARRY_NEGATION, normalise(next))) return 'negated'
   return 'positive'
 }

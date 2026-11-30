@@ -22,6 +22,8 @@ export interface Session {
   originalPath?: string
   originalMime?: string
   result?: AnalysisResult
+  /** Aborted when the session is deleted (cancel, end, expiry): stops model calls still in flight. */
+  abort: AbortController
   /** Interface language hint used for keyword matching; kept so re-assessment gives the same result. */
   languageHint?: string
   events: EventEmitter
@@ -48,6 +50,7 @@ export async function createSession(): Promise<Session> {
     state: 'uploading',
     stage: 'uploading',
     events: new EventEmitter(),
+    abort: new AbortController(),
   }
   s.events.setMaxListeners(20)
   sessions.set(id, s)
@@ -91,6 +94,7 @@ export async function deleteSession(id: string) {
   const s = sessions.get(id)
   sessions.delete(id)
   if (s) {
+    s.abort.abort()
     s.events.emit('deleted')
     s.events.removeAllListeners()
     s.result = undefined

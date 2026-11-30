@@ -44,11 +44,20 @@ function check<T>(schema: z.ZodTypeAny, data: unknown, what: string): T {
   return r.data as T
 }
 
-async function call<T>(path: string, init: RequestInit, timeoutMs = config.mlTimeoutMs, base = config.mlUrl): Promise<T> {
+export class CancelledError extends Error {
+  constructor() {
+    super('cancelled')
+  }
+}
+
+async function call<T>(path: string, init: RequestInit, timeoutMs = config.mlTimeoutMs, base = config.mlUrl, cancel?: AbortSignal): Promise<T> {
+  if (cancel?.aborted) throw new CancelledError()
   let res: Response
   try {
-    res = await fetch(`${base}${path}`, { ...init, signal: AbortSignal.timeout(timeoutMs) })
+    const signal = cancel ? AbortSignal.any([AbortSignal.timeout(timeoutMs), cancel]) : AbortSignal.timeout(timeoutMs)
+    res = await fetch(`${base}${path}`, { ...init, signal })
   } catch {
+    if (cancel?.aborted) throw new CancelledError()
     throw new MlError('ml_unreachable', 'The local model service is not running.')
   }
   if (res.status === 503) throw new MlError('ml_not_ready', ((await res.json().catch(() => ({}))) as { detail?: string }).detail ?? 'Models are not loaded yet.')
@@ -58,25 +67,27 @@ async function call<T>(path: string, init: RequestInit, timeoutMs = config.mlTim
 
 export const ml = {
   health: () => call<Health>('/health', {}, 5000),
-  async transcribe(wavPath: string): Promise<TranscribeResult> {
+  async transcribe(wavPath: string, cancel?: AbortSignal): Promise<TranscribeResult> {
     const body = new FormData()
     body.append('file', new Blob([await readFile(wavPath)], { type: 'audio/wav' }), 'audio.wav')
-    return check(TranscribeResponseSchema, await call<unknown>('/transcribe', { method: 'POST', body }), 'transcribe')
+    return check(TranscribeResponseSchema, await call<unknown>('/transcribe', { method: 'POST', body }, config.mlTimeoutMs, config.mlUrl, cancel), 'transcribe')
   },
-  async classify(items: { id: string; text: string; axes?: string[] }[], signals?: Signal[], axes?: string[]): Promise<ClassifyResult> {
-    const r = await call<unknown>('/classify', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ items, signals, axes }),
-    })
+  async classify(items: { id: string; text: string; axes?: string[] }[], signals?: Signal[], axes?: string[], cancel?: AbortSignal): Promise<ClassifyResult> {
+    const r = await call<unknown>(
+      '/classify',
+      { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items, signals, axes }) },
+      config.mlTimeoutMs,
+      config.mlUrl,
+      cancel,
+    )
     return check(ClassifyResponseSchema, r, 'classify')
   },
   /** Optional speaker diarization (pyannote service). Throws MlError when unavailable; callers degrade. */
-  async diarize(wavPath: string): Promise<DiarizeResult> {
+  async diarize(wavPath: string, cancel?: AbortSignal): Promise<DiarizeResult> {
     if (!config.diarizeUrl) throw new MlError('ml_unreachable', 'Diarization is disabled.')
     const body = new FormData()
     body.append('file', new Blob([await readFile(wavPath)], { type: 'audio/wav' }), 'audio.wav')
-    const r = await call<unknown>('/diarize', { method: 'POST', body }, config.diarizeTimeoutMs, config.diarizeUrl)
+    const r = await call<unknown>('/diarize', { method: 'POST', body }, config.diarizeTimeoutMs, config.diarizeUrl, cancel)
     return check(DiarizeResponseSchema, r, 'diarize')
   },
   diarizeHealth: () => call<{ model: string; device: string; loaded: boolean; error?: string | null }>('/health', {}, 3000, config.diarizeUrl),

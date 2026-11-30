@@ -1,5 +1,5 @@
 /**
- * ClearCall risk policy 2.0.0: thresholds, Yama intent → category mapping, and the gate applied
+ * ClearCall risk policy 2.1.0: thresholds, Yama intent → category mapping, and the gate applied
  * on top of detect.ts `levelFor`.
  *
  * Scoring base (unchanged): `levelFor(categories)` from detect.ts. Points per category, and
@@ -12,6 +12,9 @@
  *   rule 8  an unverified payment instruction is High only together with coercion (threat,
  *           urgency, isolation) or an institutional claim; on its own it is capped at Caution.
  *
+ * Policy 2.1.0 adds actor / destination rules 11-18 (RULES_2_1 below, implemented in actor.ts,
+ * polarity.ts and fusion.ts): who requests what to which destination. No threshold changed.
+ *
  * Severity (documented, used for the gate and for the evidence trail):
  *   high    direct credential request, remote-access request (rules 5, 6): High on their own.
  *   medium  unverified payment / payment approval, link, threat.
@@ -22,7 +25,32 @@ import type { Category } from '../i18n/types'
 import type { ClaimedIdentity, PressureTactic, RequestedAction, VerificationBehaviour } from '../analysis/types'
 import { levelFor, type RiskLevel } from './detect'
 
-export const POLICY_VERSION = '2.0.0'
+export const POLICY_VERSION = '2.1.0'
+
+/**
+ * Policy 2.1 rules (actor.ts, polarity.ts, fusion.ts). All are on in the product; the switches exist
+ * only so evaluation/diagnostics/ablate.ts can measure each rule's effect on the exposed sets.
+ */
+export const RULES_2_1 = {
+  /** 11: the speaker paying / doing the act themselves is not a request to the listener. */
+  selfAction: true,
+  /** 12: identity-data request after an institutional claim is credential evidence. */
+  identityRequest: true,
+  /** 13: the speaker handing over payment details is payment evidence. */
+  providesDestination: true,
+  /** 14: paying through the payee's own channel is neither unverified transfer nor link. */
+  officialChannel: true,
+  /** 15: advice to hang up and call the official number is never urgency / link / isolation. */
+  verificationAdvice: true,
+  /** 16: model-only link evidence needs the sentence to mention a link / website / app / message. */
+  linkAnchor: true,
+  /** 17: "an OTP arrived" without a disclosure request is not credential evidence. */
+  otpArrival: true,
+  /** 18: lone urgency / isolation is held back in a call where verification was encouraged. */
+  holdLowWhenVerified: true,
+  /** polarity: reporting frames independent of the (possibly misheard) reporting verb. */
+  reportFrame: true,
+}
 
 /** Per-category model thresholds (spec 9). Keys follow the spec's names. */
 export type PolicyThresholdKey =

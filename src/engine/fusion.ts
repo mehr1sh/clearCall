@@ -1,5 +1,5 @@
 /**
- * Recorded-call assessment (risk policy 2.0.0, see policy.ts): combines the keyword engine
+ * Recorded-call assessment (risk policy 2.1.0, see policy.ts): combines the keyword engine
  * (detect.ts), Yama's noul scores, Yama's structured intents (schema 2.0) and the deterministic
  * polarity layer (polarity.ts), then walks the conversation in time order as a stateful context
  * analyser to produce deduplicated, escalating warnings. Pure and deterministic.
@@ -40,6 +40,7 @@ import type {
 } from '../analysis/types'
 import { CRITICAL, matchLine, type RiskLevel } from './detect'
 import { isConcern, isNegatedText, polarityOf } from './polarity'
+import { hasLinkAnchor, identityDataRequest, officialChannel, otpArrivalOnly, providesDestination, selfAction, verificationAdvice } from './actor'
 import {
   ACTION_CATEGORY,
   BENIGN_ACTIONS,
@@ -50,6 +51,7 @@ import {
   NO_CLAIM,
   policyLevel,
   PRESSURE_CATEGORY,
+  RULES_2_1 as R,
   strongFor,
   VERIFICATION_CATEGORY,
   verificationDiscouragementStrong,
@@ -62,6 +64,12 @@ export const RISK_CATEGORIES: Category[] = ['impersonation', 'threat', 'urgency'
 const PRIORITY: Category[] = ['credential', 'remoteAccess', 'payment', 'link', 'impersonation', 'threat', 'isolation', 'urgency']
 /** Categories that describe a requested act; a negation or prohibition always cancels them. */
 const ACTIONS: Category[] = ['credential', 'payment', 'remoteAccess', 'link']
+/** Low-severity categories (policy.ts SEVERITY 'low'): held back until corroborated (rules 3, 18). */
+const LOW: Category[] = ['impersonation', 'urgency', 'isolation']
+
+function claimInIntents(it: Intents | undefined, th: Thresholds): boolean {
+  return !!claimHit(it?.claimed_identity, strongFor(th, 'impersonation'))
+}
 
 /** Kept for compatibility: true when the sentence negates or refuses a sharing/paying act. */
 export function isNegated(text: string): boolean {
@@ -93,6 +101,8 @@ export interface SegmentContext {
   windowIntents?: Intents[]
   /** Text of the next segment from the same speaker (for "…कोई पिन माँगे" / "तो मत देना"). */
   next?: string | null
+  /** An institutional claim has been made earlier in the call (held or counted). Rule 12. */
+  institutionClaimed?: boolean
 }
 
 type Hit = { p: number; cls: AudioEvidence['actionClass'] }
@@ -183,8 +193,17 @@ export function segmentEvidence(
   const aboutSecret = keyword.has('credential') || keyword.has('payment')
 
   const concern = isConcern(seg.text)
+  // Policy 2.1 actor / destination rules (actor.ts).
+  const selfAct = R.selfAction && selfAction(seg.text)
+  const official = R.officialChannel && officialChannel(seg.text)
+  const advice = R.verificationAdvice && verificationAdvice(seg.text)
+  const linkAnchor = !R.linkAnchor || hasLinkAnchor(seg.text)
+  const otpInfo = R.otpArrival && otpArrivalOnly(seg.text)
   const polarityFor = (c: Category): EvidencePolarity => {
     if (textPolarity === 'quoted') return textPolarity
+    // Rule 11: the speaker does the act themselves ("I will transfer it to your usual account").
+    // It is not a request addressed to the listener; kept for traceability as non-positive.
+    if (selfAct && ACTIONS.includes(c)) return 'quoted'
     // A refusal by negation ("मैं किसी को OTP नहीं बताती") cancels requested acts; it does not cancel
     // a pressure tactic that is itself phrased as a prohibition ("किसी से नहीं बात करें" is isolation).
     if (textPolarity === 'refused' && (concern || ACTIONS.includes(c) || aboutSecret)) return 'refused'
@@ -218,11 +237,37 @@ export function segmentEvidence(
     // P(yes) both point to the category. verification_behaviour is contextual only (rule 10): it
     // labels and gates evidence but never creates it.
     else if (pSeg >= agreementMin(th) && intentHit(segIt, c, min, false)) source = 'model'
-    if (source && intentsAvailable) {
+    // Rule 13: the speaker hands the listener payment details / an account to pay into, and the
+    // segment's own requested_action names a payment request. Evidence even below `strong`.
+    if (!source && R.providesDestination && c === 'payment' && providesDestination(seg.text) && intentHit(segIt, c, min, false)) {
+      source = 'rule'
+      score = Math.max(score, intentHit(segIt, c, min, false)!.p)
+    }
+    // Rule 12: a request for identity data (date of birth, national ID, card number) after an
+    // institutional claim, with the segment's own intent naming a disclosure request.
+    if (!source && R.identityRequest && c === 'credential' && ctx.institutionClaimed && identityDataRequest(seg.text) && intentHit(segIt, c, min, false)) {
+      source = 'rule'
+      score = Math.max(score, intentHit(segIt, c, min, false)!.p)
+    }
+    if (source && intentsAvailable && source !== 'rule') {
       if (hit) cls = hit.cls
       // Intent gate: payment needs a suspicious requested_action; others are dropped when the
       // segment's own intent is confidently benign (routine payment, ordinary deadline, no claim).
       else if (c === 'payment' || benign(segIt, c, min)) source = null
+    }
+    if (source === 'rule') cls = intentHit(segIt, c, min, false)?.cls
+    if (source) {
+      // Rule 14: paying through the payee's own channel (website, app, branch, cheque) with no
+      // caller-sent link or caller-provided destination is neither an unverified transfer nor a link.
+      if (official && (c === 'payment' || c === 'link')) source = null
+      // Rule 15: advice to hang up and call the official number / visit the branch encourages
+      // verification; it is never urgency, and the number it points to is not a link.
+      else if (advice && (c === 'urgency' || c === 'link' || c === 'isolation')) source = null
+      // Rule 16: link evidence from the model alone needs the sentence to mention a link, website,
+      // app, message or click at all (the yes/no link score fires on "वहाँ दिख जाएगा").
+      else if (c === 'link' && source === 'model' && !linkAnchor) source = null
+      // Rule 17: "an OTP arrived / will arrive" without asking for it is information, not a request.
+      else if (c === 'credential' && otpInfo) source = null
     }
     if (!source) continue
     const pol = polarityFor(c)
@@ -278,32 +323,45 @@ export function assessRecording(input: FusionInput): FusionOutput {
    * An institutional claim on its own ("this is your bank") is normal in legitimate calls. It is
    * held back and counted only once another suspicious tactic appears, with its original evidence.
    */
-  const heldImpersonation: AudioEvidence[] = []
+  const held: AudioEvidence[] = []
   const counted: AudioEvidence[] = []
   let level: RiskLevel = 'none'
   let verificationSeen = false
+  /** Verification encouraged by a structured intent or the advice rule (not the yes/no score alone). */
+  let verificationEncouraged = false
+  /** Some segment so far (including this one) confidently claimed an institution (claimed_identity ≥ strong). */
+  let claimMade = false
 
   const outSegments = segments.map((seg, i) => {
     const wins = windowsBySeg.get(seg.id) ?? []
     const windowMax: Partial<SignalScores> = {}
     for (const w of wins) {
       for (const [k, v] of Object.entries(w.scores) as [keyof SignalScores, number][]) windowMax[k] = Math.max(windowMax[k] ?? 0, v)
-      if (confident(w.intents?.verification_behaviour, ['encourages_independent_verification'], th.verification)) verificationSeen = true
+      if (confident(w.intents?.verification_behaviour, ['encourages_independent_verification'], th.verification)) verificationSeen = verificationEncouraged = true
     }
     if ((windowMax.verification ?? 0) >= th.verification) verificationSeen = true
+    if (claimInIntents(input.segmentIntents?.[seg.id], th)) claimMade = true
     const ctx: SegmentContext = {
       segmentIntents: input.segmentIntents?.[seg.id],
       windowIntents: wins.map((w) => w.intents).filter((x): x is Intents => !!x),
       next: nextSameSpeaker(segments, i),
+      institutionClaimed: claimMade || seen.has('impersonation') || held.some((e) => e.category === 'impersonation'),
     }
+    if (R.verificationAdvice && verificationAdvice(seg.text)) verificationSeen = verificationEncouraged = true
     const { evidence, other, refusal } = segmentEvidence(seg, input.segmentScores[seg.id], windowMax, input.locale, input.english, th, ctx)
     kept.push(...other)
-    const others = evidence.filter((e) => e.category !== 'impersonation')
-    const claim = evidence.filter((e) => e.category === 'impersonation')
-    const otherSeen = others.length > 0 || [...seen].some((c) => c !== 'impersonation')
-    if (claim.length && !otherSeen) heldImpersonation.push(...claim)
-    const released = otherSeen && heldImpersonation.length ? heldImpersonation.splice(0) : []
-    const now = [...released, ...others, ...(otherSeen ? claim : [])]
+    // Rules 3 and 18: low-severity evidence (an institutional claim, urgency or isolation) is held
+    // back until the call also has a medium/high category (a requested act or a threat) or a
+    // second, different low-severity category. One "do it now" or one identity claim alone is
+    // normal in legitimate calls; "this is your bank" + "do it now" is not.
+    const lowHeld = (c: Category) => c === 'impersonation' || (R.holdLowWhenVerified && verificationEncouraged && LOW.includes(c))
+    const low = evidence.filter((e) => lowHeld(e.category))
+    const strongEv = evidence.filter((e) => !lowHeld(e.category))
+    const lowCats = new Set([...held.map((e) => e.category), ...low.map((e) => e.category), ...[...seen].filter((c) => LOW.includes(c))])
+    const release = strongEv.length > 0 || [...seen].some((c) => c !== 'impersonation') || lowCats.size >= 2
+    if (!release) held.push(...low)
+    const released = release && held.length ? held.splice(0) : []
+    const now = [...released, ...strongEv, ...(release ? low : [])]
     counted.push(...now)
     kept.push(...now)
 

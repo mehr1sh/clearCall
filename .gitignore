@@ -62,5 +62,7 @@ server/dist/
 .venv-diar/
 !datasets/eval-scripts/
 !datasets/heldout/
+!datasets/holdout-2.1/
+!datasets/holdout-next/
 # UI layout fixture built from a local FraudAlign transcript (CC BY-NC): local only
 src/test/fixtures/analysis-v2.json

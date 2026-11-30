@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { BadgeAlert, IndianRupee, Landmark, ChevronRight, FileAudio, Upload, ShieldAlert, ShieldCheck, Info, type LucideIcon } from 'lucide-react'
+import { BadgeAlert, IndianRupee, Landmark, ChevronRight, FileAudio, Upload, Info, type LucideIcon } from 'lucide-react'
 import { usePrefs } from '../state/prefs'
 import { SCENARIOS } from '../data/scenarios'
 import type { ScenarioId } from '../i18n'
 import type { SampleInfo } from '../analysis/types'
 import { api } from '../lib/api'
-import { formatDuration } from '../lib/format'
+import { formatDuration, neutralSamples } from '../lib/format'
+import { LANGUAGES } from '../i18n'
 import { VoiceCommand } from '../components/VoiceCommand'
 import { Screen } from '../components/ui'
 
@@ -21,6 +22,7 @@ export function Scenarios({ onPick, onBack, onChangeLanguage, onSample, onImport
   onImport?: () => void
 }) {
   const { t } = usePrefs()
+  const langName = (code: string) => code === 'hinglish' || code === 'hi-en' ? t('langHinglish') : LANGUAGES.find((l) => l.code === code)?.native ?? code
   const [load, setLoad] = useState<Load>({ state: 'loading' })
 
   useEffect(() => {
@@ -37,32 +39,33 @@ export function Scenarios({ onPick, onBack, onChangeLanguage, onSample, onImport
           <p className="text-lg text-ink-soft">{t('checkRecordingBody')}</p>
           <section aria-labelledby="samples-h" className="flex flex-col gap-3">
             <h2 id="samples-h" className="text-lg font-bold">{t('sampleCalls')}</h2>
+            <p className="-mt-1 text-ink-soft">{t('sampleHint')}</p>
             {load.state === 'offline' && (
               <p className="flex items-start gap-2 rounded-2xl border border-amber-line bg-amber-soft p-3 text-amber-ink"><Info aria-hidden className="mt-1 size-4 shrink-0" />{t('backendOffline')}</p>
             )}
             {load.state === 'ok' && load.samples.length === 0 && <p className="text-ink-soft">{t('noSamples')}</p>}
             {load.state === 'ok' && (
               <ul className="flex flex-col gap-3">
-                {load.samples.map((s) => (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSample(s)}
-                      className="group flex w-full items-center gap-4 rounded-3xl border border-line bg-surface p-4 text-left shadow-card transition hover:border-teal/40 hover:shadow-lift"
-                    >
-                      <span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${s.label === 'fraud' ? 'bg-danger-soft text-danger-ink' : 'bg-teal-soft text-teal'}`}>
-                        {s.label === 'fraud' ? <ShieldAlert aria-hidden className="size-7" /> : <ShieldCheck aria-hidden className="size-7" />}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-bold leading-snug [overflow-wrap:break-word]">{s.title}</span>
-                        <span className="mt-1 block text-ink-soft [overflow-wrap:anywhere]">
-                          {s.label === 'fraud' ? t('sampleFraud') : t('sampleLegit')} · {formatDuration(s.durationSeconds)}
+                {neutralSamples(load.samples).map(({ sample: s, n, displayFile }) => {
+                  // Neutral title and filename: the ground-truth label is never shown before analysis.
+                  const title = `${t('sampleCallN', { n: String(n) })} · ${langName(s.language)}`
+                  return (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        onClick={() => onSample({ ...s, title, filename: displayFile })}
+                        className="group flex w-full items-center gap-4 rounded-3xl border border-line bg-surface p-4 text-left shadow-card transition hover:border-teal/40 hover:shadow-lift"
+                      >
+                        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-soft text-teal"><FileAudio aria-hidden className="size-6" /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-lg font-bold leading-snug [overflow-wrap:break-word]">{title}</span>
+                          <span className="mt-0.5 block text-ink-soft tabular-nums">{formatDuration(s.durationSeconds)}</span>
                         </span>
-                      </span>
-                      <ChevronRight aria-hidden className="size-6 shrink-0 text-ink-soft transition group-hover:translate-x-0.5 group-hover:text-teal" />
-                    </button>
-                  </li>
-                ))}
+                        <ChevronRight aria-hidden className="size-6 shrink-0 text-ink-soft transition group-hover:translate-x-0.5 group-hover:text-teal" />
+                      </button>
+                    </li>
+                  )
+                })}
               </ul>
             )}
             <button
@@ -77,7 +80,6 @@ export function Scenarios({ onPick, onBack, onChangeLanguage, onSample, onImport
               </span>
               <FileAudio aria-hidden className="size-6 shrink-0 text-teal" />
             </button>
-            <p className="text-sm text-ink-soft">{t('recordingNote')}</p>
           </section>
           <h2 className="mt-2 text-lg font-bold">{t('practiceCalls')}</h2>
         </>

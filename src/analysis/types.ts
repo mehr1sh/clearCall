@@ -301,11 +301,16 @@ export interface SessionStatus {
   error?: { code: string; message: string }
 }
 
+/**
+ * A bundled demo recording. The server sends only neutral details: no label, and a neutral
+ * filename and title, so the expected result is never revealed before analysis.
+ */
 export interface SampleInfo {
   id: string
+  /** Neutral, e.g. 'sample-call-2.mp3'. */
   filename: string
   language: string
-  label: 'fraud' | 'legitimate'
+  /** Neutral, e.g. 'Sample call 2'. */
   title: string
   durationSeconds: number
   sizeBytes: number
@@ -315,5 +320,12 @@ export interface ReadinessInfo {
   backend: 'ok'
   apiBase: string
   ml: { reachable: boolean; asr: ModelInfo['asr'] | null; classifier: ModelInfo['classifier'] | null; error?: string }
+  /**
+   * Optional speaker diarization. 'disabled': not configured (DIARIZE_URL empty). 'unavailable':
+   * configured but not reachable or not loaded. Never includes paths, tokens or URLs.
+   */
+  diarization: { status: 'ok' | 'disabled' | 'unavailable'; device: string | null; model: string | null }
   ffmpeg: boolean
+  /** Number of active analysis sessions (no ids or content). */
+  activeSessions: number
 }

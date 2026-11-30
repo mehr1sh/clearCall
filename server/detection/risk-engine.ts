@@ -1,7 +1,8 @@
 /**
  * Server entry to ClearCall's TypeScript risk engine (src/engine). The scoring rules live in
- * detect.ts; policy.ts (risk policy 2.0.0) gates them; fusion.ts adds Yama noul scores and
- * structured intents, the negation/quotation layer, speaker roles and chronological deduplication.
+ * detect.ts; policy.ts (risk policy 2.1.0) gates them; fusion.ts adds Yama noul scores and
+ * structured intents, the negation/quotation layer, the actor/destination rules (actor.ts), speaker
+ * roles and chronological deduplication.
  */
 import { LOCALES } from '../../src/i18n'
 import type { Lang } from '../../src/i18n/types'

@@ -39,6 +39,8 @@ export interface Created {
 export const api = {
   health: async () => json<ReadinessInfo>(await req('/health')),
   samples: async () => (await json<{ samples: SampleInfo[] }>(await req('/samples'))).samples,
+  /** Preview URL for a bundled sample (served by the local backend). */
+  sampleAudioUrl: (id: string) => `${API_BASE}/samples/${encodeURIComponent(id)}/audio`,
 
   /** Uploads the actual recording. `onProgress` reports real upload bytes. */
   upload(file: File, language: string | null, onProgress?: (sent: number, total: number) => void, signal?: AbortSignal): Promise<Created> {
