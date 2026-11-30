@@ -4,7 +4,9 @@
 
 ClearCall is a privacy-first, voice-powered scam protection companion for elderly citizens, retirees and first-time digital banking users in India. It teaches people to recognise social-engineering phone scams, explains *why* a call is dangerous in plain spoken language, and gives one clear safe action.
 
-> **Prototype for the India Runs on Voice hackathon.** ClearCall plays *sample* conversations. It does not and cannot listen to, record or intercept real phone calls.
+> **Prototype for the India Runs on Voice hackathon.** ClearCall analyses **recorded** conversations (sample recordings or a file you import) with two locally running pretrained models, and also offers scripted practice calls. It does **not** capture SIM calls or intercept live cellular calls.
+
+**Quick start (web demo with real models):** `./scripts/setup.sh`, then `./scripts/run_local.sh`, then open http://localhost:3000. Details are below and in [MODEL_SETUP.md](MODEL_SETUP.md), [DEMO_GUIDE.md](DEMO_GUIDE.md), [TEST_RESULTS.md](TEST_RESULTS.md) and [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md).
 
 ---
 
@@ -100,6 +102,120 @@ English, Hindi, Tamil, Telugu, Bengali, Marathi, Kannada and Malayalam. The inte
 
 Planned method: a small supervised study with older adults (with consent), randomised to ClearCall practice vs. no practice, followed by a scripted simulated scam call. We would also build a held-out set of legitimate conversations (bank reminders, family calls, delivery calls) to measure false warnings.
 
+## Recorded-call analysis (audio intelligence pipeline)
+
+```
+ React app (phone UI)                Node.js API (server/)                       Python model service (asr/, intelligence/)
+ ───────────────────                 ─────────────────────                       ──────────────────────────────────────────
+ pick sample / import file
+ consent ─── upload (multipart) ──▶ 1 session + temp dir (token-owned)
+                                    2 validate: magic bytes, ffprobe, size, duration
+                                    3 FFmpeg → 16 kHz mono PCM WAV
+                                      (stereo inspected: different speakers → per channel)
+                                    4 ──────────── WAV ────────────────────────▶ SraVaani 1.0 (CUDA/CPU)
+                                                                                  silence-only chunking, word timestamps,
+                                      ◀──── words + times (original script) ───── original script, no translation
+                                    5 segments at real pauses → rolling windows
+                                      (4 utterances, stride 2, ≤512 tokens)
+                                    6 ─── windows + segments (one batch) ──────▶ Yama Indic: 10 English yes/no questions
+                                      ◀──── P(yes) per question ──────────────── per text, one batched pass
+                                    7 risk engine (src/engine): keywords + Yama,
+                                      negation/refusal, combination rules,
+                                      chronological dedup and escalation
+                                    8 guidance keys → 8 locale files
+ ◀──── SSE: real stage events ──────
+ ◀──── results JSON ───────────────
+ play original audio (Range) ◀─────  /audio
+ transcript + warnings on the
+ audio clock; pause → speak warning
+ (SpeechSynthesis) → resume
+ End/Clear ───── DELETE ──────────▶ temp dir + results removed
+```
+
+**Responsibilities stay separate:**
+- **SraVaani** transcribes.
+- **Yama** classifies what the transcript means.
+- **The existing TypeScript risk engine** combines Yama's classifications with explicit phrases. Scoring is unchanged from the practice mode: 2 points each for impersonation, threat, urgency, isolation and link; 5 points each for credential, payment and remote access. High Risk means any 5-point category, or impersonation together with threat or urgency.
+- **The guidance generator** selects fixed, translated sentences. No advice is generated.
+
+How evidence is decided (`src/engine/fusion.ts`):
+- **Accepting evidence:** a category counts for an utterance if a keyword matches **and** Yama supports it (P ≥ 0.5), or if Yama alone is strongly confident (P ≥ 0.85). Keywords alone never count, so mentioning a bank or an OTP is not enough.
+- **Refusals:** a refusal or negation ("I will never share my OTP", "OTP नहीं दूँगा") cancels the evidence from that utterance.
+- **Institutional claims:** "this is your bank" on its own is held back. It counts, with its original timestamp, only once another suspicious tactic appears.
+- **When to warn:** a warning is raised only when the risk level rises or a new unsafe request appears. Warning IDs are stable, and repeated evidence never re-announces.
+- **Uncertainty:** when evidence rests on the model alone with moderate confidence, the warning uses uncertain wording.
+- **Timing:** each warning is timed at the end of the sentence that caused it, so it plays at that point in the recording, not at the start.
+
+**API** (`server/api/routes.ts`): every session call needs the token returned on creation.
+
+| | |
+|---|---|
+| `POST /api/sessions` | multipart `file` (+ `language`), or JSON `{sampleId}` → `202 {sessionId, token}` |
+| `GET /api/sessions/:id/status` · `/events` (SSE) | the real current stage |
+| `GET /api/sessions/:id/results` | segments (with word times), windows and segment scores, warnings, final assessment, models and devices, timings |
+| `GET /api/sessions/:id/audio` | the original upload for playback (Range support) |
+| `DELETE /api/sessions/:id` | deletes audio, transcript and results immediately |
+| `GET /api/health` · `GET /api/samples` | readiness · local demo recordings |
+
+**Models** (details in [MODEL_SETUP.md](MODEL_SETUP.md)):
+- [SraVaani 1.0](https://huggingface.co/ARTPARK-IISc/SraVaani-1.0): MIT, gated. Accept its conditions on Hugging Face first.
+- [Yama Indic](https://huggingface.co/LatentAILabs/yama-indic): Apache-2.0.
+- Both run locally. There is no training, no fine-tuning, no paid API, no Whisper fallback and no generative LLM.
+
+**Dataset:**
+- FraudAlign-MCS (CC BY-NC 4.0, gated): access is pending, so we use its 24 public gallery clips locally.
+- 8 staged legitimate calls, synthesised with MMS-TTS.
+- See [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md).
+
+**Hardware:**
+- **GPU:** any NVIDIA card with at least 6 GB, used automatically. Both models together peaked at 3.6 GB on an RTX 4060.
+- **CPU:** works, but slower. Yama takes about 12 s per one-minute call on CPU, against about 0.5 s on the GPU.
+- **Disk:** about 2.1 GB for the models.
+
+### Running the audio demo
+
+**Native (recommended, uses the GPU):**
+```bash
+./scripts/setup.sh        # venv + deps, npm install, model download, real smoke tests
+./scripts/run_local.sh    # model service :8001, API :8787, web :3000
+```
+Then open http://localhost:3000. On desktop the app appears in a 390 × 844 phone frame, with a panel showing backend and model status. Add `?frame=0` for the bare app.
+
+**Docker Compose** (web on :3000 → api → ml; download the models into `./models` first):
+```bash
+docker compose up --build                                                   # CPU
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build   # NVIDIA GPU (Container Toolkit)
+```
+- The API is reached at the same origin, `/api`, proxied by nginx. Override it with `VITE_API_BASE` at build time.
+- Model readiness is reported in the app. The containers stay healthy even if a model is not yet available.
+
+**Importing a recording:**
+1. Start Protection → **Import an audio file**.
+2. Choose a WAV, MP3, M4A, AAC, FLAC or OGG file (up to 25 MB and 5 minutes; set `MAX_UPLOAD_MB` and `MAX_DURATION_SECONDS` to change this). You can preview it before uploading.
+3. Pick a language or leave it on Auto, read the consent notice, then **Analyse this recording**.
+
+**Evaluating:**
+- `npx tsx scripts/evaluate.ts run` sends every recording through the running API.
+- Then `report` (metrics) or `sweep` (validation thresholds).
+
+### Privacy of the audio pipeline
+
+- **Upload:** the recording **leaves the browser** and is uploaded to the ClearCall backend, which runs locally. The consent screen says so and shows the backend address.
+- **Third parties:** nothing is sent to any third-party service. There is no external speech API, no inference API, no analytics and no accounts.
+- **Storage:** audio, the converted WAV, the transcript and results live only in a per-session temporary folder with mode 700, and in memory. They are deleted when the session ends or is cleared, when the page closes, after 30 minutes of inactivity, and on server start-up.
+- **Logs:** request logging is off. Neither the API nor the model service logs transcripts or audio, and nginx does not log `/api` requests, whose URLs carry tokens.
+- **Demo cache:** the optional cache (`DEMO_CACHE=1`) stores results only for bundled sample files, keyed by SHA-256, and is labelled in the UI. It is never used for uploads.
+
+### Known limitations of the audio pipeline
+
+- **Recorded calls only.** There is no live call capture. Real-time VoIP analysis is future work: stream audio frames, use a streaming ASR variant, and use the same risk engine on rolling windows.
+- **Speaker attribution:** not available for mono recordings. Evidence can occasionally come from the victim's own words (e.g. a question about a transfer).
+- **False warnings:** Yama's payment question fires on everyday Hindi and Hinglish talk about paying. That caused 3 of 6 false warnings on the test split.
+- **Small, synthetic evaluation:** 32 recordings, all TTS, with no real phone-line audio. Results overstate real-world accuracy.
+- **Language coverage:** ASR was tested only on Hindi, Hinglish and English. The model card reports weaker accuracy for some languages.
+- **Detection language:** detection keywords exist for the 8 interface languages, while Yama's English questions work across Indian languages.
+
+
 ---
 
 ## Architecture
@@ -134,8 +250,8 @@ Android specifics: app ID `in.clearcall.app`, minSdk 24, target/compile SDK 36 (
 
 - No call recording, call interception, call-log, contacts, phone-state or telephony permissions.
 - **The Android app has no INTERNET permission** (explicitly removed in the manifest), so it cannot upload anything.
-- No backend, accounts, analytics, tracking SDKs or API keys.
-- Conversations, transcripts, audio and detection results live only in memory for the current session and are dropped when it ends.
+- No accounts, analytics, tracking SDKs or API keys. The Android app's practice mode has no backend. Recorded-call analysis uses the local ClearCall backend described above.
+- Conversations, transcripts, audio and detection results are kept only for the current session and are deleted when it ends.
 - Only these are persisted, on the device: language, text size, speech speed, optional trusted contact, and whether setup is complete. Android backup and device transfer are disabled for this data.
 - **Clear all personal data** removes all of it and returns to setup.
 
@@ -149,10 +265,11 @@ npm run dev            # http://localhost:5173
 
 ### Docker (for judges)
 ```bash
+./scripts/download_models.sh && ./scripts/fetch_public_samples.sh
 docker compose up --build
 # open http://localhost:3000
 ```
-No `.env` file or keys are needed. `.env.example` lists the only optional variable.
+No paid API keys are needed. `.env.example` lists the optional settings.
 
 ### Android
 Requirements: Node 22+, JDK 21, Android SDK 36 (or Android Studio).
@@ -182,7 +299,7 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for the latest run.
 
 ## Known limitations
 
-- **Demo only:** sample conversations, not real calls. Real-time call analysis is outside this prototype and would raise legal, platform and privacy questions.
+- **Recorded calls only:** ClearCall analyses sample or imported recordings and scripted practice calls. Live call interception is outside this prototype and would raise legal, platform and privacy questions.
 - **Voice availability depends on the device.** Many phones lack offline TTS voices or on-device recognition models for some Indian languages. In that case ClearCall shows text and tap controls instead.
 - On-device command recognition requires Android 12+. Per-language model checks need Android 13+.
 - The rule engine is keyword-based: it is transparent and deterministic, but can miss novel phrasing and may flag some legitimate calls. The proposed pilot measures exactly this.
@@ -193,7 +310,11 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for the latest run.
 ## Project layout
 
 ```
-src/engine/            detection + command parsing (pure, tested)
+src/engine/            detection, recorded-call fusion, guidance, command parsing (pure, tested)
+src/analysis/          API contract shared by server and app
+server/                Node API: validation, FFmpeg, sessions, pipeline, SSE
+asr/, intelligence/    Python model service: SraVaani + Yama
+datasets/              manifest + staged legit scripts (audio gitignored)
 src/i18n/locales/      en, hi, ta, te, bn, mr, kn, ml
 src/lib/speech/        plugin interface, web implementation, safe wrappers
 src/screens/           the six screens

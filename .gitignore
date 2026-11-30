@@ -56,3 +56,4 @@ android/.gradle/
 *.keystore
 *.jks
 server/dist/
+.cache/

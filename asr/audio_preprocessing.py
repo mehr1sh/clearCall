@@ -70,3 +70,24 @@ def speech_ratio(audio: np.ndarray, sr: int = SAMPLE_RATE, floor_db: float = -45
     """Fraction of frames above an energy floor; used to reject silent uploads."""
     e = frame_energy(audio, sr)
     return float(np.mean(e > floor_db)) if len(e) else 0.0
+
+
+def find_pauses(audio: np.ndarray, sr: int = SAMPLE_RATE, min_pause_s: float = 0.3, margin_db: float = 25.0) -> list[tuple[float, float]]:
+    """Silent stretches (relative to the recording's loudness) of at least `min_pause_s`.
+
+    SraVaani word end times equal the next word's start, so pauses are not visible in its
+    timestamps; these intervals let utterances be split at real silences."""
+    e = frame_energy(audio, sr)
+    if len(e) == 0:
+        return []
+    floor = max(float(np.percentile(e, 95)) - margin_db, -60.0)
+    quiet = e < floor
+    out, start = [], None
+    for i, q in enumerate(np.append(quiet, False)):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if (i - start) * FRAME >= min_pause_s:
+                out.append((round(start * FRAME, 3), round(i * FRAME, 3)))
+            start = None
+    return out

@@ -46,9 +46,12 @@ export function DeviceFrame({ children }: { children: ReactNode }) {
   // The app itself runs inside the iframe; this window only draws the frame and demo panel.
   return (
     <div className="cc-desktop">
-      <div className="cc-phone" style={{ width: W + BEZEL * 2, height: H + BEZEL * 2, padding: BEZEL, transform: `scale(${scale})` }}>
-        {/* Same-origin iframe: the app gets a true 390 x 844 phone viewport (media queries, dvh). */}
-        <iframe title="ClearCall" src={frameSrc()} className="cc-screen" style={{ width: W, height: H }} allow="autoplay; microphone" />
+      {/* The wrapper takes the scaled size so the frame never overflows short desktop windows. */}
+      <div style={{ width: (W + BEZEL * 2) * scale, height: (H + BEZEL * 2) * scale, flex: 'none' }}>
+        <div className="cc-phone" style={{ width: W + BEZEL * 2, height: H + BEZEL * 2, padding: BEZEL, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
+          {/* Same-origin iframe: the app gets a true 390 x 844 phone viewport (media queries, dvh). */}
+          <iframe title="ClearCall" src={frameSrc()} className="cc-screen" style={{ width: W, height: H }} allow="autoplay; microphone" />
+        </div>
       </div>
       <DemoPanel />
     </div>

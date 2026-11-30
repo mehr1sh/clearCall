@@ -12,7 +12,7 @@
    "speakers": "2 TTS voices, mono mix; no public speaker annotations",
    "reference": null,
    "split": "test",
-   "demo": false,
+   "demo": true,
    "title": "English · bank scam"
   },
   {
@@ -152,7 +152,7 @@
    "speakers": "2 TTS voices, mono mix; no public speaker annotations",
    "reference": null,
    "split": "test",
-   "demo": false,
+   "demo": true,
    "title": "Hindi · bank scam"
   },
   {
@@ -250,7 +250,7 @@
    "speakers": "2 TTS voices, mono mix; no public speaker annotations",
    "reference": null,
    "split": "test",
-   "demo": false,
+   "demo": true,
    "title": "Hinglish · bank scam"
   },
   {
@@ -376,7 +376,7 @@
    "speakers": "A/B turns with exact timestamps in legit/<id>.json",
    "reference": "legit/legit_hinglish_upi_help.json",
    "split": "test",
-   "demo": false,
+   "demo": true,
    "title": "Friend explains how to receive a UPI payment"
   },
   {
@@ -432,7 +432,7 @@
    "speakers": "A/B turns with exact timestamps in legit/<id>.json",
    "reference": "legit/legit_en_bank_callback.json",
    "split": "test",
-   "demo": false,
+   "demo": true,
    "title": "Genuine bank asks customer to call back on the card number"
   },
   {

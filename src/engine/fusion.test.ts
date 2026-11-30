@@ -91,27 +91,33 @@ describe('chronological accumulation and deduplication', () => {
   }
   const out = assessRecording({ segments: [d, c, b, a], windows: [win('w1', [a, b, c, d], { impersonation: 0.9, threat: 0.9 })], segmentScores, locale: EN, english: EN })
 
-  it('escalates caution → high, then announces a new unsafe action', () => {
+  it('holds a lone institutional claim, escalates when a threat joins it, then announces a new unsafe action', () => {
     expect(out.warnings.map((w) => [w.riskLevel, w.newCategories])).toEqual([
-      ['caution', ['impersonation']],
-      ['high', ['threat']],
+      ['high', ['impersonation', 'threat']],
       ['high', ['remoteAccess']],
     ])
+    // The held claim keeps its original evidence sentence.
+    expect(out.warnings[0].evidence.find((e) => e.category === 'impersonation')!.segmentId).toBe(a.id)
+  })
+  it('gives no warning for an institutional claim alone (e.g. a genuine bank)', () => {
+    const only = assessRecording({ segments: [a], windows: [], segmentScores: { [a.id]: sc({ impersonation: 0.95 }) }, locale: EN, english: EN })
+    expect(only.warnings).toEqual([])
+    expect(only.final.level).toBe('none')
   })
   it('does not repeat a warning for repeated evidence', () => {
     expect(out.warnings.some((w) => w.newCategories.includes('impersonation') && w.timestampSeconds === c.endSeconds)).toBe(false)
   })
   it('times each warning at the end of the evidence segment, in order', () => {
-    expect(out.warnings.map((w) => w.timestampSeconds)).toEqual([a.endSeconds, b.endSeconds, d.endSeconds])
+    expect(out.warnings.map((w) => w.timestampSeconds)).toEqual([b.endSeconds, d.endSeconds])
   })
   it('gives stable warning ids', () => {
-    expect(out.warnings[1].id).toBe(warningId('high', ['impersonation', 'threat']))
+    expect(out.warnings[0].id).toBe(warningId('high', ['impersonation', 'threat']))
     const again = assessRecording({ segments: [a, b, c, d], windows: [], segmentScores, locale: EN, english: EN })
     expect(again.warnings.map((w) => w.id)).toEqual(out.warnings.map((w) => w.id))
   })
   it('keeps evidence for every category and uses the existing scoring rules', () => {
     expect(out.final).toMatchObject({ level: 'high', score: 9, categories: ['impersonation', 'threat', 'remoteAccess'], primary: 'remoteAccess' })
-    expect(out.warnings[2].evidence.map((e) => e.category)).toEqual(['impersonation', 'threat', 'remoteAccess'])
+    expect(out.warnings[1].evidence.map((e) => e.category)).toEqual(['impersonation', 'threat', 'remoteAccess'])
   })
 })
 

@@ -18,7 +18,7 @@ import { pipeline as streamPipeline } from 'node:stream/promises'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { config } from '../config'
 import { AudioError } from '../audio/validation'
-import { hasFfmpeg } from '../audio/metadata'
+import { hasFfmpeg, probe } from '../audio/metadata'
 import { MlError, ml } from '../ml-client'
 import { runPipeline } from '../pipeline'
 import { createSession, deleteSession, fail, getOwned, status, type Session } from '../sessions/session-manager'
@@ -35,6 +35,12 @@ interface ManifestEntry {
   demo?: boolean
 }
 
+const durations = new Map<string, number>()
+async function durationOf(file: string): Promise<number> {
+  if (!durations.has(file)) durations.set(file, Math.round((await probe(file).catch(() => ({ durationSeconds: 0 }))).durationSeconds * 10) / 10)
+  return durations.get(file)!
+}
+
 async function loadSamples(): Promise<(SampleInfo & { abs: string })[]> {
   let entries: ManifestEntry[] = []
   try {
@@ -48,7 +54,7 @@ async function loadSamples(): Promise<(SampleInfo & { abs: string })[]> {
     if (!abs.startsWith(path.resolve(config.samplesRoot) + path.sep)) continue // no path escape
     try {
       const st = await stat(abs)
-      out.push({ id: e.id, filename: path.basename(e.file), language: e.language, label: e.label, title: e.title ?? e.id, durationSeconds: 0, sizeBytes: st.size, abs })
+      out.push({ id: e.id, filename: path.basename(e.file), language: e.language, label: e.label, title: e.title ?? e.id, durationSeconds: await durationOf(abs), sizeBytes: st.size, abs })
     } catch {
       /* listed but not downloaded on this machine */
     }

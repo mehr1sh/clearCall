@@ -12,7 +12,7 @@ import unicodedata
 import numpy as np
 import torch
 
-from .audio_preprocessing import SAMPLE_RATE, split_on_silence
+from .audio_preprocessing import SAMPLE_RATE, find_pauses, split_on_silence
 from .model_loader import AsrModel
 
 
@@ -53,11 +53,19 @@ def transcribe_array(model: AsrModel, audio: np.ndarray, max_chunk_s: float = 30
             if not t:
                 continue
             words.append({"word": t, "start": round(c.start + w["start"], 3), "end": round(min(c.start + w["end"], c.end), 3)})
+    # Clip word ends at the start of a following pause, so utterances can split at silences.
+    pauses = find_pauses(audio)
+    for w in words:
+        for ps, pe in pauses:
+            if w["start"] < ps < w["end"]:
+                w["end"] = ps
+                break
     if model.device == "cuda":
         torch.cuda.synchronize()
     return {
         "text": normalise_text(" ".join(texts)),
         "words": words,
+        "pauses": [{"start": a, "end": b} for a, b in pauses],
         "chunks": [{"start": round(c.start, 3), "end": round(c.end, 3)} for c in chunks],
         "device": model.device,
         "elapsedMs": int((time.time() - t0) * 1000),

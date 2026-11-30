@@ -26,6 +26,9 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
   const audioRef = useRef<HTMLAudioElement>(null)
   const listRef = useRef<HTMLOListElement>(null)
   const warnRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  /** When the last warning appeared; transcript auto-scroll waits so it cannot hide the warning. */
+  const lastAnnounce = useRef(0)
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(r.source.durationSeconds)
   const [playing, setPlaying] = useState(false)
@@ -55,6 +58,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
     const a = audioRef.current
     setActive(w)
     setShowDetail(false)
+    lastAnnounce.current = Date.now()
     navigator.vibrate?.([200, 100, 200])
     // Pause the caller so the warning is never spoken over the recording.
     if (a && !a.paused) { heldForWarning.current = true; a.pause() }
@@ -90,7 +94,21 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
 
   useEffect(() => () => { stopSpeaking(); audioRef.current?.pause() }, [])
 
+  // Bring a newly announced warning into view (pane scroll, or page scroll at Extra Large text).
   useEffect(() => {
+    if (active && Date.now() - lastAnnounce.current < 1000) warnRef.current?.scrollIntoView({ block: 'start' })
+  }, [active])
+
+  // Closing or reloading the page deletes the recording on the backend straight away
+  // (otherwise it would be removed when the session expires).
+  useEffect(() => {
+    const onHide = () => void api.remove(session.id, session.token)
+    window.addEventListener('pagehide', onHide)
+    return () => window.removeEventListener('pagehide', onHide)
+  }, [session.id, session.token])
+
+  useEffect(() => {
+    if (Date.now() - lastAnnounce.current < 8000) return
     listRef.current?.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [visible.length])
 
@@ -156,7 +174,7 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
     : { box: 'border-amber-line bg-amber-soft', ink: 'text-amber-ink', badge: 'bg-amber-ink', Icon: AlertTriangle }), [active])
 
   return (
-    <div className="mx-auto flex h-[var(--app-h)] w-full max-w-xl flex-col">
+    <div className="cc-session mx-auto flex h-[var(--app-h)] w-full max-w-xl flex-col">
       <audio
         ref={audioRef}
         src={api.audioUrl(session.id, session.token)}
@@ -186,23 +204,23 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
         {r.cached && <p className="mt-2 flex items-start gap-2 text-sm text-ink-soft"><Info aria-hidden className="mt-0.5 size-4 shrink-0" />{t('cachedResult')}</p>}
       </header>
 
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-6">
+      <div ref={scrollRef} className="cc-session-scroll flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-6">
         {active && g && (
-          <section ref={warnRef} role="alert" className={`cc-enter rounded-3xl border-2 p-4 ${tone.box}`} aria-labelledby="rec-warn-title">
+          <section ref={warnRef} role="alert" className={`cc-enter shrink-0 rounded-3xl border-2 p-4 shadow-lift ${tone.box}`} aria-labelledby="rec-warn-title">
             <div className="flex flex-wrap items-center gap-3">
               <span className={`grid size-12 shrink-0 place-items-center rounded-2xl text-white ${tone.badge}`}><tone.Icon aria-hidden className="size-7" strokeWidth={2.2} /></span>
               <h2 id="rec-warn-title" className={`min-w-0 text-2xl font-bold leading-tight [overflow-wrap:break-word] ${tone.ink}`}>{active.riskLevel === 'high' ? t('highRisk') : t('caution')}</h2>
               <VoiceBars active={speaking} tone="danger" />
               <span className="ml-auto text-sm font-semibold tabular-nums text-ink-soft">{t('atTime', { time: fmtTime(active.timestampSeconds) })}</span>
             </div>
-            <p className={`mt-3 text-lg font-semibold leading-snug ${tone.ink}`}>{g.reason}</p>
+            <p className={`mt-3 text-lg font-semibold leading-snug [overflow-wrap:anywhere] ${tone.ink}`}>{g.reason}</p>
             {g.uncertainty && <p className="mt-2 flex items-start gap-2 text-ink-soft"><Info aria-hidden className="mt-1 size-4 shrink-0" />{g.uncertainty}</p>}
-            <blockquote className={`mt-3 border-l-4 pl-3 italic ${active.riskLevel === 'high' ? 'border-danger-line' : 'border-amber-line'}`}>
-              <span className="sr-only">{t('theySaid')}: </span>“{active.evidence.find((e) => e.category === active.primary)?.text ?? active.evidence[0]?.text}”
-            </blockquote>
             <p className="mt-3 flex items-start gap-2 rounded-2xl bg-ink p-3 text-lg font-bold leading-snug text-white">
               <Hand aria-hidden className="mt-1 size-6 shrink-0" /><span><span className="sr-only">{t('whatToDo')}: </span>{g.action}</span>
             </p>
+            <blockquote className={`mt-3 border-l-4 pl-3 italic ${active.riskLevel === 'high' ? 'border-danger-line' : 'border-amber-line'}`}>
+              <span className="sr-only">{t('theySaid')}: </span>“{active.evidence.find((e) => e.category === active.primary)?.text ?? active.evidence[0]?.text}”
+            </blockquote>
             {noVoice && <p className="mt-2 flex items-start gap-2 text-sm text-ink-soft"><Info aria-hidden className="mt-0.5 size-4 shrink-0" />{t('voiceUnavailable')}</p>}
             {showDetail && (
               <div className="cc-enter mt-3 rounded-2xl bg-surface p-3">
@@ -291,9 +309,16 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
             )}
           </section>
         )}
+        {active && (
+          <details className="mt-3">
+            <summary className="cursor-pointer py-2 text-center text-sm font-medium text-teal">{t('speakNow')}</summary>
+            <VoiceCommand allowed={['repeat', 'explain', 'what', 'stop']} onCommand={run} hint={t('voiceHint')} onChangeLanguage={onChangeLanguage} />
+          </details>
+        )}
+        <p className="mt-2 text-center text-sm text-ink-soft">{t('recordingNote')}</p>
       </div>
 
-      <footer className="border-t border-line bg-surface px-4 pb-5 pt-3 sm:px-6">
+      <footer className="cc-session-footer border-t border-line bg-surface px-4 pb-5 pt-3 sm:px-6">
         <div className="mb-1 flex items-center justify-between text-sm tabular-nums text-ink-soft">
           <span>{fmtTime(time)}</span><span>{fmtTime(duration)}</span>
         </div>
@@ -323,13 +348,6 @@ export function RecordedSession({ session, onEnd, onChangeLanguage }: {
             <Button variant="danger" icon={Square} className="min-w-[9rem] flex-1" onClick={() => void end(false)}>{t('stop')}</Button>
           </div>
         )}
-        {active && (
-          <details className="mt-3">
-            <summary className="cursor-pointer py-2 text-center text-sm font-medium text-teal">{t('speakNow')}</summary>
-            <VoiceCommand allowed={['repeat', 'explain', 'what', 'stop']} onCommand={run} hint={t('voiceHint')} onChangeLanguage={onChangeLanguage} />
-          </details>
-        )}
-        <p className="mt-2 text-center text-sm text-ink-soft">{t('recordingNote')}</p>
       </footer>
     </div>
   )

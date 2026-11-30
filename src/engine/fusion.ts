@@ -119,6 +119,11 @@ export function assessRecording(input: FusionInput): FusionOutput {
   const warnings: AnalysisWarning[] = []
   const seen = new Set<Category>()
   const announced = new Set<string>()
+  /**
+   * An institutional claim on its own ("this is your bank") is normal in legitimate calls. It is
+   * held back and counted only once another suspicious tactic appears, with its original evidence.
+   */
+  const heldImpersonation: AudioEvidence[] = []
   let level: RiskLevel = 'none'
   let verificationSeen = false
 
@@ -130,9 +135,15 @@ export function assessRecording(input: FusionInput): FusionOutput {
     }
     if ((windowMax.verification ?? 0) >= th.verification) verificationSeen = true
     const { evidence, refusal } = segmentEvidence(seg, input.segmentScores[seg.id], windowMax, input.locale, input.english, th)
-    allEvidence.push(...evidence)
+    const others = evidence.filter((e) => e.category !== 'impersonation')
+    const claim = evidence.filter((e) => e.category === 'impersonation')
+    const otherSeen = others.length > 0 || [...seen].some((c) => c !== 'impersonation')
+    if (claim.length && !otherSeen) heldImpersonation.push(...claim)
+    const released = otherSeen && heldImpersonation.length ? heldImpersonation.splice(0) : []
+    const counted = [...released, ...others, ...(otherSeen ? claim : [])]
+    allEvidence.push(...counted)
 
-    const fresh = evidence.map((e) => e.category).filter((c) => !seen.has(c))
+    const fresh = [...new Set(counted.map((e) => e.category))].filter((c) => !seen.has(c))
     fresh.forEach((c) => seen.add(c))
     const cats = RISK_CATEGORIES.filter((c) => seen.has(c))
     const next = levelFor(cats).level
@@ -161,7 +172,7 @@ export function assessRecording(input: FusionInput): FusionOutput {
       }
     }
     level = RANK[next] > RANK[level] ? next : level
-    return { ...seg, refusal, riskCategories: evidence.map((e) => e.category) }
+    return { ...seg, refusal, riskCategories: counted.filter((e) => e.segmentId === seg.id).map((e) => e.category) }
   })
 
   const categories = RISK_CATEGORIES.filter((c) => seen.has(c))

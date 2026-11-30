@@ -14,7 +14,7 @@ export interface SegmentOptions {
   minWords: number
 }
 
-export const DEFAULT_SEGMENT: SegmentOptions = { pauseSeconds: 0.6, maxSegmentSeconds: 12, minWords: 2 }
+export const DEFAULT_SEGMENT: SegmentOptions = { pauseSeconds: 0.3, maxSegmentSeconds: 12, minWords: 2 }
 
 const DEVANAGARI = /[ऀ-ॿ]/
 const LATIN = /[A-Za-z]/

@@ -55,6 +55,12 @@ body {
   html[data-size="xl"] .cc-actions { position: static; }
 }
 
+/* Recorded-call session: at Extra Large text the fixed panes get too small, so the whole
+   screen scrolls and only the playback controls stay pinned. */
+html[data-size="xl"] .cc-session { height: auto; min-height: var(--app-h); }
+html[data-size="xl"] .cc-session-scroll { overflow: visible; flex: 1 0 auto; }
+html[data-size="xl"] .cc-session-footer { position: sticky; bottom: 0; z-index: 10; }
+
 /* Desktop demo: the app runs in a 390 x 844 iframe inside a phone frame (real phone viewport). */
 html[data-framed] body { padding: 0; background: #e9ece8; }
 .cc-desktop { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 2rem; padding: 16px; }
