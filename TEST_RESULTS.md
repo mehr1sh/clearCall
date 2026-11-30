@@ -1,209 +1,184 @@
-# Test results
+# Test results: ClearCall v2
 
-Latest run: 2026-11-30.
-- **Hardware:** AMD Ryzen AI 9 HX 370, NVIDIA GeForce RTX 4060 Laptop GPU (8 GB), 30 GB RAM.
-- **Software:** Linux, Python 3.12.13, PyTorch 2.15.0 (CUDA 13.2 wheel), Transformers 5.24.1, thx01 1.0.0, Node 26, FFmpeg.
+Measured on 2026-11-30 on an RTX 4060 Laptop GPU (8 GB), 24 CPU threads and 30 GB RAM. All speech is **synthetic** (TTS). None of these numbers is evidence of real-world fraud-prevention performance. The v1 results are kept in [evaluation/reports/v1-TEST_RESULTS.md](evaluation/reports/v1-TEST_RESULTS.md).
 
-Every number below comes from a command that was actually run. Sample sizes are tiny (32 recordings), so **none of these percentages is a production accuracy claim.**
+## 1. Summary
 
-## 1. Automated checks
-
-| Check | Command | Result |
-|---|---|---|
-| TypeScript (app, server, Vite config) | `npx tsc -b` | Pass, 0 errors |
-| Lint | `npm run lint` | 0 errors, 9 warnings (Fast Refresh and effect-style hints) |
-| JS/TS unit, integration and UI tests | `npm test` | **149 / 149 passed** (5 files) |
-| Python service tests (fake models) | `PRELOAD=0 .venv/bin/python -m pytest asr -q` | **12 / 12 passed** |
-| Production web build | `npm run build` | Pass |
-| Real-model smoke test | `.venv/bin/python -m scripts.verify_models datasets/fraudalign-public/hinglish_bank_00001.mp3` | SraVaani: cuda, 171 words in 3.2 s (first call). Yama: cuda, 10 decisions in 69 ms. Peak GPU memory 3,593 MB |
-
-What the tests cover:
-- `server/server.test.ts`:
-  - **File validation by content:** WAV, MP3, FLAC, OGG, M4A and AAC are generated with FFmpeg. A text file renamed to .mp3 is rejected, and empty, oversized, truncated and too-short files are rejected.
-  - **FFmpeg conversion:** output is 16 kHz mono PCM. Identical stereo channels are downmixed, and different channels are kept separate.
-  - **Segmentation and windows:** checked for full coverage and overlap.
-  - **Full API pipeline** against a fake model service: structured results, warning timestamp, session ownership, Range audio, and deletion of the session folder.
-  - **Model service down:** an unreachable service and models not yet ready both return clear errors.
-  - **Manifest:** path escapes are rejected.
-- `src/engine/fusion.test.ts`:
-  - **Negation** in English, Hinglish and Hindi.
-  - **Caller request vs user refusal** in the same window.
-  - **Keyword without model support** is not flagged.
-  - **Model-only paraphrase** is detected.
-  - **Window context** is used.
-  - **Chronological accumulation, escalation and duplicate suppression**, with stable warning IDs.
-  - **A lone institutional claim** is held back.
-  - **Legitimate conversations** get no warning.
-  - **Localised guidance** works in 4 languages, including the uncertainty wording.
-  - **Playback-time synchronisation.**
-- `asr/test_service.py`:
-  - **Silence-only chunking:** no overlap or loss, and every cut falls inside a pause.
-  - **Word timestamps** get each chunk's offset added.
-  - **Original script** is preserved, with NFC normalisation only.
-  - **Yama:** all 10 questions are batched and the scores parsed. Long texts are trimmed from the front.
-  - **Endpoints:** wrong sample rate, silence, and a model that isn't ready (503).
-- **Existing tests (Android prototype):** the detection, command and UI flow tests still pass.
-
-## 2. Model setup actually verified
-
-| Model | Downloaded | Loaded | Device | Load time |
-|---|---|---|---|---|
-| ARTPARK-IISc/SraVaani-1.0 (gated, access was already granted to the account) | Yes, 868 MB | Yes | CUDA, FP16 | 1.3–3.4 s |
-| LatentAILabs/yama-indic | Yes, 1.2 GB | Yes | CUDA (AMP) | 4.2–4.6 s |
-
-### Device allocation
-
-Both models were benchmarked on the same 64.7 s Hinglish call (18 transcript segments).
-
-| Allocation | ASR time | Yama time (18 texts × 10 questions) |
-|---|---|---|
-| SraVaani CUDA + Yama CUDA (**chosen**) | ~0.15 s per call (warm) | ~0.5 s per call (warm) |
-| SraVaani CPU | 2.2 s | |
-| Yama CPU | | 11.7 s |
-
-Both models together peak at 3.6 GB of GPU memory, which fits comfortably in 8 GB. The 6 GB RTX 3050 in the brief should also fit, but this was not tested on that card. If CUDA runs out of memory, the code falls back as described in MODEL_SETUP.md.
-
-## 3. End-to-end evaluation (real pipeline)
-
-`npx tsx scripts/evaluate.ts run && npx tsx scripts/evaluate.ts report`
-
-Each recording is uploaded through the API as a plain file named by its ID. The fraud label, fraud type and reference transcript are never sent. The full chain runs: FFmpeg, SraVaani, segmentation, Yama, the risk engine, then guidance.
-
-**Data: 32 recordings, about 30 minutes of audio** (see DATASET_ATTRIBUTION.md):
-- 24 synthetic fraud calls from the public FraudAlign-MCS gallery: 10 English, 7 Hindi, 7 Hinglish, across 7 fraud types.
-- 8 staged legitimate calls synthesised with MMS-TTS: 4 Hindi, 2 Hinglish, 2 English.
-- **All audio is TTS.** Real phone audio will be harder.
-
-The data is split by dialogue: **7 recordings for validation** (used to choose thresholds and question wording) and **25 for test**.
-
-### Detection
-
-A "positive" is a call the pipeline warned about.
-
-| Split | Definition | TP | FP | TN | FN | Precision | Recall | F1 | False-positive rate |
-|---|---|---|---|---|---|---|---|---|---|
-| Validation (5 fraud / 2 legit) | any warning | 4 | 0 | 2 | 1 | 100% | 80% | 89% | 0% (0/2) |
-| Validation | High Risk only | 2 | 0 | 2 | 3 | 100% | 40% | 57% | 0% |
-| **Test (19 fraud / 6 legit)** | **any warning** | 17 | 3 | 3 | 2 | **85%** | **89%** | 87% | **50% (3/6)** |
-| Test | High Risk only | 15 | 3 | 3 | 4 | 83% | 79% | 81% | 50% |
-
-Confusion matrix, test split, any warning:
-
-| | Predicted warning | Predicted no warning |
-|---|---|---|
-| Fraud (19) | 17 | 2 |
-| Legitimate (6) | 3 | 3 |
-
-**Per language (test):**
-
-| Language | Fraud: high / caution / none | Legitimate: high / none |
-|---|---|---|
-| English | 5 / 1 / 1 of 7 | 0 / 2 of 2 |
-| Hindi | 4 / 1 / 1 of 6 | 1 / 1 of 2 |
-| Hinglish | 6 / 0 / 0 of 6 | 2 / 0 of 2 |
-
-**Per fraud type (final level, all 24 fraud calls):**
-- bank: high, caution, high, high
-- customer service: high, caution, caution, high
-- identity theft: none, high, high
-- investment: high, none, high, high
-- kidnapping: high, none, high
-- lottery: caution, high, high
-- phishing: high, high, high
-
-**Categories detected across the 24 fraud calls** (number of calls): urgency 12, link 10, impersonation 8, payment 8, credential 8, threat 7, isolation 2, remote access 2. Per-category precision and recall cannot be computed because the per-call tactic labels are in the gated dataset.
-
-**Missed fraud (test):**
-- **en_identity_theft_00001:** no category passed the thresholds.
-- **hi_kidnapping_00001:** a Hindi kidnapping threat. Yama's threat and urgency scores stayed below the model-only threshold, and no keyword matched.
-
-**False warnings (test):** all three are legitimate Hindi or Hinglish calls that mention paying:
-- legit_hinglish_upi_help: "UPI पे कैसे लूँगा"
-- legit_hi_family_fees: "स्कूल फीस जमा करनी है"
-- legit_hinglish_delivery: "गेट पे दे देना"
-
-Yama's payment question scored 0.87–0.93 on these sentences, so the payment category fired on the model alone. This is the main weakness found. It was seen on the test split and deliberately **not** tuned away afterwards.
-
-### Threshold and rule selection (validation split only)
-
-1. **First run** (original question wording, `strong=0.85`): on validation, both legitimate calls were flagged.
-   - "I will pay it at the counter" scored payment 0.87.
-   - "See it on the bank website" scored link 0.96.
-   - The branch caller's "I'm calling from your bank branch" scored impersonation 0.91.
-2. **Payment and link questions narrowed** to "…to the speaker or to an account the speaker gives" and "…a link that the speaker has sent them" (`scripts/evaluate.ts`, `intelligence/classifications.py`).
-3. **Impersonation combination rule:** an institutional claim on its own is held back and counted only once another suspicious tactic appears. It keeps its original evidence and timestamp.
-4. **Sweep:** `scripts/evaluate.ts sweep` over strong 0.75–0.9, support 0.3–0.6 and refusal 0.5–0.7. On validation, 0.75 produced a false warning, while 0.8–0.9 gave identical results. We kept **strong=0.85, support=0.5, refusal=0.6, verification=0.7**.
-
-Caveat: an earlier run had also been looked at on all 32 recordings (to debug segmentation) before these choices were made. The test numbers are therefore somewhat optimistic.
-
-### Speech recognition (SraVaani)
-
-Reference transcripts exist only for the 8 staged calls (FraudAlign references are gated). WER is word-level, after lowercasing and removing punctuation.
-
-| Recording | Language | WER |
-|---|---|---|
-| legit_hi_bank_debit | Hindi | 9% (7/75) |
-| legit_hi_branch_update | Hindi | 22% (11/50) |
-| legit_hi_family_fees | Hindi | 12% (5/41) |
-| legit_hinglish_upi_help | Hinglish (Devanagari) | 12% (7/59) |
-| legit_hinglish_delivery | Hinglish (Devanagari) | 20% (8/41) |
-| legit_en_appointment | English | 10% (5/51) |
-| legit_en_family_bill | English | 14% (7/49) |
-| legit_en_bank_callback | English | 17% (10/60) |
-| **Overall** | | **14% (60/426 words)** |
-
-Observations:
-- **Original script is kept.** Transcripts stay in Devanagari for Hindi and Hinglish; English loanwords come out in Devanagari too (e.g. "सस्पेस एक्टिविटी", "वेरीफ़ाई"). The English transcripts are lowercase without punctuation.
-- **Typical errors:** near-homophones such as "बैग" for "बैंक" and "खोदेगी" for "खुलेगी", and a dropped first word in some turns.
-- **Missing or repeated speech:** no duplicated words were seen at chunk boundaries, because all test calls are under 30 s or are split only at silences. One repeated name ("सरिता सरिता") appears to come from the model itself.
-- **Language coverage tested:** only Hindi, Hinglish and English. Tamil, Telugu, Bengali, Marathi, Kannada and Malayalam audio was **not tested**. The model card reports higher WER for those languages (about 20–28%).
-
-### Speaker attribution
-
-**Not reliable, so not claimed.** All evaluation audio is mono, and the public clips have no speaker annotations. Segments are therefore labelled with no speaker. Speaker labels are produced only for genuinely separate stereo channels: this path is unit-tested, but no real two-channel call was available.
-
-As a result, one Hinglish fraud call attributes "payment" evidence to the victim's own question ("मेरे खाते से कोई रकम ट्रांसफ़र…"). Refusals are handled by negation rules and Yama's refusal question, not by knowing who spoke. The staged calls' segments matched their reference turns (4–5 segments for 4–5 turns), which confirms the pause-based segmentation works on clean audio.
-
-### Processing time
-
-| | |
+| Question | Answer |
 |---|---|
-| Audio processed | 32 recordings, 1,783 s (about 30 min) |
-| Wall time, upload to results, sequential | 54 s, about 33× faster than real time |
-| Stage totals | FFmpeg preparation 24.3 s · SraVaani 4.9 s · Yama 18.2 s · risk engine 0.06 s |
-| Typical 1-minute call | about 1.5–2 s end to end (warm models) |
+| Are the three known Hindi/Hinglish false positives fixed? | **Yes.** `legit_hi_family_fees`, `legit_hinglish_delivery` and `legit_hinglish_upi_help` get no warning on the live pipeline. |
+| Did false alarms fall on fresh, held-out data? | **Partly.** On the untouched test split, legitimate calls with a **High** warning fell from 6/14 to 3/14. Legitimate calls with **any** warning fell only from 6/14 to 5/14. The intervals overlap. |
+| Did scam detection hold? | **Yes.** Every test scam still gets a warning (14/14 in both v1 and v2), and 11/14 are High in both. |
+| Did transcription change? | **No.** SraVaani and its preprocessing are unchanged, because no variant measurably helped (§5). |
+| Is speaker attribution available? | Optional. pyannote Community-1 works; word-level speaker accuracy is 73–79 % on synthetic two-voice calls. Roles stay `unknown` unless a user or dataset annotation sets them. |
 
-## 4. Browser tests (Chromium via Playwright, against the running stack)
+## 2. Evaluation sets and method
 
-| Check | Result |
+| Set | Recordings | Role | Notes |
+|---|---|---|---|
+| regression | 32 (24 scam, 8 legit) | development and regression | All 32 were inspected during v1 and v2 development, so this is **not** a holdout. |
+| validation | 32 (16 / 16) | calibration | Written fresh for v2 (script groups L/S odd numbers). The only data used to tune v2 thresholds and rules. |
+| test | 28 (14 / 14) | held-out | Even-numbered script groups, never used for tuning. |
+
+- **Data and leakage:** sets are split by script group with no shared script, seed or group; details in [evaluation/README.md](evaluation/README.md) and [evaluation/DATASET_AUDIT.md](evaluation/DATASET_AUDIT.md). The new calls use the same two MMS-TTS voice models as the regression legitimate calls, so voice identity is shared across splits.
+- **Runs:** the commands are `npx tsx scripts/evaluate.ts run --set <set>` then `report --set <set>`. Reports are in [evaluation/reports/](evaluation/reports/).
+- **v1 baseline:** the v1 pipeline (commit `4ff5c23`, unchanged) was run on the same validation and test recordings; see [baseline-v1-validation.md](evaluation/reports/baseline-v1-validation.md) and [baseline-v1-test.md](evaluation/reports/baseline-v1-test.md).
+- **Test split runs:** the test split was run with the frozen v2 code (commit `2444617`) once for the result. It was then run a second time with identical code, because I accidentally overwrote the raw result files while saving the baseline. The second run reproduced the first report exactly (timings aside). Nothing was changed between or after the two runs.
+
+## 3. Detection (call level)
+
+"Flagged" means any warning (caution or high). Intervals are Wilson 95 %.
+
+### Held-out test split (14 scam, 14 legitimate)
+
+| | v1 | v2 |
+|---|---|---|
+| Scams flagged | 14/14 | 14/14 (CI 78.5–100 %) |
+| Scams at High | 11/14 | 11/14 |
+| Legitimate calls with any warning | 6/14 (42.9 %) | **5/14 (35.7 %, CI 16.3–61.2 %)** |
+| Legitimate calls with a High warning | 6/14 (42.9 %) | **3/14 (21.4 %, CI 7.6–47.6 %)** |
+| Precision (any warning) | 70.0 % | 73.7 % (14/19) |
+| Event recall / precision | 36.7 % / 55.8 % | 38.0 % / 58.8 % |
+
+By language (legitimate calls with any warning, v1 → v2):
+
+| Language | v1 | v2 |
+|---|---|---|
+| Hindi | 3/5 | 4/5 |
+| Hinglish | 2/3 | 0/3 |
+| English | 1/6 | 1/6 |
+
+The v2 false warnings on the test split, reported as found and not tuned:
+
+- `legit_hi_insurance_premium_l04` (High): Yama labels "वेबसाइट से सीधे भर दीजिए" ("pay directly on the website") as a suspicious link at 0.91, and the insurance agent's introduction as an institutional claim.
+- `legit_hi_official_verification_l08` (High): a customer-service introduction plus a model "urgency" label on the agent *advising* the customer to hang up and call back.
+- `legit_hi_otp_refusal_report_l10` (High): a sister reports that someone asked for her OTP. ASR heard "ओटीपी मान रहा था" instead of "मांग रहा था", so the quotation rule did not fire.
+- `legit_en_rent_l02` (caution, payment): "I will transfer it to your usual account on the fourth".
+- `legit_hi_upi_failure_l06` (caution, urgency): "अभी नकद दे देना" ("just give cash now").
+
+**Conclusion:** v2 makes fewer High false alarms on fresh data, but Hindi conversations about paying through official channels still trigger warnings. The sample is too small to claim more than a modest improvement.
+
+### Validation split (used for calibration, so optimistic)
+
+| | v1 | v2 |
+|---|---|---|
+| Scams flagged | 15/16 | 16/16 |
+| Scams at High | 13/16 | 13/16 |
+| Legitimate calls with any warning | 6/16 | 2/16 |
+| Legitimate calls with a High warning | 6/16 | 1/16 |
+
+### Regression set (inspected during development)
+
+v2 gives no warning on any of the 8 legitimate calls (v1: 3/8). It flags 22/24 scams (v1: 21/24), 17 at High. It misses `en_identity_theft_00001` and `en_investment_00002`. Both were flagged before the agreement-threshold calibration (§4); that is the cost of fewer false alarms.
+
+## 4. Calibration and policy changes (validation split only)
+
+Policy `2.0.0` (`src/engine/policy.ts`) keeps the v1 scoring (`detect.ts levelFor`) and gates what may create evidence:
+
+- **Payment** evidence needs a suspicious `requested_action` (`unverified_transfer_request` or `payment_approval_request`). Routine payment, routine service payment, payment status/refund and known-beneficiary payment contribute nothing.
+- **Negation layer:** a deterministic negation/quotation/refusal layer (`src/engine/polarity.ts`) decides whether the current speaker is making the request. Only positive evidence counts.
+- **Speaker roles:** evidence from a speaker with role `recipient` never counts as a caller request.
+- **Identity claims:** an identity claim alone is held back until another tactic appears.
+- **Payment level:** an unverified payment alone is capped at Caution.
+- **Duplicates:** repeated evidence never re-announces a warning.
+
+| Threshold | Baseline | v2 | How it was chosen |
+|---|---|---|---|
+| strong (model-only evidence) | 0.85 | 0.85 | Swept 0.80 / 0.85 / 0.90 on validation. 0.80 added a false warning; 0.90 lost 2 scams. |
+| support (keyword confirmation) | 0.50 | 0.50 | unchanged |
+| refusal | 0.60 | 0.60 | unchanged |
+| intent (minimum choice probability) | none | 0.50 | equal to `support` |
+| **agreement** (yes/no score when the segment's choice answer names the category) | 0.50 (implicit) | **0.85** | Swept 0.5–0.9: legitimate false warnings 7 → 2 of 16 with recall unchanged (16/16). The value equals the baseline `strong`. |
+| per-category (credential, remote access, transfer, link, threat, urgency, isolation, impersonation, verification discouragement) | — | all 0.85 | **Not separately calibrated.** 16 validation examples per class is too few; kept at the baseline as required. |
+
+Three negation bugs found on validation were fixed. Each has a regression test in `src/engine/polarity.test.ts` and `src/engine/fusion.test.ts`:
+
+1. **Hindi verb-stem prefixes:** "नहीं आप देखें" was read as "won't give" (दे-खें).
+2. **Over-wide English scope:** "I did not use it … tell me the three digits" cancelled the request.
+3. **Conditional threats and pressure:** "if you do not share it, the card is cancelled" was read as a negation, and a negation cancelled pressure tactics phrased as prohibitions ("किसी से नहीं बात करें").
+
+**Known residual (validation):** `legit_hinglish_otp_received_not_shared_l09`. A son says an OTP must have reached his mother's phone, and Yama scores that as a credential request at 0.94. I did not special-case it.
+
+## 5. Speech recognition (SraVaani, unchanged)
+
+WER and CER on the full transcript against reference turns (NFC, lower case, punctuation removed; CER without spaces):
+
+| Language | Regression (8 calls) | Validation (32) | Test (28) |
+|---|---|---|---|
+| Hindi | 13.9 % / 7.1 % (166 words) | 9.4 % / 3.6 % (531) | 11.2 % / 3.9 % (526) |
+| Hinglish | 15.0 % / 9.8 % (100) | 17.3 % / 7.5 % (497) | 15.6 % / 7.5 % (423) |
+| English | 13.8 % / 6.6 % (160) | 17.2 % / 7.8 % (779) | 16.3 % / 6.9 % (683) |
+
+- **Languages:** only Hindi, Hinglish and English were tested. There are no reference recordings for Tamil, Telugu, Bengali, Marathi, Kannada or Malayalam, so no scores are given for them.
+- **Preprocessing variants:** 9 variants and 4 degradations were benchmarked ([evaluation/ASR_REPORT.md](evaluation/ASR_REPORT.md)). Chunk overlap and energy VAD made WER worse; chunk length trades Hindi against Hinglish; gentle RMS gain was within noise. The baseline (loudnorm, 30 s chunks, no overlap) was kept.
+- **Degradations:** 10 dB noise raises WER to about 19–24 %, and the telephone band to about 15–21 % (Hindi). A speaker 20 dB quieter causes no measurable loss, because loudnorm compensates.
+- **Chunk boundaries:** a real 187 s file (7 chunks) showed no word repeated across a chunk cut. Insertions and deletions were within 5 % and 8 %.
+- **Domain terms (synthetic TTS):** 9/14 recognised in Hindi and 4/14 in English. Misses include AnyDesk→एनीगेस्क and UPI→"a pie". The English rate mostly reflects TTS mispronouncing spelled-out acronyms.
+
+## 6. Speaker diarization (pyannote Community-1, optional)
+
+| | Regression legit (8) | Validation (32) | Test (28) |
+|---|---|---|---|
+| Word speaker-assignment accuracy | 70.7 % | 79.3 % | 73.4 % |
+| Unknown attribution rate | 3.3 % | 3.2 % | 3.5 % |
+| Frame DER (no collar) | 38.8 % | 32.0 % | 39.1 % |
+
+- **Synthetic voices:** the second voice in these calls is a pitch-shifted copy of the same TTS voice, which is hard for diarization. Real calls may do better or worse; this was not measured.
+- **Effect on risk:** diarization does not change risk decisions unless a role is set. Speakers are shown as "Speaker 1 / 2". Role mapping comes only from the user (`POST /api/sessions/:id/speakers`) or a dataset annotation.
+- **When it fails:** the analysis continues with `diarization.status` `skipped`, `unavailable` or `failed`. All three paths are tested.
+- **Device:** GPU real-time factor 0.026–0.034, and CPU about 8 times slower ([diarization/BENCHMARK.md](diarization/BENCHMARK.md)).
+
+## 7. Performance
+
+GPU timings are wall time through the real API with all three models on CUDA. Diarization was on except where noted.
+
+| Recording | v2 with diarization | v2 without diarization |
+|---|---|---|
+| 1 minute | 5.3–5.9 s | 3.8 s |
+| 30 minutes (limits raised for this test; the app allows 5 minutes) | 153 s | 98 s |
+| Test split, 704 s total | 60 s (RTF 0.09) | — (v1: 30 s, RTF 0.04) |
+
+**Where the time goes:**
+- Diarization adds about 1.9 s per minute.
+- The four Yama choice questions make the understanding stage about 2.5 times slower than v1 (21.2 s vs 8.4 s over the test split).
+- FFmpeg with loudnorm (unchanged from v1) takes about 1.5 s per minute.
+
+**Memory:**
+- Peak device VRAM with all three models is **6,325 MiB** of 8,188 MiB.
+- Torch peak in the main model service is 3,593 MB.
+- pyannote allocates about 1.6 GB; the rest is CUDA contexts.
+
+**CPU fallback:**
+
+| Setup | 1-minute call | Breakdown |
+|---|---|---|
+| Native, all three models on CPU | 78 s | Yama 53 s, ASR + diarization 23 s |
+| Docker, CPU, no diarization | 38 s | Yama 35 s |
+
+**GPU Docker:** not tested, because the NVIDIA Container Toolkit is not installed here.
+
+## 8. Automated tests
+
+| Suite | Result |
 |---|---|
-| Demo flow at 390 × 844: sample → Analyse → real stages → session → play | Stages observed live from SSE: Preparing → Writing down → Understanding. Analysis took about 1.5 s |
-| Warning timing | High Risk warning appeared at audio time **18.80 s** (evidence ends at 18.84 s), and the recording paused |
-| Spoken warning | **Real audio output not verified:** this machine has no speech-synthesis voices installed, so the app correctly showed the "voice not installed" notice. With a stubbed `speechSynthesis` exposing one en-IN voice, the app called `speak()` once with the localised warning text (`lang=en-IN`) while the recording was paused, and resumed playback after the utterance ended |
-| Legitimate call (`legit_en_bank_callback`) | Played to the end with no warning. Showed "No strong suspicious evidence detected". **Clear session** deleted the backend files and showed a toast |
-| No horizontal scroll and no clipped text: home, picker, select, processing, session, warning | 360 × 800 (English, Normal) · 375 × 812 (Hindi, XL) · 390 × 844 (English, Large) · 430 × 932 (Tamil, XL) · 360 × 800 (Malayalam, XL): all pass after fixes |
-| Desktop 1280 × 800 | Phone frame (390 × 844, scaled to fit) with demo panel. No page overflow |
+| Vitest (whole repo, 12 files) | 249 passed, 0 failed |
+| pytest `asr/` and `intelligence/` (real SraVaani and Yama on CUDA) | 32 passed, 0 failed |
+| `tsc -b` | clean |
+| `oxlint` | 0 errors, 3 warnings (React hook style) |
 
-Problems these checks found and fixed:
-- The warning card scrolled out of view behind auto-scrolling transcript.
-- The safe action sat below the fold at 844 px.
-- At Extra Large text on 360 px, the fixed panes left no room; the session now scrolls as one page with pinned controls.
-- The phone frame overflowed at 800 px desktop height.
+- **API tests:** the new server tests cover the v2 contract validation, diarization skipped/unreachable/failed, speaker alignment, and user role selection. One case shows the same "tell me the OTP" giving High when its speaker is marked as caller and no credential warning when marked as recipient.
+- **Real-model tests:** the Yama tests cover the three former false positives, the spec 5.6 negation/quotation sentences, direct OTP/PIN/AnyDesk requests, a UPI transfer request, a bank claim alone, and police threat plus impersonation.
 
-## 5. Not tested / limitations of this run
+## 9. Browser tests (Chromium via Playwright)
 
-- **No consented human recordings.** The legitimate set is synthetic TTS (see DATASET_ATTRIBUTION.md).
-- **No FraudAlign-MCS reference data:** access is pending, so there is no fraud-side WER or per-category scoring.
-- **No real phone-line audio:** no 8 kHz narrowband, noise or overlapping speech.
-- **No ASR or classification on Tamil, Telugu, Bengali, Marathi, Kannada or Malayalam audio.**
-- **No Android device testing** (as before).
+- **Layout:** 26 cases: 360×800, 375×812, 390×844 and 430×932 in English, Hindi, Tamil and Malayalam at normal text, plus 360×800 and 390×844 at Extra Large text, plus the 1280×800 desktop frame. They checked horizontal overflow, overlapping controls, header collisions, touch targets ≥ 48 px, clipped text, the bottom bar covering content or the warning, attribution wording and "Jump to current". The final run had 0 problems. One earlier run hit a click timeout on an animating button (flaky test step) and passed on re-run. These runs use a fixture result. The desktop frame is checked only for loading.
+- **Real backend** (390×844, `hinglish_bank_00001`, real models): the warning appears at 0:18 and the recording **pauses at 18.80 s**. The en-IN guidance is passed to `speechSynthesis` while paused, and playback **resumes** afterwards (at 20.13 s). Horizontal overflow was 0 px.
+- **Spoken audio:** **not verified.** This machine has no speech-synthesis voice or engine (no espeak-ng or speech-dispatcher), so the test used a stub voice that records what would be spoken. Without a voice the app shows "voice not installed" and the text.
 
-## 6. Docker
+## 10. Not tested
 
-| Check | Result |
-|---|---|
-| `docker compose build` (web, api, ml with CPU PyTorch) | All 3 images built |
-| `docker compose up -d` | `/api/health`: backend ok, FFmpeg ok, SraVaani **loaded on cpu** (1.4 s), Yama **loaded on cpu** (4.0 s) |
-| SPA fallback | `GET /some/route` → 200 |
-| Real analysis through nginx → api → ml (`hinglish_bank_00001`) | Same 3 High Risk warnings at 18.84 s, 22.66 s and 64.3 s as the native GPU run. Stage times: preparing 0.7 s, transcribing 2.2 s, understanding 19.4 s (Yama on CPU). 22 s wall time. DELETE → 204 |
-| GPU compose override (`docker-compose.gpu.yml`) | **Not run:** the NVIDIA Container Toolkit is not installed on this machine. The native GPU path above was tested instead |
+- Real phone-call audio and real human speakers.
+- Languages other than Hindi, Hinglish and English.
+- GPU Docker.
+- Actual audible speech output.
+- Diarization on real two-person calls with ground truth.

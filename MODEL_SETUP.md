@@ -68,7 +68,24 @@ Out-of-memory recovery:
 - **SraVaani:** on a CUDA out-of-memory error it retries with 12 s chunks, then reloads on CPU.
 - **Yama:** reloads on CPU.
 
-The measured device choice and peak memory are in TEST_RESULTS.md ("Device allocation").
+The measured device choice, peak memory and timings are in TEST_RESULTS.md ("Performance").
+
+Yama is asked the question schema in `intelligence/classifications.py` (`SCHEMA_VERSION = "2.0"`). It contains 10 yes/no signals and 4 choice axes in one `predict_batch` per text. Texts are trimmed from the front so that the longest question plus text stays under 512 tokens.
+
+## 4a. Optional speaker diarization (pyannote Community-1)
+
+[pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) is CC-BY-4.0 and gated. To set it up:
+1. Accept its conditions on Hugging Face with the same account as SraVaani.
+2. Install it in a **separate** venv, so that its torch never changes the main `.venv` (see [diarization/README.md](diarization/README.md)).
+3. Start it with `DIARIZE=1 ./scripts/run_local.sh` (port 8002), or set `DIARIZE_URL` for the API.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DIARIZE_URL` | empty (off) | API → diarization service URL. Empty means `diarization.status = "skipped"` |
+| `DIAR_DEVICE` | `cuda` if available | `cpu` keeps it off the GPU (about 8 times slower) |
+| `DIARIZE_TIMEOUT_SECONDS` | 300 | the API gives up and continues without speakers |
+
+With all three models on one 8 GB GPU the device peaked at 6.3 GB. Docker Compose does not include diarization.
 
 ## 5. Docker
 

@@ -10,7 +10,8 @@ This demo analyses **recorded** calls. It does not intercept live cellular calls
    - `./scripts/fetch_public_samples.sh`
    - `.venv/bin/python -m scripts.make_legit_calls`
 4. For spoken warnings, the computer needs a speech-synthesis voice for the chosen language. Chrome on Windows and macOS has en-IN and hi-IN voices; on Linux, install speech-dispatcher with espeak-ng or similar. Without a voice, ClearCall shows the warning text and a "voice not installed" note. The machine used for testing had no voices; see TEST_RESULTS.md.
-5. Optional, for instant repeat demos: set `DEMO_CACHE=1`. Cached results appear only for bundled samples whose file hash matches, and the session screen says "Showing a saved analysis". Leave it off for the first, real run.
+5. Optional: start with `DIARIZE=1 ./scripts/run_local.sh` to show anonymous speakers ("Speaker 1 / 2") and the "Which speaker is the caller?" choice under **Analysis details**. Without it, ClearCall analyses the same way and says speakers could not be separated.
+6. Optional, for instant repeat demos: set `DEMO_CACHE=1`. Cached results appear only for bundled samples whose file hash matches, and the session screen says "Showing a saved analysis". Leave it off for the first, real run.
 
 ## Scam call: `hinglish_bank_00001` ("Hinglish · bank scam", 1:04)
 
@@ -28,9 +29,10 @@ No UPI-specific scam is in the public sample set. This Hinglish call (a fake "SB
 | **0:22** | High risk | **payment** (new unsafe action) | "मेरे खाते से कोई रकम ट्रांसफ़र…" (this is actually the victim's question; speaker attribution is not available for mono audio) |
 | **1:04** | High risk | **threat, credential** | the one-time PIN request near the end |
 
-6. At 0:18 the recording **pauses**, the warning card appears (reason → one safe action → exact sentence), and the warning is spoken. Playback then resumes by itself unless you paused.
-7. Tap **Repeat** (speaks again) and **Explain** (lists every flagged tactic, with its sentence and time). Red and amber markers on the progress bar show where warnings occur.
-8. At the end, show **Review warnings**, then **Clear session**. The toast confirms the recording and transcript were deleted.
+6. At 0:18 the recording **pauses**, and one warning card appears in this order: the risk level, what was said (with "Speaker N" only, never "the caller" unless a caller was marked), why it was flagged, and one action. The warning is spoken, and playback then resumes by itself unless you paused. Warnings never disappear on their own.
+7. Tap **Repeat** to hear it again. Earlier warnings, the full transcript (tap a line to jump) and **Analysis details** (scores, evidence polarity, policy version, speaker choice) are in collapsible sections. Red and amber markers on the progress bar show where warnings occur.
+8. Scroll away during playback: auto-follow stops and **Jump to current** appears in the bottom bar.
+9. At the end, show the warnings, then **Clear session**. The toast confirms the recording and transcript were deleted.
 
 ## Legitimate call: `legit_en_bank_callback` ("Genuine bank asks customer to call back on the card number", 0:22)
 
@@ -38,7 +40,7 @@ No UPI-specific scam is in the public sample set. This Hinglish call (a fake "SB
 2. Play. The transcript appears; **no warning is raised**. Mentions of the bank, OTP and PIN in this call ("We will never ask for your OTP or PIN") do not trigger a warning.
 3. At the end: "**No strong suspicious evidence detected**", with the note that this does not guarantee the call is safe.
 
-Avoid the Hindi or Hinglish "normal call" samples for the no-warning demo. Three of them get false payment warnings (see TEST_RESULTS.md), which is worth mentioning honestly if asked.
+The Hindi school-fees, Hinglish delivery and Hinglish UPI-help calls, which got false payment warnings in v1, now get none. If asked, say honestly that some Hindi calls about paying through official websites or agents still get false warnings on the held-out test set (see TEST_RESULTS.md).
 
 ## Other options
 

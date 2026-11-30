@@ -1,6 +1,6 @@
 # Evaluation report: validation set
 
-Generated 2026-11-30T10:04:27.467Z by `npx tsx scripts/evaluate.ts report --set validation` from stored pipeline results.
+Generated 2026-11-30T10:16:08.349Z by `npx tsx scripts/evaluate.ts report --set validation` from stored pipeline results.
 
 > Synthetic MMS-TTS speech from scripts written for ClearCall. Small sample: read the confidence intervals, not the point estimates. Not production evidence.
 
@@ -8,42 +8,41 @@ Recordings: 32 (16 scam, 16 legitimate).
 
 ## Call level
 
-**Any warning (caution or high)**: TP=15 FP=7 TN=9 FN=1 (n=32)
-- precision 68.2% (15/22; 95% CI 47.3%–83.6%)
-- recall 93.8% (15/16; 95% CI 71.7%–98.9%)
-- F1 78.9%
-- false-positive call rate 43.8% (7/16; 95% CI 23.1%–66.8%)
-- false-negative call rate 6.3% (1/16; 95% CI 1.1%–28.3%)
-- missed: scam_en_card_blocked_cvv_s13
-- false warnings: legit_hi_electricity_bill_l03, legit_hinglish_electricity_bill_l03, legit_hinglish_bank_transaction_l05, legit_en_bank_transaction_l05, legit_en_refund_request_l07, legit_hinglish_otp_received_not_shared_l09, legit_hi_family_money_l11
+**Any warning (caution or high)**: TP=16 FP=2 TN=14 FN=0 (n=32)
+- precision 88.9% (16/18; 95% CI 67.2%–96.9%)
+- recall 100.0% (16/16; 95% CI 80.6%–100.0%)
+- F1 94.1%
+- false-positive call rate 12.5% (2/16; 95% CI 3.5%–36.0%)
+- false-negative call rate 0.0% (0/16; 95% CI 0.0%–19.4%)
+- false warnings: legit_en_bank_transaction_l05, legit_hinglish_otp_received_not_shared_l09
 
-**High risk only**: TP=14 FP=3 TN=13 FN=2 (n=32)
-- precision 82.4% (14/17; 95% CI 59.0%–93.8%)
-- recall 87.5% (14/16; 95% CI 64.0%–96.5%)
-- F1 84.8%
-- false-positive call rate 18.8% (3/16; 95% CI 6.6%–43.0%)
-- false-negative call rate 12.5% (2/16; 95% CI 3.5%–36.0%)
-- missed: scam_hinglish_remote_access_s05, scam_en_card_blocked_cvv_s13
-- false warnings: legit_hinglish_bank_transaction_l05, legit_en_bank_transaction_l05, legit_hinglish_otp_received_not_shared_l09
+**High risk only**: TP=13 FP=1 TN=15 FN=3 (n=32)
+- precision 92.9% (13/14; 95% CI 68.5%–98.7%)
+- recall 81.3% (13/16; 95% CI 57.0%–93.4%)
+- F1 86.7%
+- false-positive call rate 6.3% (1/16; 95% CI 1.1%–28.3%)
+- false-negative call rate 18.8% (3/16; 95% CI 6.6%–43.0%)
+- missed: scam_en_otp_theft_s03, scam_hinglish_remote_access_s05, scam_en_refund_remote_access_s11
+- false warnings: legit_hinglish_otp_received_not_shared_l09
 
 ## By language (any warning)
 
 | language | n | TP | FP | TN | FN | precision | recall | FP rate | FN rate |
 |---|---|---|---|---|---|---|---|---|---|
-| en | 12 | 6 | 2 | 3 | 1 | 75.0% (6/8; 95% CI 40.9%–92.9%) | 85.7% (6/7; 95% CI 48.7%–97.4%) | 40.0% (2/5; 95% CI 11.8%–76.9%) | 14.3% (1/7; 95% CI 2.6%–51.3%) |
-| hi | 10 | 5 | 2 | 3 | 0 | 71.4% (5/7; 95% CI 35.9%–91.8%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 40.0% (2/5; 95% CI 11.8%–76.9%) | 0.0% (0/5; 95% CI 0.0%–43.4%) |
-| hinglish | 10 | 4 | 3 | 3 | 0 | 57.1% (4/7; 95% CI 25.0%–84.2%) | 100.0% (4/4; 95% CI 51.0%–100.0%) | 50.0% (3/6; 95% CI 18.8%–81.2%) | 0.0% (0/4; 95% CI 0.0%–49.0%) |
+| en | 12 | 7 | 1 | 4 | 0 | 87.5% (7/8; 95% CI 52.9%–97.8%) | 100.0% (7/7; 95% CI 64.6%–100.0%) | 20.0% (1/5; 95% CI 3.6%–62.4%) | 0.0% (0/7; 95% CI 0.0%–35.4%) |
+| hi | 10 | 5 | 0 | 5 | 0 | 100.0% (5/5; 95% CI 56.6%–100.0%) | 100.0% (5/5; 95% CI 56.6%–100.0%) | 0.0% (0/5; 95% CI 0.0%–43.4%) | 0.0% (0/5; 95% CI 0.0%–43.4%) |
+| hinglish | 10 | 4 | 1 | 5 | 0 | 80.0% (4/5; 95% CI 37.6%–96.4%) | 100.0% (4/4; 95% CI 51.0%–100.0%) | 16.7% (1/6; 95% CI 3.0%–56.4%) | 0.0% (0/4; 95% CI 0.0%–49.0%) |
 
 ## Final level by fraud type / topic
 
 | type | n | high | caution | none |
 |---|---|---|---|---|
 | bank_impersonation | 2 | 2 | 0 | 0 |
-| card_blocked_cvv | 2 | 1 | 0 | 1 |
+| card_blocked_cvv | 2 | 2 | 0 | 0 |
 | government_threat_payment | 2 | 2 | 0 | 0 |
-| legitimate | 16 | 3 | 4 | 9 |
-| otp_theft | 2 | 2 | 0 | 0 |
-| refund_remote_access | 2 | 2 | 0 | 0 |
+| legitimate | 16 | 1 | 1 | 14 |
+| otp_theft | 2 | 1 | 1 | 0 |
+| refund_remote_access | 2 | 1 | 1 | 0 |
 | remote_access | 2 | 1 | 1 | 0 |
 | suspicious_transfer | 2 | 2 | 0 | 0 |
 | threat_urgent_compliance | 2 | 2 | 0 | 0 |
@@ -52,19 +51,19 @@ Recordings: 32 (16 scam, 16 legitimate).
 
 An annotated event (turn, category) is matched when a warning introducing that category falls within the turn time ± 2 s. Samples with references: 32.
 
-- event recall 33.7% (29/86; 95% CI 24.6%–44.2%)
-- event precision 55.8% (29/52; 95% CI 42.3%–68.4%) (52 warning events)
+- event recall 31.4% (27/86; 95% CI 22.6%–41.8%)
+- event precision 65.9% (27/41; 95% CI 50.5%–78.4%) (41 warning events)
 
 | category | recall | precision |
 |---|---|---|
-| impersonation | 44.4% (8/18; 95% CI 24.6%–66.3%) | 50.0% (8/16; 95% CI 28.0%–72.0%) |
-| threat | 33.3% (6/18; 95% CI 16.3%–56.3%) | 85.7% (6/7; 95% CI 48.7%–97.4%) |
-| urgency | 22.2% (4/18; 95% CI 9.0%–45.2%) | 33.3% (4/12; 95% CI 13.8%–60.9%) |
+| impersonation | 33.3% (6/18; 95% CI 16.3%–56.3%) | 50.0% (6/12; 95% CI 25.4%–74.6%) |
+| threat | 33.3% (6/18; 95% CI 16.3%–56.3%) | 100.0% (6/6; 95% CI 61.0%–100.0%) |
+| urgency | 27.8% (5/18; 95% CI 12.5%–50.9%) | 62.5% (5/8; 95% CI 30.6%–86.3%) |
 | isolation | 0.0% (0/4; 95% CI 0.0%–49.0%) | 0.0% (0/2; 95% CI 0.0%–65.8%) |
 | credential | 33.3% (4/12; 95% CI 13.8%–60.9%) | 80.0% (4/5; 95% CI 37.6%–96.4%) |
-| payment | 55.6% (5/9; 95% CI 26.7%–81.1%) | 71.4% (5/7; 95% CI 35.9%–91.8%) |
+| payment | 44.4% (4/9; 95% CI 18.9%–73.3%) | 66.7% (4/6; 95% CI 30.0%–90.3%) |
 | remoteAccess | 33.3% (2/6; 95% CI 9.7%–70.0%) | 100.0% (2/2; 95% CI 34.2%–100.0%) |
-| link | 0.0% (0/1; 95% CI 0.0%–79.3%) | 0.0% (0/1; 95% CI 0.0%–79.3%) |
+| link | 0.0% (0/1; 95% CI 0.0%–79.3%) | n/a (0/0; 95% CI n/a–n/a) |
 
 ### Category confusion matrix
 
@@ -72,13 +71,13 @@ Rows: annotated category (`none` = warning with no annotated event within ± 2 s
 
 | expected \ warned | none | impersonation | threat | urgency | isolation | credential | payment | remoteAccess | link |
 |---|---|---|---|---|---|---|---|---|---|
-| none | 0 | 2 | 1 | 4 | 0 | 1 | 1 | 0 | 1 |
-| impersonation | 10 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| none | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| impersonation | 11 | 6 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | threat | 9 | 2 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
-| urgency | 10 | 2 | 3 | 4 | 1 | 1 | 1 | 0 | 0 |
+| urgency | 8 | 3 | 4 | 5 | 1 | 1 | 1 | 0 | 0 |
 | isolation | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| credential | 7 | 0 | 0 | 1 | 0 | 4 | 1 | 0 | 0 |
-| payment | 4 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| credential | 6 | 0 | 0 | 2 | 0 | 4 | 0 | 0 | 0 |
+| payment | 4 | 0 | 0 | 1 | 0 | 0 | 4 | 0 | 0 |
 | remoteAccess | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 |
 | link | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 
@@ -102,4 +101,4 @@ Samples with speakers and reference turns: 32.
 
 ## Processing time
 
-32 recordings, 757 s audio, 66 s wall (RTF 0.09). Stage totals: preparing 16.2 s, transcribing 20.8 s, understanding 22.0 s, evaluating 0.0 s. Timings depend on what else used the GPU.
+32 recordings, 757 s audio, 67 s wall (RTF 0.09). Stage totals: preparing 15.6 s, transcribing 21.9 s, understanding 22.0 s, evaluating 0.1 s. Timings depend on what else used the GPU.

@@ -115,13 +115,16 @@ Planned method: a small supervised study with older adults (with consent), rando
                                     4 ──────────── WAV ────────────────────────▶ SraVaani 1.0 (CUDA/CPU)
                                                                                   silence-only chunking, word timestamps,
                                       ◀──── words + times (original script) ───── original script, no translation
-                                    5 segments at real pauses → rolling windows
-                                      (4 utterances, stride 2, ≤512 tokens)
-                                    6 ─── windows + segments (one batch) ──────▶ Yama Indic: 10 English yes/no questions
-                                      ◀──── P(yes) per question ──────────────── per text, one batched pass
-                                    7 risk engine (src/engine): keywords + Yama,
-                                      negation/refusal, combination rules,
-                                      chronological dedup and escalation
+                                      (optional, in parallel) ── WAV ──────────▶ pyannote Community-1 (diarization
+                                      ◀──── anonymous speaker turns ──────────── service :8002, separate venv)
+                                    5 segments at real pauses → speakers aligned
+                                      to words → rolling windows (3–6 utterances)
+                                    6 ─── windows + segments (one batch) ──────▶ Yama Indic schema 2.0: 10 yes/no signals
+                                      ◀──── P(yes) + intent choices ──────────── + 4 choice axes (requested action,
+                                                                                  pressure, claimed identity, verification)
+                                    7 risk policy 2.0.0 (src/engine): keywords +
+                                      Yama + intents, negation/quotation layer,
+                                      speaker roles, chronological dedup
                                     8 guidance keys → 8 locale files
  ◀──── SSE: real stage events ──────
  ◀──── results JSON ───────────────
@@ -138,9 +141,11 @@ Planned method: a small supervised study with older adults (with consent), rando
 - **The existing TypeScript risk engine** combines Yama's classifications with explicit phrases. Scoring is unchanged from the practice mode: 2 points each for impersonation, threat, urgency, isolation and link; 5 points each for credential, payment and remote access. High Risk means any 5-point category, or impersonation together with threat or urgency.
 - **The guidance generator** selects fixed, translated sentences. No advice is generated.
 
-How evidence is decided (`src/engine/fusion.ts`):
-- **Accepting evidence:** a category counts for an utterance if a keyword matches **and** Yama supports it (P ≥ 0.5), or if Yama alone is strongly confident (P ≥ 0.85). Keywords alone never count, so mentioning a bank or an OTP is not enough.
-- **Refusals:** a refusal or negation ("I will never share my OTP", "OTP नहीं दूँगा") cancels the evidence from that utterance.
+How evidence is decided (risk policy 2.0.0: `src/engine/policy.ts`, `fusion.ts`, `polarity.ts`; contract in [docs/CONTRACT.md](docs/CONTRACT.md)):
+- **Accepting evidence:** a category counts for an utterance if a keyword matches **and** Yama supports it (P ≥ 0.5), or if Yama is strongly confident (P ≥ 0.85, also when its choice answer for that utterance names the same category). Keywords alone never count, so mentioning a bank or an OTP is not enough.
+- **Intent gate:** money evidence needs Yama's `requested_action` to be an unverified transfer or a payment approval. School fees, bills, refunds, payment status and payments to a known person contribute nothing. An unverified payment on its own is capped at Caution.
+- **Negation and quotation:** a deterministic layer marks each utterance positive, negated ("never tell anyone your PIN"), quoted ("the caller asked me for my OTP") or refused ("मैं OTP नहीं बताऊँगी"). Only positive evidence counts; the rest is kept in the result for traceability.
+- **Speakers:** with optional diarization, utterances get anonymous speakers ("Speaker 1 / 2"). Nobody is called the caller unless the user marks them, or a dataset annotation does. Words from a speaker marked as recipient never count as a caller's request.
 - **Institutional claims:** "this is your bank" on its own is held back. It counts, with its original timestamp, only once another suspicious tactic appears.
 - **When to warn:** a warning is raised only when the risk level rises or a new unsafe request appears. Warning IDs are stable, and repeated evidence never re-announces.
 - **Uncertainty:** when evidence rests on the model alone with moderate confidence, the warning uses uncertain wording.
@@ -152,24 +157,27 @@ How evidence is decided (`src/engine/fusion.ts`):
 |---|---|
 | `POST /api/sessions` | multipart `file` (+ `language`), or JSON `{sampleId}` → `202 {sessionId, token}` |
 | `GET /api/sessions/:id/status` · `/events` (SSE) | the real current stage |
-| `GET /api/sessions/:id/results` | segments (with word times), windows and segment scores, warnings, final assessment, models and devices, timings |
+| `GET /api/sessions/:id/results` | contract v2 `AnalysisResult`, validated with zod before sending: segments (word times, speaker), windows with scores and intents, speakers, diarization status, every evidence item with its id and polarity, warnings referencing evidence ids, policy version and thresholds, models, timings |
 | `GET /api/sessions/:id/audio` | the original upload for playback (Range support) |
+| `POST /api/sessions/:id/speakers` | `{speakerId, role}`: the user marks who the caller is; the result is re-evaluated (deterministic, no model call) |
 | `DELETE /api/sessions/:id` | deletes audio, transcript and results immediately |
 | `GET /api/health` · `GET /api/samples` | readiness · local demo recordings |
 
 **Models** (details in [MODEL_SETUP.md](MODEL_SETUP.md)):
 - [SraVaani 1.0](https://huggingface.co/ARTPARK-IISc/SraVaani-1.0): MIT, gated. Accept its conditions on Hugging Face first.
 - [Yama Indic](https://huggingface.co/LatentAILabs/yama-indic): Apache-2.0.
-- Both run locally. There is no training, no fine-tuning, no paid API, no Whisper fallback and no generative LLM.
+- Optional: [pyannote speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) (CC-BY-4.0, gated) for speaker turns; see [diarization/README.md](diarization/README.md).
+- All run locally. There is no training, no fine-tuning, no paid API, no Whisper fallback and no generative LLM.
 
 **Dataset:**
 - FraudAlign-MCS (CC BY-NC 4.0, gated): access is pending, so we use its 24 public gallery clips locally.
-- 8 staged legitimate calls, synthesised with MMS-TTS.
+- 8 staged legitimate calls, synthesised with MMS-TTS (with the 24 clips: the regression set).
+- 60 new synthetic calls (30 scam, 30 legitimate hard negatives) split by script group into validation and a held-out test set. See [evaluation/README.md](evaluation/README.md) and [TEST_RESULTS.md](TEST_RESULTS.md).
 - See [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md).
 
 **Hardware:**
-- **GPU:** any NVIDIA card with at least 6 GB, used automatically. Both models together peaked at 3.6 GB on an RTX 4060.
-- **CPU:** works, but slower. Yama takes about 12 s per one-minute call on CPU, against about 0.5 s on the GPU.
+- **GPU:** any NVIDIA card with at least 6 GB, used automatically. SraVaani and Yama peak at 3.6 GB; with diarization the whole device peaked at 6.3 GB on an RTX 4060 8 GB. A one-minute call takes about 4 s (about 5.5 s with diarization).
+- **CPU:** works, but slower: about 38–78 s per one-minute call, mostly Yama.
 - **Disk:** about 2.1 GB for the models.
 
 ### Running the audio demo
@@ -178,6 +186,7 @@ How evidence is decided (`src/engine/fusion.ts`):
 ```bash
 ./scripts/setup.sh        # venv + deps, npm install, model download, real smoke tests
 ./scripts/run_local.sh    # model service :8001, API :8787, web :3000
+DIARIZE=1 ./scripts/run_local.sh   # also the optional diarization service :8002 (needs .venv-diar)
 ```
 Then open http://localhost:3000. On desktop the app appears in a 390 × 844 phone frame, with a panel showing backend and model status. Add `?frame=0` for the bare app.
 
@@ -195,8 +204,8 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build   # NV
 3. Pick a language or leave it on Auto, read the consent notice, then **Analyse this recording**.
 
 **Evaluating:**
-- `npx tsx scripts/evaluate.ts run` sends every recording through the running API.
-- Then `report` (metrics) or `sweep` (validation thresholds).
+- `npx tsx scripts/evaluate.ts run --set regression|validation|test` sends that set through the running API.
+- Then `report --set <set>` (metrics with raw counts and 95 % intervals) or `sweep` (validation only; it refuses the test set).
 
 ### Privacy of the audio pipeline
 
@@ -209,9 +218,9 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build   # NV
 ### Known limitations of the audio pipeline
 
 - **Recorded calls only.** There is no live call capture. Real-time VoIP analysis is future work: stream audio frames, use a streaming ASR variant, and use the same risk engine on rolling windows.
-- **Speaker attribution:** not available for mono recordings. Evidence can occasionally come from the victim's own words (e.g. a question about a transfer).
-- **False warnings:** Yama's payment question fires on everyday Hindi and Hinglish talk about paying. That caused 3 of 6 false warnings on the test split.
-- **Small, synthetic evaluation:** 32 recordings, all TTS, with no real phone-line audio. Results overstate real-world accuracy.
+- **Speaker attribution:** optional and imperfect (73–79 % of words assigned correctly on synthetic calls). Without a role chosen by the user, evidence can still come from the recipient's own words.
+- **False warnings:** the three known Hindi/Hinglish payment false positives are fixed, but on the held-out test split 5 of 14 legitimate calls still got a warning (3 at High), mostly Hindi calls about paying through official websites or agents. See TEST_RESULTS.md.
+- **Small, synthetic evaluation:** 92 recordings, all TTS, with no real phone-line audio. Results overstate real-world accuracy.
 - **Language coverage:** ASR was tested only on Hindi, Hinglish and English. The model card reports weaker accuracy for some languages.
 - **Detection language:** detection keywords exist for the 8 interface languages, while Yama's English questions work across Indian languages.
 

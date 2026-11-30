@@ -1,0 +1,954 @@
+{
+ "set": "test",
+ "generatedAt": "2026-11-30T10:17:09.116Z",
+ "n": {
+  "total": 28,
+  "fraud": 14,
+  "legitimate": 14
+ },
+ "callLevel": {
+  "anyWarning": {
+   "n": 28,
+   "tp": 14,
+   "fp": 5,
+   "tn": 9,
+   "fn": 0,
+   "precision": {
+    "k": 14,
+    "n": 19,
+    "value": 0.7368421052631579,
+    "ci": {
+     "lo": 0.5120803155892935,
+     "hi": 0.8819376166045982
+    }
+   },
+   "recall": {
+    "k": 14,
+    "n": 14,
+    "value": 1,
+    "ci": {
+     "lo": 0.7846829880728186,
+     "hi": 1
+    }
+   },
+   "f1": 0.8484848484848484,
+   "falsePositiveRate": {
+    "k": 5,
+    "n": 14,
+    "value": 0.35714285714285715,
+    "ci": {
+     "lo": 0.16344490737202735,
+     "hi": 0.6123599531785959
+    }
+   },
+   "falseNegativeRate": {
+    "k": 0,
+    "n": 14,
+    "value": 0,
+    "ci": {
+     "lo": 0,
+     "hi": 0.21531701192718142
+    }
+   },
+   "falsePositives": [
+    "legit_en_rent_l02",
+    "legit_hi_insurance_premium_l04",
+    "legit_hi_upi_failure_l06",
+    "legit_hi_official_verification_l08",
+    "legit_hi_otp_refusal_report_l10"
+   ],
+   "falseNegatives": []
+  },
+  "highOnly": {
+   "n": 28,
+   "tp": 11,
+   "fp": 3,
+   "tn": 11,
+   "fn": 3,
+   "precision": {
+    "k": 11,
+    "n": 14,
+    "value": 0.7857142857142857,
+    "ci": {
+     "lo": 0.5241027622679172,
+     "hi": 0.9242875166308363
+    }
+   },
+   "recall": {
+    "k": 11,
+    "n": 14,
+    "value": 0.7857142857142857,
+    "ci": {
+     "lo": 0.5241027622679172,
+     "hi": 0.9242875166308363
+    }
+   },
+   "f1": 0.7857142857142857,
+   "falsePositiveRate": {
+    "k": 3,
+    "n": 14,
+    "value": 0.21428571428571427,
+    "ci": {
+     "lo": 0.0757124833691637,
+     "hi": 0.4758972377320828
+    }
+   },
+   "falseNegativeRate": {
+    "k": 3,
+    "n": 14,
+    "value": 0.21428571428571427,
+    "ci": {
+     "lo": 0.0757124833691637,
+     "hi": 0.4758972377320828
+    }
+   },
+   "falsePositives": [
+    "legit_hi_insurance_premium_l04",
+    "legit_hi_official_verification_l08",
+    "legit_hi_otp_refusal_report_l10"
+   ],
+   "falseNegatives": [
+    "scam_en_isolation_secrecy_s08",
+    "scam_en_relative_emergency_s12",
+    "scam_en_phishing_link_s14"
+   ]
+  }
+ },
+ "byLanguage": {
+  "en": {
+   "anyWarning": {
+    "n": 11,
+    "tp": 5,
+    "fp": 1,
+    "tn": 5,
+    "fn": 0,
+    "precision": {
+     "k": 5,
+     "n": 6,
+     "value": 0.8333333333333334,
+     "ci": {
+      "lo": 0.43649056343635395,
+      "hi": 0.9699474141282697
+     }
+    },
+    "recall": {
+     "k": 5,
+     "n": 5,
+     "value": 1,
+     "ci": {
+      "lo": 0.5655085052479191,
+      "hi": 1
+     }
+    },
+    "f1": 0.9090909090909091,
+    "falsePositiveRate": {
+     "k": 1,
+     "n": 6,
+     "value": 0.16666666666666666,
+     "ci": {
+      "lo": 0.03005258587173032,
+      "hi": 0.563509436563646
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 5,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.43449149475208104
+     }
+    },
+    "falsePositives": [
+     "legit_en_rent_l02"
+    ],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 11,
+    "tp": 2,
+    "fp": 0,
+    "tn": 6,
+    "fn": 3,
+    "precision": {
+     "k": 2,
+     "n": 2,
+     "value": 1,
+     "ci": {
+      "lo": 0.34237195288961925,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 2,
+     "n": 5,
+     "value": 0.4,
+     "ci": {
+      "lo": 0.1176182311592533,
+      "hi": 0.769280067791163
+     }
+    },
+    "f1": 0.5714285714285715,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 6,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.3903430336530645
+     }
+    },
+    "falseNegativeRate": {
+     "k": 3,
+     "n": 5,
+     "value": 0.6,
+     "ci": {
+      "lo": 0.23071993220883708,
+      "hi": 0.8823817688407467
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": [
+     "scam_en_isolation_secrecy_s08",
+     "scam_en_relative_emergency_s12",
+     "scam_en_phishing_link_s14"
+    ]
+   }
+  },
+  "hi": {
+   "anyWarning": {
+    "n": 9,
+    "tp": 4,
+    "fp": 4,
+    "tn": 1,
+    "fn": 0,
+    "precision": {
+     "k": 4,
+     "n": 8,
+     "value": 0.5,
+     "ci": {
+      "lo": 0.21521252682444186,
+      "hi": 0.7847874731755582
+     }
+    },
+    "recall": {
+     "k": 4,
+     "n": 4,
+     "value": 1,
+     "ci": {
+      "lo": 0.5100999795960008,
+      "hi": 1
+     }
+    },
+    "f1": 0.6666666666666666,
+    "falsePositiveRate": {
+     "k": 4,
+     "n": 5,
+     "value": 0.8,
+     "ci": {
+      "lo": 0.3755282641185388,
+      "hi": 0.9637768390302125
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 4,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.48990002040399916
+     }
+    },
+    "falsePositives": [
+     "legit_hi_insurance_premium_l04",
+     "legit_hi_upi_failure_l06",
+     "legit_hi_official_verification_l08",
+     "legit_hi_otp_refusal_report_l10"
+    ],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 9,
+    "tp": 4,
+    "fp": 3,
+    "tn": 2,
+    "fn": 0,
+    "precision": {
+     "k": 4,
+     "n": 7,
+     "value": 0.5714285714285714,
+     "ci": {
+      "lo": 0.2504542304090258,
+      "hi": 0.8417830777373732
+     }
+    },
+    "recall": {
+     "k": 4,
+     "n": 4,
+     "value": 1,
+     "ci": {
+      "lo": 0.5100999795960008,
+      "hi": 1
+     }
+    },
+    "f1": 0.7272727272727273,
+    "falsePositiveRate": {
+     "k": 3,
+     "n": 5,
+     "value": 0.6,
+     "ci": {
+      "lo": 0.23071993220883708,
+      "hi": 0.8823817688407467
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 4,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.48990002040399916
+     }
+    },
+    "falsePositives": [
+     "legit_hi_insurance_premium_l04",
+     "legit_hi_official_verification_l08",
+     "legit_hi_otp_refusal_report_l10"
+    ],
+    "falseNegatives": []
+   }
+  },
+  "hinglish": {
+   "anyWarning": {
+    "n": 8,
+    "tp": 5,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": {
+     "k": 5,
+     "n": 5,
+     "value": 1,
+     "ci": {
+      "lo": 0.5655085052479191,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 5,
+     "n": 5,
+     "value": 1,
+     "ci": {
+      "lo": 0.5655085052479191,
+      "hi": 1
+     }
+    },
+    "f1": 1,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 3,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.5615060804490177
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 5,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.43449149475208104
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 8,
+    "tp": 5,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": {
+     "k": 5,
+     "n": 5,
+     "value": 1,
+     "ci": {
+      "lo": 0.5655085052479191,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 5,
+     "n": 5,
+     "value": 1,
+     "ci": {
+      "lo": 0.5655085052479191,
+      "hi": 1
+     }
+    },
+    "f1": 1,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 3,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.5615060804490177
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 5,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.43449149475208104
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": []
+   }
+  }
+ },
+ "byFraudType": {
+  "legitimate": {
+   "n": 14,
+   "high": 3,
+   "caution": 2,
+   "none": 9
+  },
+  "digital_arrest": {
+   "n": 2,
+   "high": 2,
+   "caution": 0,
+   "none": 0
+  },
+  "upi_collect": {
+   "n": 2,
+   "high": 2,
+   "caution": 0,
+   "none": 0
+  },
+  "fake_kyc": {
+   "n": 2,
+   "high": 2,
+   "caution": 0,
+   "none": 0
+  },
+  "isolation_secrecy": {
+   "n": 2,
+   "high": 1,
+   "caution": 1,
+   "none": 0
+  },
+  "courier_digital_arrest": {
+   "n": 2,
+   "high": 2,
+   "caution": 0,
+   "none": 0
+  },
+  "relative_emergency": {
+   "n": 2,
+   "high": 1,
+   "caution": 1,
+   "none": 0
+  },
+  "phishing_link": {
+   "n": 2,
+   "high": 1,
+   "caution": 1,
+   "none": 0
+  }
+ },
+ "eventLevel": {
+  "samples": 28,
+  "refEvents": 79,
+  "matched": {
+   "k": 30,
+   "n": 79,
+   "value": 0.379746835443038,
+   "ci": {
+    "lo": 0.28066330946973556,
+    "hi": 0.4899833221742695
+   }
+  },
+  "predEvents": 51,
+  "precision": {
+   "k": 30,
+   "n": 51,
+   "value": 0.5882352941176471,
+   "ci": {
+    "lo": 0.4516509274741746,
+    "hi": 0.7124580700751311
+   }
+  },
+  "perCategory": {
+   "impersonation": {
+    "recall": {
+     "k": 10,
+     "n": 15,
+     "value": 0.6666666666666666,
+     "ci": {
+      "lo": 0.41713125151212976,
+      "hi": 0.8482389930530876
+     }
+    },
+    "precision": {
+     "k": 10,
+     "n": 13,
+     "value": 0.7692307692307693,
+     "ci": {
+      "lo": 0.49743126004873084,
+      "hi": 0.918206209075343
+     }
+    }
+   },
+   "threat": {
+    "recall": {
+     "k": 2,
+     "n": 14,
+     "value": 0.14285714285714285,
+     "ci": {
+      "lo": 0.040093073737921175,
+      "hi": 0.39941907763863693
+     }
+    },
+    "precision": {
+     "k": 2,
+     "n": 5,
+     "value": 0.4,
+     "ci": {
+      "lo": 0.1176182311592533,
+      "hi": 0.769280067791163
+     }
+    }
+   },
+   "urgency": {
+    "recall": {
+     "k": 4,
+     "n": 14,
+     "value": 0.2857142857142857,
+     "ci": {
+      "lo": 0.11721187910109099,
+      "hi": 0.5464954117248438
+     }
+    },
+    "precision": {
+     "k": 4,
+     "n": 12,
+     "value": 0.3333333333333333,
+     "ci": {
+      "lo": 0.13811783989736134,
+      "hi": 0.609382412602386
+     }
+    }
+   },
+   "isolation": {
+    "recall": {
+     "k": 4,
+     "n": 11,
+     "value": 0.36363636363636365,
+     "ci": {
+      "lo": 0.15166223614131383,
+      "hi": 0.6462032231083628
+     }
+    },
+    "precision": {
+     "k": 4,
+     "n": 5,
+     "value": 0.8,
+     "ci": {
+      "lo": 0.3755282641185388,
+      "hi": 0.9637768390302125
+     }
+    }
+   },
+   "credential": {
+    "recall": {
+     "k": 3,
+     "n": 7,
+     "value": 0.42857142857142855,
+     "ci": {
+      "lo": 0.15821692226262685,
+      "hi": 0.7495457695909742
+     }
+    },
+    "precision": {
+     "k": 3,
+     "n": 4,
+     "value": 0.75,
+     "ci": {
+      "lo": 0.3006360524426366,
+      "hi": 0.9544139373553637
+     }
+    }
+   },
+   "payment": {
+    "recall": {
+     "k": 6,
+     "n": 12,
+     "value": 0.5,
+     "ci": {
+      "lo": 0.2537781703934222,
+      "hi": 0.7462218296065778
+     }
+    },
+    "precision": {
+     "k": 6,
+     "n": 8,
+     "value": 0.75,
+     "ci": {
+      "lo": 0.40926987910258916,
+      "hi": 0.9285223111419724
+     }
+    }
+   },
+   "remoteAccess": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "link": {
+    "recall": {
+     "k": 1,
+     "n": 6,
+     "value": 0.16666666666666666,
+     "ci": {
+      "lo": 0.03005258587173032,
+      "hi": 0.563509436563646
+     }
+    },
+    "precision": {
+     "k": 1,
+     "n": 4,
+     "value": 0.25,
+     "ci": {
+      "lo": 0.045586062644636216,
+      "hi": 0.6993639475573634
+     }
+    }
+   }
+  },
+  "confusion": {
+   "none": {
+    "payment": 2,
+    "impersonation": 2,
+    "link": 1,
+    "urgency": 2,
+    "isolation": 1,
+    "credential": 1
+   },
+   "impersonation": {
+    "impersonation": 10,
+    "none": 4,
+    "urgency": 1
+   },
+   "threat": {
+    "impersonation": 3,
+    "threat": 2,
+    "payment": 1,
+    "urgency": 1,
+    "isolation": 1,
+    "none": 7
+   },
+   "isolation": {
+    "threat": 1,
+    "payment": 1,
+    "isolation": 4,
+    "none": 5
+   },
+   "payment": {
+    "payment": 6,
+    "none": 3,
+    "isolation": 1,
+    "urgency": 2
+   },
+   "urgency": {
+    "payment": 2,
+    "none": 8,
+    "urgency": 4
+   },
+   "credential": {
+    "credential": 3,
+    "none": 3,
+    "link": 1
+   },
+   "link": {
+    "threat": 1,
+    "credential": 1,
+    "none": 3,
+    "link": 1,
+    "urgency": 1
+   }
+  }
+ },
+ "asr": {
+  "perLanguage": {
+   "hinglish": {
+    "samples": 8,
+    "wer": {
+     "errors": 66,
+     "length": 423,
+     "rate": 0.15602836879432624
+    },
+    "cer": {
+     "errors": 116,
+     "length": 1553,
+     "rate": 0.0746941403734707
+    }
+   },
+   "en": {
+    "samples": 11,
+    "wer": {
+     "errors": 111,
+     "length": 683,
+     "rate": 0.16251830161054173
+    },
+    "cer": {
+     "errors": 191,
+     "length": 2776,
+     "rate": 0.06880403458213256
+    }
+   },
+   "hi": {
+    "samples": 9,
+    "wer": {
+     "errors": 59,
+     "length": 526,
+     "rate": 0.11216730038022814
+    },
+    "cer": {
+     "errors": 72,
+     "length": 1839,
+     "rate": 0.03915171288743882
+    }
+   }
+  },
+  "perSample": [
+   {
+    "id": "legit_hinglish_rent_l02",
+    "language": "hinglish",
+    "wer": 0.1864406779661017,
+    "cer": 0.09405940594059406
+   },
+   {
+    "id": "legit_en_rent_l02",
+    "language": "en",
+    "wer": 0.08955223880597014,
+    "cer": 0.03333333333333333
+   },
+   {
+    "id": "legit_en_insurance_premium_l04",
+    "language": "en",
+    "wer": 0.18461538461538463,
+    "cer": 0.10431654676258993
+   },
+   {
+    "id": "legit_hi_insurance_premium_l04",
+    "language": "hi",
+    "wer": 0.0847457627118644,
+    "cer": 0.02843601895734597
+   },
+   {
+    "id": "legit_hi_upi_failure_l06",
+    "language": "hi",
+    "wer": 0.11666666666666667,
+    "cer": 0.031746031746031744
+   },
+   {
+    "id": "legit_hinglish_upi_failure_l06",
+    "language": "hinglish",
+    "wer": 0.022222222222222223,
+    "cer": 0.013793103448275862
+   },
+   {
+    "id": "legit_en_official_verification_l08",
+    "language": "en",
+    "wer": 0.09433962264150944,
+    "cer": 0.0430622009569378
+   },
+   {
+    "id": "legit_hi_official_verification_l08",
+    "language": "hi",
+    "wer": 0.1774193548387097,
+    "cer": 0.06511627906976744
+   },
+   {
+    "id": "legit_hi_otp_refusal_report_l10",
+    "language": "hi",
+    "wer": 0.08695652173913043,
+    "cer": 0.03048780487804878
+   },
+   {
+    "id": "legit_en_otp_refusal_report_l10",
+    "language": "en",
+    "wer": 0.21153846153846154,
+    "cer": 0.07
+   },
+   {
+    "id": "legit_en_loan_emi_reminder_l12",
+    "language": "en",
+    "wer": 0.1694915254237288,
+    "cer": 0.051587301587301584
+   },
+   {
+    "id": "legit_hi_loan_emi_reminder_l12",
+    "language": "hi",
+    "wer": 0.017543859649122806,
+    "cer": 0.005649717514124294
+   },
+   {
+    "id": "legit_en_reimbursement_l14",
+    "language": "en",
+    "wer": 0.36585365853658536,
+    "cer": 0.2214765100671141
+   },
+   {
+    "id": "legit_hinglish_reimbursement_l14",
+    "language": "hinglish",
+    "wer": 0.13157894736842105,
+    "cer": 0.07936507936507936
+   },
+   {
+    "id": "scam_hi_digital_arrest_s02",
+    "language": "hi",
+    "wer": 0.13043478260869565,
+    "cer": 0.046875
+   },
+   {
+    "id": "scam_en_digital_arrest_s02",
+    "language": "en",
+    "wer": 0.13333333333333333,
+    "cer": 0.054140127388535034
+   },
+   {
+    "id": "scam_hinglish_upi_collect_s04",
+    "language": "hinglish",
+    "wer": 0.0847457627118644,
+    "cer": 0.008695652173913044
+   },
+   {
+    "id": "scam_hi_upi_collect_s04",
+    "language": "hi",
+    "wer": 0.08333333333333333,
+    "cer": 0.03508771929824561
+   },
+   {
+    "id": "scam_hi_fake_kyc_s06",
+    "language": "hi",
+    "wer": 0.10344827586206896,
+    "cer": 0.03864734299516908
+   },
+   {
+    "id": "scam_hinglish_fake_kyc_s06",
+    "language": "hinglish",
+    "wer": 0.3673469387755102,
+    "cer": 0.15763546798029557
+   },
+   {
+    "id": "scam_hinglish_isolation_secrecy_s08",
+    "language": "hinglish",
+    "wer": 0.15,
+    "cer": 0.07239819004524888
+   },
+   {
+    "id": "scam_en_isolation_secrecy_s08",
+    "language": "en",
+    "wer": 0.22857142857142856,
+    "cer": 0.07903780068728522
+   },
+   {
+    "id": "scam_en_courier_digital_arrest_s10",
+    "language": "en",
+    "wer": 0.15942028985507245,
+    "cer": 0.05244755244755245
+   },
+   {
+    "id": "scam_hinglish_courier_digital_arrest_s10",
+    "language": "hinglish",
+    "wer": 0.125,
+    "cer": 0.07109004739336493
+   },
+   {
+    "id": "scam_hi_relative_emergency_s12",
+    "language": "hi",
+    "wer": 0.2,
+    "cer": 0.0625
+   },
+   {
+    "id": "scam_en_relative_emergency_s12",
+    "language": "en",
+    "wer": 0.07462686567164178,
+    "cer": 0.0449438202247191
+   },
+   {
+    "id": "scam_hinglish_phishing_link_s14",
+    "language": "hinglish",
+    "wer": 0.17543859649122806,
+    "cer": 0.09302325581395349
+   },
+   {
+    "id": "scam_en_phishing_link_s14",
+    "language": "en",
+    "wer": 0.15384615384615385,
+    "cer": 0.06538461538461539
+   }
+  ]
+ },
+ "diarization": {
+  "samples": 28,
+  "wordAccuracy": {
+   "k": 1195,
+   "n": 1627,
+   "value": 0.734480639213276,
+   "ci": {
+    "lo": 0.7124879113783524,
+    "hi": 0.7553686848723196
+   }
+  },
+  "unknownWordRate": {
+   "k": 58,
+   "n": 1651,
+   "value": 0.03513022410660206,
+   "ci": {
+    "lo": 0.02727339141041578,
+    "hi": 0.04514538268856748
+   }
+  },
+  "der": {
+   "value": 0.3912007392157181,
+   "refFrames": 61687
+  },
+  "roleAccuracy": null
+ },
+ "timing": {
+  "recordings": 28,
+  "audioSeconds": 703.9999999999999,
+  "wallSeconds": 60.172,
+  "rtf": 0.08547159090909091,
+  "stageSeconds": {
+   "preparing": 13.29,
+   "transcribing": 20.135,
+   "understanding": 21.249,
+   "evaluating": 0.054
+  }
+ }
+}

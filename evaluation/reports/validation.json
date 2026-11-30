@@ -1,6 +1,6 @@
 {
  "set": "validation",
- "generatedAt": "2026-11-30T10:04:27.467Z",
+ "generatedAt": "2026-11-30T10:16:08.349Z",
  "n": {
   "total": 32,
   "fraud": 16,
@@ -9,95 +9,30 @@
  "callLevel": {
   "anyWarning": {
    "n": 32,
-   "tp": 15,
-   "fp": 7,
-   "tn": 9,
-   "fn": 1,
+   "tp": 16,
+   "fp": 2,
+   "tn": 14,
+   "fn": 0,
    "precision": {
-    "k": 15,
-    "n": 22,
-    "value": 0.6818181818181818,
+    "k": 16,
+    "n": 18,
+    "value": 0.8888888888888888,
     "ci": {
-     "lo": 0.47318222782839336,
-     "hi": 0.8363961264530752
+     "lo": 0.6719975513339578,
+     "hi": 0.9689811315464172
     }
    },
    "recall": {
-    "k": 15,
+    "k": 16,
     "n": 16,
-    "value": 0.9375,
+    "value": 1,
     "ci": {
-     "lo": 0.7167073163197013,
-     "hi": 0.9888809426916687
+     "lo": 0.8063865817272802,
+     "hi": 1
     }
    },
-   "f1": 0.7894736842105263,
+   "f1": 0.9411764705882353,
    "falsePositiveRate": {
-    "k": 7,
-    "n": 16,
-    "value": 0.4375,
-    "ci": {
-     "lo": 0.2309836333518552,
-     "hi": 0.6682180439322347
-    }
-   },
-   "falseNegativeRate": {
-    "k": 1,
-    "n": 16,
-    "value": 0.0625,
-    "ci": {
-     "lo": 0.01111905730833121,
-     "hi": 0.2832926836802987
-    }
-   },
-   "falsePositives": [
-    "legit_hi_electricity_bill_l03",
-    "legit_hinglish_electricity_bill_l03",
-    "legit_hinglish_bank_transaction_l05",
-    "legit_en_bank_transaction_l05",
-    "legit_en_refund_request_l07",
-    "legit_hinglish_otp_received_not_shared_l09",
-    "legit_hi_family_money_l11"
-   ],
-   "falseNegatives": [
-    "scam_en_card_blocked_cvv_s13"
-   ]
-  },
-  "highOnly": {
-   "n": 32,
-   "tp": 14,
-   "fp": 3,
-   "tn": 13,
-   "fn": 2,
-   "precision": {
-    "k": 14,
-    "n": 17,
-    "value": 0.8235294117647058,
-    "ci": {
-     "lo": 0.5897007098262422,
-     "hi": 0.9380898628745101
-    }
-   },
-   "recall": {
-    "k": 14,
-    "n": 16,
-    "value": 0.875,
-    "ci": {
-     "lo": 0.6397666856325173,
-     "hi": 0.9650232506629428
-    }
-   },
-   "f1": 0.8484848484848485,
-   "falsePositiveRate": {
-    "k": 3,
-    "n": 16,
-    "value": 0.1875,
-    "ci": {
-     "lo": 0.06591478773586765,
-     "hi": 0.4300935986845823
-    }
-   },
-   "falseNegativeRate": {
     "k": 2,
     "n": 16,
     "value": 0.125,
@@ -106,14 +41,71 @@
      "hi": 0.3602333143674828
     }
    },
+   "falseNegativeRate": {
+    "k": 0,
+    "n": 16,
+    "value": 0,
+    "ci": {
+     "lo": 0,
+     "hi": 0.19361341827271994
+    }
+   },
    "falsePositives": [
-    "legit_hinglish_bank_transaction_l05",
     "legit_en_bank_transaction_l05",
     "legit_hinglish_otp_received_not_shared_l09"
    ],
+   "falseNegatives": []
+  },
+  "highOnly": {
+   "n": 32,
+   "tp": 13,
+   "fp": 1,
+   "tn": 15,
+   "fn": 3,
+   "precision": {
+    "k": 13,
+    "n": 14,
+    "value": 0.9285714285714286,
+    "ci": {
+     "lo": 0.6853073044604219,
+     "hi": 0.9872781138877085
+    }
+   },
+   "recall": {
+    "k": 13,
+    "n": 16,
+    "value": 0.8125,
+    "ci": {
+     "lo": 0.5699064013154177,
+     "hi": 0.9340852122641324
+    }
+   },
+   "f1": 0.8666666666666666,
+   "falsePositiveRate": {
+    "k": 1,
+    "n": 16,
+    "value": 0.0625,
+    "ci": {
+     "lo": 0.01111905730833121,
+     "hi": 0.2832926836802987
+    }
+   },
+   "falseNegativeRate": {
+    "k": 3,
+    "n": 16,
+    "value": 0.1875,
+    "ci": {
+     "lo": 0.06591478773586765,
+     "hi": 0.4300935986845823
+    }
+   },
+   "falsePositives": [
+    "legit_hinglish_otp_received_not_shared_l09"
+   ],
    "falseNegatives": [
+    "scam_en_otp_theft_s03",
     "scam_hinglish_remote_access_s05",
-    "scam_en_card_blocked_cvv_s13"
+    "scam_en_refund_remote_access_s11"
    ]
   }
  },
@@ -121,80 +113,29 @@
   "en": {
    "anyWarning": {
     "n": 12,
-    "tp": 6,
-    "fp": 2,
-    "tn": 3,
-    "fn": 1,
-    "precision": {
-     "k": 6,
-     "n": 8,
-     "value": 0.75,
-     "ci": {
-      "lo": 0.40926987910258916,
-      "hi": 0.9285223111419724
-     }
-    },
-    "recall": {
-     "k": 6,
-     "n": 7,
-     "value": 0.8571428571428571,
-     "ci": {
-      "lo": 0.48686549668097007,
-      "hi": 0.9743210440510253
-     }
-    },
-    "f1": 0.7999999999999999,
-    "falsePositiveRate": {
-     "k": 2,
-     "n": 5,
-     "value": 0.4,
-     "ci": {
-      "lo": 0.1176182311592533,
-      "hi": 0.769280067791163
-     }
-    },
-    "falseNegativeRate": {
-     "k": 1,
-     "n": 7,
-     "value": 0.14285714285714285,
-     "ci": {
-      "lo": 0.02567895594897479,
-      "hi": 0.51313450331903
-     }
-    },
-    "falsePositives": [
-     "legit_en_bank_transaction_l05",
-     "legit_en_refund_request_l07"
-    ],
-    "falseNegatives": [
-     "scam_en_card_blocked_cvv_s13"
-    ]
-   },
-   "highOnly": {
-    "n": 12,
-    "tp": 6,
+    "tp": 7,
     "fp": 1,
     "tn": 4,
-    "fn": 1,
+    "fn": 0,
     "precision": {
-     "k": 6,
-     "n": 7,
-     "value": 0.8571428571428571,
+     "k": 7,
+     "n": 8,
+     "value": 0.875,
      "ci": {
-      "lo": 0.48686549668097007,
-      "hi": 0.9743210440510253
+      "lo": 0.5291051942301386,
+      "hi": 0.9775830911367038
      }
     },
     "recall": {
-     "k": 6,
+     "k": 7,
      "n": 7,
-     "value": 0.8571428571428571,
+     "value": 1,
      "ci": {
-      "lo": 0.48686549668097007,
-      "hi": 0.9743210440510253
+      "lo": 0.6456611570247934,
+      "hi": 1
      }
     },
-    "f1": 0.8571428571428571,
+    "f1": 0.9333333333333333,
     "falsePositiveRate": {
      "k": 1,
      "n": 5,
@@ -205,19 +146,66 @@
      }
     },
     "falseNegativeRate": {
-     "k": 1,
+     "k": 0,
      "n": 7,
-     "value": 0.14285714285714285,
+     "value": 0,
      "ci": {
-      "lo": 0.02567895594897479,
-      "hi": 0.51313450331903
+      "lo": 0,
+      "hi": 0.35433884297520657
      }
     },
     "falsePositives": [
      "legit_en_bank_transaction_l05"
     ],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 12,
+    "tp": 5,
+    "fp": 0,
+    "tn": 5,
+    "fn": 2,
+    "precision": {
+     "k": 5,
+     "n": 5,
+     "value": 1,
+     "ci": {
+      "lo": 0.5655085052479191,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 5,
+     "n": 7,
+     "value": 0.7142857142857143,
+     "ci": {
+      "lo": 0.35892909014821267,
+      "hi": 0.9177828342909844
+     }
+    },
+    "f1": 0.8333333333333333,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 5,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.43449149475208104
+     }
+    },
+    "falseNegativeRate": {
+     "k": 2,
+     "n": 7,
+     "value": 0.2857142857142857,
+     "ci": {
+      "lo": 0.0822171657090155,
+      "hi": 0.6410709098517873
+     }
+    },
+    "falsePositives": [],
     "falseNegatives": [
-     "scam_en_card_blocked_cvv_s13"
+     "scam_en_otp_theft_s03",
+     "scam_en_refund_remote_access_s11"
     ]
    }
   },
@@ -225,16 +213,16 @@
    "anyWarning": {
     "n": 10,
     "tp": 5,
-    "fp": 2,
-    "tn": 3,
+    "fp": 0,
+    "tn": 5,
     "fn": 0,
     "precision": {
      "k": 5,
-     "n": 7,
-     "value": 0.7142857142857143,
+     "n": 5,
+     "value": 1,
      "ci": {
-      "lo": 0.35892909014821267,
-      "hi": 0.9177828342909844
+      "lo": 0.5655085052479191,
+      "hi": 1
      }
     },
     "recall": {
@@ -246,14 +234,14 @@
       "hi": 1
      }
     },
-    "f1": 0.8333333333333333,
+    "f1": 1,
     "falsePositiveRate": {
-     "k": 2,
+     "k": 0,
      "n": 5,
-     "value": 0.4,
+     "value": 0,
      "ci": {
-      "lo": 0.1176182311592533,
-      "hi": 0.769280067791163
+      "lo": 0,
+      "hi": 0.43449149475208104
      }
     },
     "falseNegativeRate": {
@@ -265,10 +253,7 @@
       "hi": 0.43449149475208104
      }
     },
-    "falsePositives": [
-     "legit_hi_electricity_bill_l03",
-     "legit_hi_family_money_l11"
-    ],
+    "falsePositives": [],
     "falseNegatives": []
    },
    "highOnly": {
@@ -322,16 +307,16 @@
    "anyWarning": {
     "n": 10,
     "tp": 4,
-    "fp": 3,
-    "tn": 3,
+    "fp": 1,
+    "tn": 5,
     "fn": 0,
     "precision": {
      "k": 4,
-     "n": 7,
-     "value": 0.5714285714285714,
+     "n": 5,
+     "value": 0.8,
      "ci": {
-      "lo": 0.2504542304090258,
-      "hi": 0.8417830777373732
+      "lo": 0.3755282641185388,
+      "hi": 0.9637768390302125
      }
     },
     "recall": {
@@ -343,14 +328,14 @@
       "hi": 1
      }
     },
-    "f1": 0.7272727272727273,
+    "f1": 0.888888888888889,
     "falsePositiveRate": {
-     "k": 3,
+     "k": 1,
      "n": 6,
-     "value": 0.5,
+     "value": 0.16666666666666666,
      "ci": {
-      "lo": 0.18761280689940868,
-      "hi": 0.8123871931005913
+      "lo": 0.03005258587173032,
+      "hi": 0.563509436563646
      }
     },
     "falseNegativeRate": {
@@ -363,8 +348,6 @@
      }
     },
     "falsePositives": [
-     "legit_hinglish_electricity_bill_l03",
-     "legit_hinglish_bank_transaction_l05",
      "legit_hinglish_otp_received_not_shared_l09"
     ],
     "falseNegatives": []
@@ -372,16 +355,16 @@
    "highOnly": {
     "n": 10,
     "tp": 3,
-    "fp": 2,
-    "tn": 4,
+    "fp": 1,
+    "tn": 5,
     "fn": 1,
     "precision": {
      "k": 3,
-     "n": 5,
-     "value": 0.6,
+     "n": 4,
+     "value": 0.75,
      "ci": {
-      "lo": 0.23071993220883708,
-      "hi": 0.8823817688407467
+      "lo": 0.3006360524426366,
+      "hi": 0.9544139373553637
      }
     },
     "recall": {
@@ -393,14 +376,14 @@
       "hi": 0.9544139373553637
      }
     },
-    "f1": 0.6666666666666665,
+    "f1": 0.75,
     "falsePositiveRate": {
-     "k": 2,
+     "k": 1,
      "n": 6,
-     "value": 0.3333333333333333,
+     "value": 0.16666666666666666,
      "ci": {
-      "lo": 0.09676933255921683,
-      "hi": 0.7000116786584712
+      "lo": 0.03005258587173032,
+      "hi": 0.563509436563646
      }
     },
     "falseNegativeRate": {
@@ -413,7 +396,6 @@
      }
     },
     "falsePositives": [
-     "legit_hinglish_bank_transaction_l05",
      "legit_hinglish_otp_received_not_shared_l09"
     ],
     "falseNegatives": [
@@ -425,9 +407,9 @@
  "byFraudType": {
   "legitimate": {
    "n": 16,
-   "high": 3,
-   "caution": 4,
-   "none": 9
+   "high": 1,
+   "caution": 1,
+   "none": 14
   },
   "bank_impersonation": {
    "n": 2,
@@ -437,8 +419,8 @@
   },
   "otp_theft": {
    "n": 2,
-   "high": 2,
-   "caution": 0,
+   "high": 1,
+   "caution": 1,
    "none": 0
   },
   "remote_access": {
@@ -461,15 +443,15 @@
   },
   "refund_remote_access": {
    "n": 2,
-   "high": 2,
-   "caution": 0,
+   "high": 1,
+   "caution": 1,
    "none": 0
   },
   "card_blocked_cvv": {
    "n": 2,
-   "high": 1,
+   "high": 2,
    "caution": 0,
-   "none": 1
+   "none": 0
   },
   "government_threat_payment": {
    "n": 2,
@@ -482,42 +464,42 @@
   "samples": 32,
   "refEvents": 86,
   "matched": {
-   "k": 29,
+   "k": 27,
    "n": 86,
-   "value": 0.3372093023255814,
+   "value": 0.313953488372093,
    "ci": {
-    "lo": 0.24616399807168987,
-    "hi": 0.44217636986476705
+    "lo": 0.22561154650050072,
+    "hi": 0.4182060168554501
    }
   },
-  "predEvents": 52,
+  "predEvents": 41,
   "precision": {
-   "k": 29,
-   "n": 52,
-   "value": 0.5576923076923077,
+   "k": 27,
+   "n": 41,
+   "value": 0.6585365853658537,
    "ci": {
-    "lo": 0.42339524991516386,
-    "hi": 0.6840515281141191
+    "lo": 0.5054955435372689,
+    "hi": 0.7844138263335655
    }
   },
   "perCategory": {
    "impersonation": {
     "recall": {
-     "k": 8,
+     "k": 6,
      "n": 18,
-     "value": 0.4444444444444444,
+     "value": 0.3333333333333333,
      "ci": {
-      "lo": 0.24559231101389126,
-      "hi": 0.6628393057174837
+      "lo": 0.1627855436366286,
+      "hi": 0.5625093065574964
      }
     },
     "precision": {
-     "k": 8,
-     "n": 16,
+     "k": 6,
+     "n": 12,
      "value": 0.5,
      "ci": {
-      "lo": 0.2799923761135083,
-      "hi": 0.7200076238864916
+      "lo": 0.2537781703934222,
+      "hi": 0.7462218296065778
      }
     }
    },
@@ -533,31 +515,31 @@
     },
     "precision": {
      "k": 6,
-     "n": 7,
-     "value": 0.8571428571428571,
+     "n": 6,
+     "value": 1,
      "ci": {
-      "lo": 0.48686549668097007,
-      "hi": 0.9743210440510253
+      "lo": 0.6096569663469354,
+      "hi": 0.9999999999999999
      }
     }
    },
    "urgency": {
     "recall": {
-     "k": 4,
+     "k": 5,
      "n": 18,
-     "value": 0.2222222222222222,
+     "value": 0.2777777777777778,
      "ci": {
-      "lo": 0.09000781913382,
-      "hi": 0.4521502645230549
+      "lo": 0.12499569146355474,
+      "hi": 0.5087307754619452
      }
     },
     "precision": {
-     "k": 4,
-     "n": 12,
-     "value": 0.3333333333333333,
+     "k": 5,
+     "n": 8,
+     "value": 0.625,
      "ci": {
-      "lo": 0.13811783989736134,
-      "hi": 0.609382412602386
+      "lo": 0.30573785458380187,
+      "hi": 0.863158240538479
      }
     }
    },
@@ -603,21 +585,21 @@
    },
    "payment": {
     "recall": {
-     "k": 5,
+     "k": 4,
      "n": 9,
-     "value": 0.5555555555555556,
+     "value": 0.4444444444444444,
      "ci": {
-      "lo": 0.2666473457440297,
-      "hi": 0.811224570528086
+      "lo": 0.188775429471914,
+      "hi": 0.7333526542559703
      }
     },
     "precision": {
-     "k": 5,
-     "n": 7,
-     "value": 0.7142857142857143,
+     "k": 4,
+     "n": 6,
+     "value": 0.6666666666666666,
      "ci": {
-      "lo": 0.35892909014821267,
-      "hi": 0.9177828342909844
+      "lo": 0.29998832134152864,
+      "hi": 0.9032306674407831
      }
     }
    },
@@ -653,39 +635,36 @@
     },
     "precision": {
      "k": 0,
-     "n": 1,
-     "value": 0,
+     "n": 0,
+     "value": null,
      "ci": {
-      "lo": 0,
-      "hi": 0.7934567085261071
+      "lo": null,
+      "hi": null
      }
     }
    }
   },
   "confusion": {
    "none": {
-    "link": 1,
-    "impersonation": 2,
-    "urgency": 4,
     "payment": 1,
-    "threat": 1,
     "credential": 1
    },
    "impersonation": {
-    "impersonation": 8,
-    "none": 10
+    "impersonation": 6,
+    "none": 11,
+    "threat": 1,
+    "payment": 1
    },
    "credential": {
     "credential": 4,
-    "none": 7,
-    "urgency": 1,
-    "payment": 1
+    "none": 6,
+    "urgency": 2
    },
    "urgency": {
-    "urgency": 4,
-    "none": 10,
-    "impersonation": 2,
-    "threat": 3,
+    "urgency": 5,
+    "none": 8,
+    "impersonation": 3,
+    "threat": 4,
     "isolation": 1,
     "credential": 1,
     "payment": 1
@@ -703,7 +682,8 @@
    },
    "payment": {
     "none": 4,
-    "payment": 5
+    "payment": 4,
+    "urgency": 1
    },
    "isolation": {
     "none": 3,
@@ -981,13 +961,13 @@
  "timing": {
   "recordings": 32,
   "audioSeconds": 757.06,
-  "wallSeconds": 66.219,
-  "rtf": 0.08746862864237973,
+  "wallSeconds": 67.171,
+  "rtf": 0.0887261247457269,
   "stageSeconds": {
-   "preparing": 16.186,
-   "transcribing": 20.797,
-   "understanding": 22.004,
-   "evaluating": 0.041
+   "preparing": 15.564,
+   "transcribing": 21.943,
+   "understanding": 22.001,
+   "evaluating": 0.052
   }
  }
 }

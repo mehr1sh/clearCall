@@ -55,6 +55,8 @@ The API treats any failure (refused connection, timeout, 4xx/5xx, out of memory)
 - `AnalysisWarning.evidenceIds` references `AnalysisResult.evidence`; `AnalysisWarning.evidence` repeats the first item per category for display.
 - `AnalysisWarning.attribution` is `caller` only if every positive evidence item behind it comes from a speaker whose role is `caller`.
 - `AnalysisResult.policy = {version, thresholds}` records the risk-policy version and every threshold used.
+- Evidence from a speaker whose role is `recipient` is kept with `polarity: 'quoted'`: it is never counted as a caller's request.
+- Model-service intents are validated with zod. A result missing any of the four default axes is treated as having no intents, and the policy then falls back to the yes/no signals.
 
 ## Ownership (refinement round, v2)
 
