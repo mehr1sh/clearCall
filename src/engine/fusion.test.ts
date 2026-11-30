@@ -13,7 +13,7 @@ const sc = (p: Partial<SignalScores>): SignalScores => ({ ...zero(), ...p })
 let n = 0
 function seg(text: string, start: number, end = start + 3): Segment {
   n += 1
-  return { id: `s${n}`, startSeconds: start, endSeconds: end, text, language: 'en', speaker: 'unknown', words: [], riskCategories: [], refusal: false }
+  return { id: `s${n}`, startSeconds: start, endSeconds: end, text, language: 'en', speaker: 'unknown', speakerId: null, speakerRole: 'unknown', attributionConfidence: null, words: [], riskCategories: [], refusal: false }
 }
 function win(id: string, segs: Segment[], scores: Partial<SignalScores>): ContextWindow {
   return { id, segmentIds: segs.map((s) => s.id), startSeconds: segs[0].startSeconds, endSeconds: segs[segs.length - 1].endSeconds, scores: sc(scores) }
@@ -166,5 +166,20 @@ describe('playback synchronisation', () => {
     expect(warningsHeard(warnings, 10).map((w) => w.id)).toEqual(['a'])
     expect(levelAt(warnings, 29)).toBe('caution')
     expect(levelAt(warnings, 31)).toBe('high')
+  })
+})
+
+describe('prohibitions used as pressure (validation-split finding)', () => {
+  it('counts "do not talk to anyone" from the caller as isolation, not as a refusal', () => {
+    const s = seg('अच्छा हम आपको बताएंगे कहाँ लाना है याद रखिए किसी से नहीं बात करें', 0)
+    const scores = sc({ isolation: 0.95 })
+    const r = segmentEvidence(s, scores, {}, LOCALES.hi, LOCALES.en, DEFAULT_THRESHOLDS)
+    expect(r.evidence.map((e) => [e.category, e.polarity])).toContainEqual(['isolation', 'positive'])
+  })
+  it('a refusal by negation still cancels a credential request', () => {
+    const s = seg('हाँ आया है पर मैं किसी को ओटीपी नहीं बताती', 0)
+    const scores = sc({ credential: 0.95 })
+    const r = segmentEvidence(s, scores, {}, LOCALES.hi, LOCALES.en, DEFAULT_THRESHOLDS)
+    expect(r.evidence.filter((e) => e.category === 'credential')).toEqual([])
   })
 })

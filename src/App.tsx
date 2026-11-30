@@ -16,6 +16,7 @@ import { Settings } from './screens/Settings'
 import { AudioSelect, type AnalysisSource } from './screens/AudioSelect'
 import { Processing, type OpenSession } from './screens/Processing'
 import { RecordedSession } from './screens/RecordedSession'
+import { SystemStatus } from './screens/SystemStatus'
 import type { SampleInfo } from './analysis/types'
 import { api } from './lib/api'
 import type { Lang } from './i18n/types'
@@ -30,6 +31,7 @@ export type Route =
   | { name: 'import'; sample?: SampleInfo }
   | { name: 'processing'; source: AnalysisSource; language: Lang | null; run: number }
   | { name: 'recording'; session: OpenSession }
+  | { name: 'status' }
 
 function Router() {
   const { prefs, t } = usePrefs()
@@ -101,7 +103,7 @@ function Router() {
   return (
     <>
       {route.name === 'setup' && <Setup onDone={() => resetTo({ name: 'home' })} />}
-      {route.name === 'home' && <Home onStart={() => push({ name: 'scenarios' })} onSettings={toSettings} />}
+      {route.name === 'home' && <Home onStart={() => push({ name: 'scenarios' })} onImport={() => push({ name: 'import' })} onSettings={toSettings} />}
       {route.name === 'scenarios' && (
         <Scenarios
           onBack={pop}
@@ -119,7 +121,7 @@ function Router() {
         <AudioSelect sample={route.sample} onBack={pop} onAnalyse={(source, language) => push({ name: 'processing', source, language, run: Date.now() })} />
       )}
       {route.name === 'processing' && (
-        <Processing key={route.run} source={route.source} language={route.language} onDone={onAnalysed} onCancel={pop} />
+        <Processing key={route.run} source={route.source} language={route.language} onDone={onAnalysed} onCancel={() => { pop(); setToast(t('analysisCancelled')) }} />
       )}
       {route.name === 'recording' && (
         <RecordedSession key={route.session.id} session={route.session} onEnd={endRecording} onChangeLanguage={toSettings} />
@@ -127,6 +129,7 @@ function Router() {
       {route.name === 'settings' && (
         <Settings
           onBack={pop}
+          onSystemStatus={() => push({ name: 'status' })}
           onResetAll={() => resetTo({ name: 'setup' })}
           // Drop any session or warning state still held in navigation history.
           onClearTemp={() => setStack((s) => {
@@ -135,6 +138,11 @@ function Router() {
             return s.filter((r) => !['session', 'warning', 'processing', 'recording'].includes(r.name))
           })}
         />
+      )}
+
+      {route.name === 'status' && (
+        <SystemStatus onBack={pop} session={
+          stack.some((r) => r.name === 'recording') ? 'open' : stack.some((r) => r.name === 'processing') ? 'processing' : 'none'} />
       )}
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-28 z-50 flex justify-center px-4">

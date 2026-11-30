@@ -1,0 +1,16 @@
+[
+ ["n01", "Meera is at home when her phone rings.", "Meera is at home when her phone rings."],
+ ["n02", "The caller says he is from her bank, warns that her account will be blocked today, and asks for the O T P.", "The caller says he is from her bank, warns that her account will be blocked today, and asks for the OTP."],
+ ["n03", "A convincing phone call can use authority, urgency and fear to pressure someone into sharing confidential information.", "A convincing phone call can use authority, urgency and fear to pressure someone into sharing confidential information."],
+ ["n04", "Clear Call analyses recorded conversations, spots these tactics, and gives one clear next step.", "ClearCall analyses recorded conversations, spots these tactics, and gives one clear next step."],
+ ["n05", "This is the real Clear Call app, on a local backend with real models. We import a staged call made for this demo.", "This is the real ClearCall app, on a local backend with real models. We import a staged call made for this demo."],
+ ["n06", "The analysis runs locally, stage by stage, on the actual recording.", "The analysis runs locally, stage by stage, on the actual recording."],
+ ["n07", "At each warning, Clear Call pauses the call, shows the exact sentence, explains the risk, and gives one safe action.", "At each warning, ClearCall pauses the call, shows the exact sentence, explains the risk, and gives one safe action."],
+ ["n08", "This computer has no speech voice installed, so the app shows the warning as text, and says so.", "This computer has no speech voice installed, so the app shows the warning as text, and says so."],
+ ["n09", "Now an ordinary call, about paying school fees on the school's own portal.", "Now an ordinary call, about paying school fees on the school's own portal."],
+ ["n10", "No strong suspicious evidence. Clear Call does not flag every call that mentions money.", "No strong suspicious evidence. ClearCall does not flag every call that mentions money."],
+ ["n11", "Under the hood, F F mpeg prepares the audio. Sravaani transcribes Indian languages. Optional pyannote separates speakers. Yama Indic reads the intent, and a rule based risk engine decides, with traceable evidence.", "Under the hood: FFmpeg prepares the audio, SraVaani transcribes Indian languages, optional pyannote separates speakers, Yama Indic reads the intent, and a rule-based risk engine decides, with traceable evidence."],
+ ["n12", "It runs on a local backend, with no paid A P Is. Audio and transcripts are temporary. Today, Clear Call analyses recorded calls. It does not intercept phone calls.", "It runs on a local backend with no paid APIs. Audio and transcripts are temporary. Today, ClearCall analyses recorded calls; it does not intercept phone calls."],
+ ["n13", "On a small synthetic test set, eleven of twelve scam calls got a warning, and no ordinary call was rated high risk. Next, we test with real, consented recordings and older adults.", "On a small synthetic test set, 11 of 12 scam calls got a warning, and no ordinary call was rated High Risk. Next: real, consented recordings and a pilot with older adults."],
+ ["n14", "Clear Call. Hear the threat. Understand the risk. Stay in control.", "ClearCall. Hear the threat. Understand the risk. Stay in control."]
+]

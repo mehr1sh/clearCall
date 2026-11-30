@@ -1,0 +1,167 @@
+{
+ "flows": [
+  {
+   "name": "scam",
+   "file": "datasets/demo/staged-demo-call-1.wav",
+   "t0": 1796042890155,
+   "video": "/tmp/claude-1000/-home-mehirizz-IIITH-3-1-ehhe/4683bce9-fbfd-4d23-a57e-3381abc9a41f/scratchpad/cap/page@0cc7b1624b9c720fdfe75df02051c91a.webm",
+   "ev": [
+    {
+     "type": "playing",
+     "ct": 0.018318,
+     "now": 1796042907821,
+     "t": 17.666
+    },
+    {
+     "type": "pause",
+     "ct": 11.592464,
+     "now": 1796042919451,
+     "t": 29.296
+    },
+    {
+     "type": "playing",
+     "ct": 11.681882,
+     "now": 1796042921970,
+     "t": 31.815
+    },
+    {
+     "type": "pause",
+     "ct": 28.254715,
+     "now": 1796042938600,
+     "t": 48.445
+    },
+    {
+     "type": "playing",
+     "ct": 28.364944,
+     "now": 1796042941117,
+     "t": 50.962
+    },
+    {
+     "type": "pause",
+     "ct": 36.04525,
+     "now": 1796042948870,
+     "t": 58.715
+    },
+    {
+     "type": "ended",
+     "ct": 36.04525,
+     "now": 1796042948871,
+     "t": 58.716
+    }
+   ]
+  },
+  {
+   "name": "legit",
+   "file": "datasets/demo/staged-demo-call-2.wav",
+   "t0": 1796042960053,
+   "video": "/tmp/claude-1000/-home-mehirizz-IIITH-3-1-ehhe/4683bce9-fbfd-4d23-a57e-3381abc9a41f/scratchpad/cap/page@28ab863fc0d808448bfb77e74e7182ab.webm",
+   "ev": [
+    {
+     "type": "playing",
+     "ct": 0.002254,
+     "now": 1796042977200,
+     "t": 17.147
+    },
+    {
+     "type": "pause",
+     "ct": 23.294625,
+     "now": 1796043000579,
+     "t": 40.526
+    },
+    {
+     "type": "ended",
+     "ct": 23.294625,
+     "now": 1796043000583,
+     "t": 40.53
+    }
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "flow": "scam",
+   "label": "home",
+   "t": 0.278
+  },
+  {
+   "flow": "scam",
+   "label": "choose",
+   "t": 2.811
+  },
+  {
+   "flow": "scam",
+   "label": "selected",
+   "t": 6.788
+  },
+  {
+   "flow": "scam",
+   "label": "processing",
+   "t": 11.821
+  },
+  {
+   "flow": "scam",
+   "label": "session",
+   "t": 15.115
+  },
+  {
+   "flow": "scam",
+   "label": "play",
+   "t": 17.653
+  },
+  {
+   "flow": "scam",
+   "label": "ended",
+   "t": 58.724
+  },
+  {
+   "flow": "scam",
+   "label": "warning-card",
+   "t": 60.239
+  },
+  {
+   "flow": "scam",
+   "label": "details",
+   "t": 65.1
+  },
+  {
+   "flow": "legit",
+   "label": "home",
+   "t": 0.265
+  },
+  {
+   "flow": "legit",
+   "label": "choose",
+   "t": 2.831
+  },
+  {
+   "flow": "legit",
+   "label": "selected",
+   "t": 6.793
+  },
+  {
+   "flow": "legit",
+   "label": "processing",
+   "t": 11.819
+  },
+  {
+   "flow": "legit",
+   "label": "session",
+   "t": 14.608
+  },
+  {
+   "flow": "legit",
+   "label": "play",
+   "t": 17.132
+  },
+  {
+   "flow": "legit",
+   "label": "ended",
+   "t": 40.54
+  },
+  {
+   "flow": "legit",
+   "label": "verdict",
+   "t": 41.756
+  }
+ ]
+}

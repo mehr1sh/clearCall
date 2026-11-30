@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react'
-import { Mic, Lock, Trash2, UserRound, Languages, Type, Gauge, CheckCircle2, type LucideIcon } from 'lucide-react'
+import { Mic, Lock, Trash2, UserRound, Languages, Type, Gauge, CheckCircle2, Volume2, Info, Activity, ChevronRight, type LucideIcon } from 'lucide-react'
 import { usePrefs } from '../state/prefs'
 import { Button, Card, Screen } from '../components/ui'
 import { ContactFields, LanguagePicker, SpeedPicker, TextSizePicker } from '../components/PrefControls'
 import { stopCommandRecognition, stopSpeaking } from '../lib/speech'
 import { resetMicExplanation } from '../components/VoiceCommand'
+import { SpeechPreview } from '../components/SpeechPreview'
+import type { SpeechPreviewLabels } from '../lib/speech/preview'
 
 function Section({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return (
@@ -18,8 +20,13 @@ function Section({ icon: Icon, title, children }: { icon: LucideIcon; title: str
   )
 }
 
-export function Settings({ onBack, onResetAll, onClearTemp }: { onBack: () => void; onResetAll: () => void; onClearTemp: () => void }) {
-  const { t, prefs, update, reset } = usePrefs()
+export function Settings({ onBack, onResetAll, onClearTemp, onSystemStatus }: { onBack: () => void; onResetAll: () => void; onClearTemp: () => void; onSystemStatus?: () => void }) {
+  const { t, prefs, update, reset, bcp47 } = usePrefs()
+  const speechLabels: SpeechPreviewLabels = {
+    loading: t('speechLoading'), available: t('speechAvailable'), fallback: t('speechFallback'), unavailable: t('speechUnavailable'),
+    unsupported: t('speechUnsupported'), test: t('speechTest'), testing: t('speechTesting'), testOk: t('speechTestOk'),
+    testFailed: t('speechTestFailed'), testBlocked: t('speechTestBlocked'),
+  }
   const [editing, setEditing] = useState(false)
   const [contact, setContact] = useState(prefs.contact ?? { name: '', phone: '' })
   const [notice, setNotice] = useState('')
@@ -29,6 +36,9 @@ export function Settings({ onBack, onResetAll, onClearTemp }: { onBack: () => vo
       <Section icon={Languages} title={t('language')}><LanguagePicker /></Section>
       <Section icon={Type} title={t('textSize')}><TextSizePicker /></Section>
       <Section icon={Gauge} title={t('speechSpeed')}><SpeedPicker /></Section>
+      <Section icon={Volume2} title={t('speechPreviewTitle')}>
+        <SpeechPreview key={bcp47} lang={prefs.lang} bcp47={bcp47} speed={prefs.speed} labels={speechLabels} />
+      </Section>
 
       <Section icon={UserRound} title={t('trustedContact')}>
         {editing ? (
@@ -66,6 +76,17 @@ export function Settings({ onBack, onResetAll, onClearTemp }: { onBack: () => vo
           {notice && <><CheckCircle2 aria-hidden className="size-5" />{notice}</>}
         </p>
       </Section>
+
+      {onSystemStatus && (
+        <Section icon={Info} title={t('aboutTitle')}>
+          <button type="button" onClick={onSystemStatus}
+            className="group flex min-h-12 w-full items-center gap-3 rounded-2xl border border-line px-4 py-3 text-left text-lg font-semibold hover:border-teal/40">
+            <Activity aria-hidden className="size-5 shrink-0 text-ink-soft" />
+            <span className="min-w-0 flex-1">{t('systemStatus')}</span>
+            <ChevronRight aria-hidden className="size-5 shrink-0 text-ink-soft" />
+          </button>
+        </Section>
+      )}
     </Screen>
   )
 }

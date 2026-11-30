@@ -1,4 +1,5 @@
 import { WebPlugin } from '@capacitor/core'
+import { getSynth, loadVoices, selectVoice } from './voices'
 import type { ClearCallSpeechPlugin, RecognitionResult, SpeakResult, SpeechCapabilities } from './plugin'
 
 // Minimal typing for the Web Speech recognition API, including Chrome's on-device extension.
@@ -23,27 +24,12 @@ const recogCtor = (): RecogCtor | undefined => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition
 }
 
-const synth = (): SpeechSynthesis | undefined => ('speechSynthesis' in window ? window.speechSynthesis : undefined)
+const synth = getSynth
 
-/** Voices load asynchronously in some browsers. */
-function voices(): Promise<SpeechSynthesisVoice[]> {
-  const s = synth()
-  if (!s) return Promise.resolve([])
-  const now = s.getVoices()
-  if (now.length) return Promise.resolve(now)
-  return new Promise((resolve) => {
-    const done = () => resolve(s.getVoices())
-    s.addEventListener('voiceschanged', done, { once: true })
-    setTimeout(done, 1000)
-  })
-}
-
-/** Exact language match only: never speak Tamil text with, say, a Hindi voice. */
-const voiceFor = (all: SpeechSynthesisVoice[], tag: string) => {
-  const lang = tag.slice(0, 2).toLowerCase()
-  const match = all.filter((v) => v.lang.replace('_', '-').toLowerCase().split('-')[0] === lang)
-  return match.find((v) => v.localService) ?? match[0]
-}
+/** Time allowed for onstart after speak(); browsers silently queue speech before a user gesture. */
+export const START_TIMEOUT_MS = 4000
+/** Generous upper bound for one utterance (Chrome sometimes never fires onend). */
+const maxDurationMs = (text: string, rate: number) => 15000 + (text.length * 180) / Math.max(rate, 0.5)
 
 /**
  * Browser fallback used by the web / Docker build.
@@ -57,27 +43,60 @@ export class ClearCallSpeechWeb extends WebPlugin implements ClearCallSpeechPlug
 
   async speak({ text, language, rate }: { text: string; language: string; rate: number }): Promise<SpeakResult> {
     const s = synth()
-    if (!s) return { spoken: false, reason: 'unsupported' }
-    const voice = voiceFor(await voices(), language)
-    if (!voice) return { spoken: false, reason: 'no-voice' }
-    this.finishSpeak?.({ spoken: false, reason: 'stopped' })
+    if (!s || typeof SpeechSynthesisUtterance === 'undefined') return { spoken: false, reason: 'unsupported', outcome: 'unsupported', started: false }
+    const all = (await loadVoices(s)) ?? []
+    const m = selectVoice(all, language)
+    if (m.match === 'none') return { spoken: false, reason: 'no-voice', outcome: 'no-voice', started: false }
+    const voice = m.voice
+    // Settle any utterance still pending as cancelled before starting a new one.
+    this.finishSpeak?.({ spoken: false, reason: 'stopped', outcome: 'cancelled' })
+    this.finishSpeak = null
     s.cancel()
     return new Promise((resolve) => {
+      let started = false
+      let done = false
+      const timers: ReturnType<typeof setTimeout>[] = []
+      const finish = (r: SpeakResult) => {
+        if (done) return
+        done = true
+        timers.forEach(clearTimeout)
+        if (this.finishSpeak === finishCb) this.finishSpeak = null
+        resolve({ ...r, started, voiceMatch: m.match, voiceName: voice.name })
+      }
+      const finishCb = (r: SpeakResult) => finish(r)
       const u = new SpeechSynthesisUtterance(text)
       u.lang = voice.lang
       u.voice = voice
       u.rate = rate
-      this.finishSpeak = resolve
-      u.onend = () => { this.finishSpeak = null; resolve({ spoken: true }) }
-      u.onerror = (e) => { this.finishSpeak = null; resolve({ spoken: false, reason: e.error === 'interrupted' || e.error === 'canceled' ? 'stopped' : 'error' }) }
-      s.speak(u)
+      this.finishSpeak = finishCb
+      u.onstart = () => {
+        started = true
+        timers.push(setTimeout(() => { finish({ spoken: false, reason: 'timeout', outcome: 'timeout' }); s.cancel() }, maxDurationMs(text, rate)))
+      }
+      u.onend = () => {
+        // Some engines fire onend without onstart when they drop the utterance: that is not "spoken".
+        if (started) finish({ spoken: true, outcome: 'ended' })
+        else finish({ spoken: false, reason: 'error', outcome: 'error', errorDetail: 'ended-without-start' })
+      }
+      u.onerror = (e) => {
+        const code = (e as SpeechSynthesisErrorEvent).error
+        if (code === 'interrupted' || code === 'canceled') finish({ spoken: false, reason: 'stopped', outcome: 'cancelled' })
+        else finish({ spoken: false, reason: 'error', outcome: 'error', errorDetail: code || 'unknown' })
+      }
+      timers.push(setTimeout(() => {
+        if (started) return
+        finish({ spoken: false, reason: 'timeout', outcome: 'timeout', errorDetail: 'onstart-not-fired' })
+        s.cancel()
+      }, START_TIMEOUT_MS))
+      try { s.speak(u) } catch (err) { finish({ spoken: false, reason: 'error', outcome: 'error', errorDetail: String(err) }) }
     })
   }
 
   async stopSpeaking() {
-    synth()?.cancel()
-    this.finishSpeak?.({ spoken: false, reason: 'stopped' })
+    const f = this.finishSpeak
     this.finishSpeak = null
+    synth()?.cancel()
+    f?.({ spoken: false, reason: 'stopped', outcome: 'cancelled' })
   }
 
   private async onDeviceAvailable(language: string): Promise<boolean> {
@@ -124,17 +143,17 @@ export class ClearCallSpeechWeb extends WebPlugin implements ClearCallSpeechPlug
   }
 
   async getSpeechCapabilities({ language }: { language: string }): Promise<SpeechCapabilities> {
-    const all = await voices()
+    const all = (await loadVoices()) ?? []
     return {
       tts: !!synth(),
-      ttsVoiceForLanguage: !!voiceFor(all, language),
+      ttsVoiceForLanguage: selectVoice(all, language).match !== 'none',
       recognition: await this.onDeviceAvailable(language),
       microphone: 'unknown',
     }
   }
 
   async getAvailableLanguages() {
-    return { tts: [...new Set((await voices()).map((v) => v.lang))], recognition: [] }
+    return { tts: [...new Set(((await loadVoices()) ?? []).map((v) => v.lang))], recognition: [] }
   }
 
   async dial({ number }: { number: string }) {

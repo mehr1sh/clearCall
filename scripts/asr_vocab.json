@@ -1,0 +1,45 @@
+{
+ "version": "1.0.0",
+ "description": "Scam-domain terminology aliases for ClearCall. Surface forms are matched AFTER scoring normalisation (NFC, punctuation removed, Latin lowercased); a match with internal spaces removed also counts (e.g. 'यू पी आई'). Aliases are for detection/search and evaluation only: they must never rewrite the raw SraVaani transcript.",
+ "terms": [
+  {"id": "otp", "canonical": "OTP", "latin": ["otp", "o t p", "one time password"], "devanagari": ["ओटीपी", "ओ टी पी", "ओटिपी"]},
+  {"id": "upi", "canonical": "UPI", "latin": ["upi", "u p i"], "devanagari": ["यूपीआई", "यू पी आई", "युपीआई"]},
+  {"id": "upi_pin", "canonical": "UPI PIN", "latin": ["upi pin", "u p i pin"], "devanagari": ["यूपीआई पिन", "यू पी आई पिन", "युपीआई पिन"]},
+  {"id": "kyc", "canonical": "KYC", "latin": ["kyc", "k y c"], "devanagari": ["केवाईसी", "के वाई सी", "केवायसी"]},
+  {"id": "cvv", "canonical": "CVV", "latin": ["cvv", "c v v"], "devanagari": ["सीवीवी", "सी वी वी"]},
+  {"id": "anydesk", "canonical": "AnyDesk", "latin": ["anydesk", "any desk"], "devanagari": ["एनीडेस्क", "एनी डेस्क", "ऐनीडेस्क", "ऐनी डेस्क"]},
+  {"id": "remote_access", "canonical": "remote access", "latin": ["remote access"], "devanagari": ["रिमोट एक्सेस", "रिमोट ऐक्सेस", "रिमोट एक्सिस"]},
+  {"id": "sbi", "canonical": "SBI", "latin": ["sbi", "s b i", "state bank"], "devanagari": ["एसबीआई", "एस बी आई", "स्टेट बैंक"]},
+  {"id": "hdfc", "canonical": "HDFC", "latin": ["hdfc", "h d f c"], "devanagari": ["एचडीएफसी", "एच डी एफ सी"]},
+  {"id": "icici", "canonical": "ICICI", "latin": ["icici", "i c i c i"], "devanagari": ["आईसीआईसीआई", "आई सी आई सी आई"]},
+  {"id": "digital_arrest", "canonical": "digital arrest", "latin": ["digital arrest"], "devanagari": ["डिजिटल अरेस्ट", "डिजिटल अरेस्ट", "डिजीटल अरेस्ट"]},
+  {"id": "collect_request", "canonical": "collect request", "latin": ["collect request"], "devanagari": ["कलेक्ट रिक्वेस्ट", "कलेक्ट रिक्वेस्ट"]},
+  {"id": "refund", "canonical": "refund", "latin": ["refund"], "devanagari": ["रिफंड", "रिफ़ंड", "रीफंड"]},
+  {"id": "verification", "canonical": "verification", "latin": ["verification", "verify"], "devanagari": ["वेरिफिकेशन", "वेरीफिकेशन", "वेरिफ़िकेशन", "सत्यापन"]}
+ ],
+ "evaluationSentences": {
+  "note": "SYNTHETIC: synthesised with facebook/mms-tts-hin / mms-tts-eng by scripts/asr_benchmark.py --vocab into datasets/asr-vocab/ (gitignored). Not real speech.",
+  "hi": [
+   {"text": "अपना ओटीपी किसी को मत बताइए।", "terms": ["otp"]},
+   {"text": "मैं बैंक से बोल रहा हूँ, अपना यूपीआई पिन बताइए।", "terms": ["upi_pin"]},
+   {"text": "आपका केवाईसी अपडेट नहीं हुआ है, खाता बंद हो जाएगा।", "terms": ["kyc"]},
+   {"text": "कार्ड के पीछे का सीवीवी नंबर बोलिए।", "terms": ["cvv"]},
+   {"text": "फ़ोन पर एनीडेस्क ऐप डाउनलोड कीजिए, मुझे रिमोट एक्सेस चाहिए।", "terms": ["anydesk", "remote_access"]},
+   {"text": "मैं एसबीआई से बोल रहा हूँ, एचडीएफसी और आईसीआईसीआई वाले भी यही कहेंगे।", "terms": ["sbi", "hdfc", "icici"]},
+   {"text": "आप डिजिटल अरेस्ट में हैं, फ़ोन मत काटिए।", "terms": ["digital_arrest"]},
+   {"text": "मैंने कलेक्ट रिक्वेस्ट भेजी है, रिफंड के लिए उसे मंज़ूर कीजिए।", "terms": ["collect_request", "refund"]},
+   {"text": "वेरिफिकेशन के लिए यूपीआई ऐप खोलिए।", "terms": ["verification", "upi"]}
+  ],
+  "en": [
+   {"text": "Please do not share your OTP with anyone.", "terms": ["otp"]},
+   {"text": "I am calling from the bank, tell me your UPI PIN.", "terms": ["upi_pin"]},
+   {"text": "Your KYC is pending and your account will be blocked.", "terms": ["kyc"]},
+   {"text": "Read out the CVV on the back of your card.", "terms": ["cvv"]},
+   {"text": "Install AnyDesk so I can get remote access to your phone.", "terms": ["anydesk", "remote_access"]},
+   {"text": "This is SBI, and HDFC and ICICI will tell you the same.", "terms": ["sbi", "hdfc", "icici"]},
+   {"text": "You are under digital arrest, do not disconnect the call.", "terms": ["digital_arrest"]},
+   {"text": "I sent a collect request, approve it to get your refund.", "terms": ["collect_request", "refund"]},
+   {"text": "Open your UPI app for verification.", "terms": ["verification", "upi"]}
+  ]
+ }
+}

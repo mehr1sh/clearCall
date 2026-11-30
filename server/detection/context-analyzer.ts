@@ -58,6 +58,10 @@ export function segmentWords(words: Word[], speaker: Speaker = 'unknown', channe
       text,
       language: guessLanguage(text),
       speaker,
+      // Filled by speaker alignment (server/speakers) when diarization or channels are available.
+      speakerId: null,
+      speakerRole: 'unknown' as const,
+      attributionConfidence: null,
       ...(channel === undefined ? {} : { channel }),
       words: g,
       riskCategories: [],
@@ -67,39 +71,75 @@ export function segmentWords(words: Word[], speaker: Speaker = 'unknown', channe
 }
 
 export interface WindowOptions {
+  /** Target number of utterances per window (3–6 recommended). */
   size: number
+  /** Step between window starts; size − stride segments overlap for continuity. */
   stride: number
-  /** Rough character budget (≈ tokens × 3) so question + options + text fit in 512 tokens. */
+  /** Fewest utterances a window keeps when trimming for length (unless one utterance is longer). */
+  minSize: number
+  /**
+   * Hard character budget for a window. Yama's text budget is 512 − (longest question head) ≈ 272
+   * tokens with every choice axis asked (measured with the tokenizer, intelligence/yama_service.py);
+   * the densest dev transcripts were 2.9 chars/token, so 700 chars ≈ 241 tokens fits. The service
+   * still trims from the front if a single utterance is longer.
+   */
   maxChars: number
 }
 
-export const DEFAULT_WINDOW: WindowOptions = { size: 4, stride: 2, maxChars: 700 }
+export const DEFAULT_WINDOW: WindowOptions = { size: 4, stride: 2, minSize: 3, maxChars: 700 }
+
+export interface WindowText {
+  id: string
+  segmentIds: string[]
+  text: string
+  startSeconds: number
+  endSeconds: number
+}
+
+/** Index of the first segment of the speaker turn that contains segment i (same non-null speakerId). */
+function turnStart(segs: Segment[], i: number, floor: number): number {
+  const id = segs[i].speakerId
+  if (id == null) return i
+  let j = i
+  while (j > floor && segs[j - 1].speakerId === id) j--
+  return j
+}
 
 /**
- * Rolling windows over segments in time order. A window is trimmed from the front (never the
- * newest utterance) when it exceeds the character budget. Every segment appears in at least one
- * window, and the last window always ends at the final segment.
+ * Rolling windows over segments in time order (default 4 utterances, at least 3 and at most 6, overlapping by size − stride).
+ * Turn-aware: when speakers are known, a window start moves back to the beginning of the speaker
+ * turn it falls in (within the window size), so a turn is not cut in half. A window is trimmed
+ * from the front (never the newest utterance) when it exceeds the character budget. Every segment
+ * appears in at least one window, the last window ends at the final segment, and identical
+ * windows are not repeated.
  */
-export function buildWindows(segments: Segment[], opts: WindowOptions = DEFAULT_WINDOW): { id: string; segmentIds: string[]; text: string; startSeconds: number; endSeconds: number }[] {
+export function buildWindows(segments: Segment[], opts: WindowOptions = DEFAULT_WINDOW): WindowText[] {
   const segs = [...segments].sort((a, b) => a.startSeconds - b.startSeconds)
   if (segs.length === 0) return []
-  const out: { id: string; segmentIds: string[]; text: string; startSeconds: number; endSeconds: number }[] = []
-  const starts: number[] = []
+  const ranges: [number, number][] = []
   for (let s = 0; s < segs.length; s += opts.stride) {
-    starts.push(s)
-    if (s + opts.size >= segs.length) break
+    const end = Math.min(segs.length, s + opts.size)
+    let start = Math.max(turnStart(segs, s, Math.max(0, end - 6)), end - 6)
+    if (end - start < opts.minSize) start = Math.max(0, end - opts.minSize)
+    ranges.push([start, end])
+    if (end >= segs.length) break
   }
-  starts.forEach((s, i) => {
-    let slice = segs.slice(s, s + opts.size)
-    while (slice.length > 1 && slice.map((x) => x.text).join(' ').length > opts.maxChars) slice = slice.slice(1)
+  const out: WindowText[] = []
+  const seen = new Set<string>()
+  for (const [s, e] of ranges) {
+    let slice = segs.slice(s, e)
+    while (slice.length > 1 && slice.map((x) => x.text).join('\n').length > opts.maxChars) slice = slice.slice(1)
+    const key = slice.map((x) => x.id).join(',')
+    if (seen.has(key)) continue
+    seen.add(key)
     out.push({
-      id: `window_${String(i + 1).padStart(3, '0')}`,
+      id: `window_${String(out.length + 1).padStart(3, '0')}`,
       segmentIds: slice.map((x) => x.id),
       text: slice.map((x) => x.text).join('\n'),
       startSeconds: slice[0].startSeconds,
       endSeconds: slice[slice.length - 1].endSeconds,
     })
-  })
+  }
   return out
 }
 
