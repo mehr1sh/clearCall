@@ -26,6 +26,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
+from intelligence.classifications import DEFAULT_AXES, SCHEMA_VERSION
 from intelligence.model_loader import YamaModel
 from intelligence.yama_service import classify as yama_classify
 
@@ -71,7 +72,7 @@ def health() -> dict:
         cuda["name"] = torch.cuda.get_device_name(0)
         cuda["memoryAllocatedMB"] = round(torch.cuda.memory_allocated() / 1048576)
         cuda["maxMemoryAllocatedMB"] = round(torch.cuda.max_memory_allocated() / 1048576)
-    return {"asr": asr.info(), "classifier": yama.info(), "cuda": cuda}
+    return {"asr": asr.info(), "classifier": {**yama.info(), "schemaVersion": SCHEMA_VERSION}, "cuda": cuda}
 
 
 @app.post("/transcribe")
@@ -106,11 +107,15 @@ async def transcribe(file: UploadFile = File(...)) -> dict:
 class Item(BaseModel):
     id: str = Field(max_length=64)
     text: str = Field(max_length=8000)
+    # Per-item choice axes (e.g. recipient_response only for recipient text); overrides the request's.
+    axes: list[str] | None = Field(default=None, max_length=8)
 
 
 class ClassifyRequest(BaseModel):
     items: list[Item] = Field(max_length=2000)
     signals: list[str] | None = None
+    # Choice axes (schema 2.0). None: the default axes. []: yes/no signals only.
+    axes: list[str] | None = Field(default=None, max_length=8)
 
 
 @app.post("/classify")
@@ -120,10 +125,11 @@ async def classify(req: ClassifyRequest) -> dict:
         if not yama.loaded:
             raise HTTPException(503, yama.error or "Yama is not loaded")
     if not req.items:
-        return {"results": [], "device": yama.device, "elapsedMs": 0, "decisions": 0, "truncated": 0}
+        return {"results": [], "device": yama.device, "elapsedMs": 0, "decisions": 0, "truncated": 0, "schemaVersion": SCHEMA_VERSION}
 
     def work():
         with _yama_lock:
-            return yama_classify(yama, [i.model_dump() for i in req.items], req.signals)
+            axes = req.axes if req.axes is not None else DEFAULT_AXES
+            return yama_classify(yama, [i.model_dump(exclude_none=True) for i in req.items], req.signals, axes)
 
     return await run_in_threadpool(work)

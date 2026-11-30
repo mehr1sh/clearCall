@@ -2,7 +2,7 @@
  * Client for the local ClearCall backend. The base URL is configurable (VITE_API_BASE) so the
  * Capacitor app can point at a LAN backend later; the web build uses same-origin `/api`.
  */
-import type { AnalysisResult, ReadinessInfo, SampleInfo, SessionStatus } from '../analysis/types'
+import type { AnalysisResult, ReadinessInfo, SampleInfo, SessionStatus, SpeakerRole } from '../analysis/types'
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') || '/api'
 
@@ -69,6 +69,13 @@ export const api = {
 
   status: async (id: string, token: string) => json<SessionStatus>(await req(`/sessions/${id}/status`, { headers: { 'x-session-token': token } })),
   results: async (id: string, token: string) => json<AnalysisResult>(await req(`/sessions/${id}/results`, { headers: { 'x-session-token': token } })),
+  /** User marks a speaker's role (roleSource becomes 'user_selected'); returns the re-evaluated result. */
+  setSpeakerRole: async (id: string, token: string, speakerId: string, role: SpeakerRole) =>
+    json<AnalysisResult>(await req(`/sessions/${id}/speakers`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-session-token': token },
+      body: JSON.stringify({ speakerId, role }),
+    })),
   audioUrl: (id: string, token: string) => `${API_BASE}/sessions/${id}/audio?token=${encodeURIComponent(token)}`,
 
   /** Server-Sent Events with real stage transitions. Returns an unsubscribe function. */

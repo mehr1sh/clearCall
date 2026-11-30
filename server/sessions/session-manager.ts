@@ -22,6 +22,8 @@ export interface Session {
   originalPath?: string
   originalMime?: string
   result?: AnalysisResult
+  /** Interface language hint used for keyword matching; kept so re-assessment gives the same result. */
+  languageHint?: string
   events: EventEmitter
 }
 

@@ -1,11 +1,13 @@
 /**
  * Server entry to ClearCall's TypeScript risk engine (src/engine). The scoring rules live in
- * detect.ts; fusion.ts adds Yama context, negation and chronological deduplication.
+ * detect.ts; policy.ts (risk policy 2.0.0) gates them; fusion.ts adds Yama noul scores and
+ * structured intents, the negation/quotation layer, speaker roles and chronological deduplication.
  */
 import { LOCALES } from '../../src/i18n'
 import type { Lang } from '../../src/i18n/types'
-import type { ContextWindow, Segment, SignalScores } from '../../src/analysis/types'
-import { assessRecording, DEFAULT_THRESHOLDS, type Thresholds } from '../../src/engine/fusion'
+import type { ContextWindow, Intents, PolicyInfo, Segment, SignalScores } from '../../src/analysis/types'
+import { assessRecording } from '../../src/engine/fusion'
+import { DEFAULT_THRESHOLDS, policyInfo, type Thresholds } from '../../src/engine/policy'
 
 /** Keyword dictionary used for a transcript. Hindi also checks English phrases (code-switching). */
 export function localeForTranscript(segments: Segment[], hint?: Lang): Lang {
@@ -14,7 +16,19 @@ export function localeForTranscript(segments: Segment[], hint?: Lang): Lang {
   return devanagari ? 'hi' : 'en'
 }
 
-export function evaluate(segments: Segment[], windows: ContextWindow[], segmentScores: Record<string, SignalScores>, hint?: Lang, thresholds: Thresholds = DEFAULT_THRESHOLDS) {
+/**
+ * Segments carry speakerId / speakerRole (from server/speakers); windows may carry `intents`.
+ * Returns the assessment plus `policy` = {version, thresholds} for AnalysisResult.policy.
+ */
+export function evaluate(
+  segments: Segment[],
+  windows: ContextWindow[],
+  segmentScores: Record<string, SignalScores>,
+  hint?: Lang,
+  thresholds: Thresholds = DEFAULT_THRESHOLDS,
+  segmentIntents?: Record<string, Intents>,
+) {
   const lang = localeForTranscript(segments, hint)
-  return { lang, ...assessRecording({ segments, windows, segmentScores, locale: LOCALES[lang], english: LOCALES.en, thresholds }) }
+  const policy: PolicyInfo = policyInfo(thresholds)
+  return { lang, policy, ...assessRecording({ segments, windows, segmentScores, segmentIntents, locale: LOCALES[lang], english: LOCALES.en, thresholds }) }
 }

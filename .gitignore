@@ -57,3 +57,10 @@ android/.gradle/
 *.jks
 server/dist/
 .cache/
+
+# Diarization venv (pyannote) and evaluation scripts
+.venv-diar/
+!datasets/eval-scripts/
+!datasets/heldout/
+# UI layout fixture built from a local FraudAlign transcript (CC BY-NC): local only
+src/test/fixtures/analysis-v2.json

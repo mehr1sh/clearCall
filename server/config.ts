@@ -8,6 +8,9 @@ export const config = {
   host: process.env.API_HOST ?? '127.0.0.1',
   /** Python model service (FastAPI). In Docker Compose this is http://ml:8001. */
   mlUrl: process.env.ML_URL ?? 'http://127.0.0.1:8001',
+  /** Optional pyannote diarization service (e.g. http://127.0.0.1:8002). Unset/empty: diarization 'skipped'. */
+  diarizeUrl: process.env.DIARIZE_URL ?? '',
+  diarizeTimeoutMs: num(process.env.DIARIZE_TIMEOUT_SECONDS, 300) * 1000,
   /** Public base the frontend uses; shown on the consent screen. */
   apiBase: process.env.PUBLIC_API_BASE ?? '/api',
   maxUploadBytes: num(process.env.MAX_UPLOAD_MB, 25) * 1024 * 1024,

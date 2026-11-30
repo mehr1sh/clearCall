@@ -9,6 +9,7 @@
  *   GET    /api/sessions/:id/events    Server-Sent Events: status updates until done/error
  *   GET    /api/sessions/:id/results   transcript, classifications, warnings
  *   GET    /api/sessions/:id/audio     original recording for playback (Range supported)
+ *   POST   /api/sessions/:id/speakers  {speakerId, role}: user marks who the caller is; re-evaluates
  *   DELETE /api/sessions/:id           remove audio, transcript and results now
  */
 import { createReadStream, createWriteStream } from 'node:fs'
@@ -20,9 +21,9 @@ import { config } from '../config'
 import { AudioError } from '../audio/validation'
 import { hasFfmpeg, probe } from '../audio/metadata'
 import { MlError, ml } from '../ml-client'
-import { runPipeline } from '../pipeline'
+import { runPipeline, setSpeakerRole, type PipelineInput } from '../pipeline'
 import { createSession, deleteSession, fail, getOwned, status, type Session } from '../sessions/session-manager'
-import type { ReadinessInfo, SampleInfo } from '../../src/analysis/types'
+import { SPEAKER_ROLES, type ReadinessInfo, type SampleInfo, type SpeakerRole } from '../../src/analysis/types'
 import type { Lang } from '../../src/i18n/types'
 import { LOCALES } from '../../src/i18n'
 
@@ -33,6 +34,23 @@ interface ManifestEntry {
   label: 'fraud' | 'legitimate'
   title?: string
   demo?: boolean
+  /** Reference with speaker turns (relative to samplesRoot) and which label is the caller. */
+  reference?: string | null
+  callerSpeaker?: string
+}
+
+/** Dataset speaker-turn annotation for a demo sample, if the manifest provides one. */
+async function annotationFor(e: ManifestEntry): Promise<PipelineInput['annotation']> {
+  if (!e.reference || !e.callerSpeaker) return undefined
+  const abs = path.resolve(config.samplesRoot, e.reference)
+  if (!abs.startsWith(path.resolve(config.samplesRoot) + path.sep)) return undefined
+  try {
+    const ref = JSON.parse(await readFile(abs, 'utf8')) as { turns?: { speaker: string; start: number; end: number }[] }
+    const turns = (ref.turns ?? []).filter((t) => typeof t.speaker === 'string' && Number.isFinite(t.start) && Number.isFinite(t.end))
+    return turns.length ? { turns: turns.map(({ speaker, start, end }) => ({ speaker, start, end })), callerLabel: e.callerSpeaker } : undefined
+  } catch {
+    return undefined
+  }
 }
 
 const durations = new Map<string, number>()
@@ -41,20 +59,20 @@ async function durationOf(file: string): Promise<number> {
   return durations.get(file)!
 }
 
-async function loadSamples(): Promise<(SampleInfo & { abs: string })[]> {
+async function loadSamples(): Promise<(SampleInfo & { abs: string; entry: ManifestEntry })[]> {
   let entries: ManifestEntry[] = []
   try {
     entries = (JSON.parse(await readFile(config.samplesManifest, 'utf8')) as { samples: ManifestEntry[] }).samples
   } catch {
     return []
   }
-  const out: (SampleInfo & { abs: string })[] = []
+  const out: (SampleInfo & { abs: string; entry: ManifestEntry })[] = []
   for (const e of entries.filter((x) => x.demo)) {
     const abs = path.resolve(config.samplesRoot, e.file)
     if (!abs.startsWith(path.resolve(config.samplesRoot) + path.sep)) continue // no path escape
     try {
       const st = await stat(abs)
-      out.push({ id: e.id, filename: path.basename(e.file), language: e.language, label: e.label, title: e.title ?? e.id, durationSeconds: await durationOf(abs), sizeBytes: st.size, abs })
+      out.push({ id: e.id, filename: path.basename(e.file), language: e.language, label: e.label, title: e.title ?? e.id, durationSeconds: await durationOf(abs), sizeBytes: st.size, abs, entry: e })
     } catch {
       /* listed but not downloaded on this machine */
     }
@@ -99,7 +117,7 @@ export async function routes(app: FastifyInstance) {
     }
   })
 
-  app.get('/api/samples', async () => ({ samples: (await loadSamples()).map(({ abs: _abs, ...rest }) => rest) }))
+  app.get('/api/samples', async () => ({ samples: (await loadSamples()).map(({ abs: _abs, entry: _entry, ...rest }) => rest) }))
 
   app.post('/api/sessions', async (req, reply) => {
     const s = await createSession()
@@ -108,6 +126,7 @@ export async function routes(app: FastifyInstance) {
       let filename: string
       let languageHint: Lang | undefined
       let allowCache = false
+      let annotation: PipelineInput['annotation']
       if (req.isMultipart()) {
         let got = false
         for await (const part of req.parts({ limits: { fileSize: config.maxUploadBytes, files: 1 } })) {
@@ -131,6 +150,7 @@ export async function routes(app: FastifyInstance) {
         await copyFile(sample.abs, original)
         if (body.language && body.language in LOCALES) languageHint = body.language as Lang
         allowCache = true
+        annotation = await annotationFor(sample.entry)
       }
       const st = await stat(original)
       const fh = await open(original, 'r')
@@ -138,7 +158,8 @@ export async function routes(app: FastifyInstance) {
       await fh.read(head, 0, 64, 0)
       await fh.close()
       s.originalPath = original
-      start(s, { filePath: original, filename: filename!, sizeBytes: st.size, head, languageHint, allowCache })
+      s.languageHint = languageHint
+      start(s, { filePath: original, filename: filename!, sizeBytes: st.size, head, languageHint, allowCache, annotation })
       return reply.code(202).send({ sessionId: s.id, token: s.token, status: status(s) })
     } catch (e) {
       await deleteSession(s.id)
@@ -194,6 +215,23 @@ export async function routes(app: FastifyInstance) {
     }
     reply.header('content-length', size)
     return reply.send(createReadStream(s.originalPath))
+  })
+
+  app.post('/api/sessions/:id/speakers', async (req, reply) => {
+    const s = owned(req, reply)
+    if (!s) return
+    if (!s.result) return reply.code(409).send({ error: { code: 'not_ready', message: 'Analysis is still running.' } })
+    const body = (req.body ?? {}) as { speakerId?: unknown; role?: unknown }
+    if (typeof body.speakerId !== 'string' || !SPEAKER_ROLES.includes(body.role as SpeakerRole)) {
+      return reply.code(400).send({ error: { code: 'bad_request', message: 'Send {speakerId, role} with role caller, recipient or unknown.' } })
+    }
+    try {
+      s.result = setSpeakerRole(s.result, body.speakerId, body.role as SpeakerRole, s.languageHint as Lang | undefined)
+    } catch (e) {
+      if ((e as Error).message === 'unknown_speaker') return reply.code(404).send({ error: { code: 'unknown_speaker', message: 'That speaker is not in this recording.' } })
+      throw e
+    }
+    return s.result
   })
 
   app.delete('/api/sessions/:id', async (req, reply) => {

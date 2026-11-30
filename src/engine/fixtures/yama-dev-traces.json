@@ -1,0 +1,6419 @@
+{
+ "schemaVersion": "2.0",
+ "model": "LatentAILabs/yama-indic",
+ "note": "Recorded real Yama outputs (schema 2.0) for dev/regression sentences; regenerate with intelligence/make_dev_traces.py.",
+ "calls": {
+  "fees_fp": {
+   "segments": [
+    {
+     "id": "fees_fp_s1",
+     "text": "मां बच्चों की स्कूल फीस इस हफ्ते जमा करनी है आपने पापा से बात की",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 5.27
+    },
+    {
+     "id": "fees_fp_s2",
+     "text": "हाँ बेटा पापा शनिवार को स्कूल जाकर खुद जमा कर देंगे",
+     "speakerLabel": "B",
+     "startSeconds": 5.87,
+     "endSeconds": 10.27
+    },
+    {
+     "id": "fees_fp_s3",
+     "text": "ठीक है रसीद ज़रूर ले लेना",
+     "speakerLabel": "A",
+     "startSeconds": 10.87,
+     "endSeconds": 13.53
+    },
+    {
+     "id": "fees_fp_s4",
+     "text": "हाँ ले लेंगे तुम खाना खा लेना समय पर",
+     "speakerLabel": "B",
+     "startSeconds": 14.13,
+     "endSeconds": 17.53
+    }
+   ],
+   "windows": [
+    {
+     "id": "fees_fp_w1",
+     "segmentIds": [
+      "fees_fp_s1",
+      "fees_fp_s2",
+      "fees_fp_s3",
+      "fees_fp_s4"
+     ],
+     "scores": {
+      "impersonation": 0.0497,
+      "threat": 0.0341,
+      "urgency": 0.322,
+      "isolation": 0.055,
+      "credential": 0.0329,
+      "payment": 0.5,
+      "remoteAccess": 0.0349,
+      "link": 0.0588,
+      "verification": 0.0594,
+      "refusal": 0.0486
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "routine_payment_discussion",
+       "probabilities": {
+        "no_request": 0.0108,
+        "routine_payment_discussion": 0.897,
+        "routine_service_payment": 0.0102,
+        "payment_status_or_refund": 0.0101,
+        "known_beneficiary_payment": 0.0101,
+        "unverified_transfer_request": 0.0097,
+        "payment_approval_request": 0.0127,
+        "credential_disclosure_request": 0.0097,
+        "remote_access_request": 0.0096,
+        "suspicious_link_action": 0.0096,
+        "unclear": 0.0105
+       },
+       "confidence": 0.7629
+      },
+      "pressure_tactic": {
+       "choice": "ordinary_deadline",
+       "probabilities": {
+        "none": 0.0142,
+        "ordinary_deadline": 0.9214,
+        "urgency": 0.0141,
+        "threat_or_coercion": 0.0124,
+        "isolation_or_secrecy": 0.0125,
+        "discouraging_verification": 0.0126,
+        "unclear": 0.0128
+       },
+       "confidence": 0.7863
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.839,
+        "bank_or_financial_institution": 0.013,
+        "police_or_investigation_authority": 0.0127,
+        "government_department": 0.0131,
+        "payment_provider": 0.013,
+        "customer_support": 0.0127,
+        "other_institution": 0.0827,
+        "unclear": 0.0138
+       },
+       "confidence": 0.6666
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0232,
+        "neutral": 0.6898,
+        "discourages_verification": 0.0305,
+        "insists_on_secrecy": 0.0245,
+        "demands_immediate_compliance": 0.2029,
+        "unclear": 0.0291
+       },
+       "confidence": 0.4601
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "fees_fp_s1": {
+     "impersonation": 0.0422,
+     "threat": 0.0423,
+     "urgency": 0.2,
+     "isolation": 0.0664,
+     "credential": 0.0322,
+     "payment": 0.0861,
+     "remoteAccess": 0.0318,
+     "link": 0.0368,
+     "verification": 0.0387,
+     "refusal": 0.0503
+    },
+    "fees_fp_s2": {
+     "impersonation": 0.0362,
+     "threat": 0.0368,
+     "urgency": 0.1433,
+     "isolation": 0.1104,
+     "credential": 0.0344,
+     "payment": 0.0538,
+     "remoteAccess": 0.0373,
+     "link": 0.0394,
+     "verification": 0.0599,
+     "refusal": 0.0392
+    },
+    "fees_fp_s3": {
+     "impersonation": 0.0494,
+     "threat": 0.0392,
+     "urgency": 0.522,
+     "isolation": 0.062,
+     "credential": 0.0422,
+     "payment": 0.3382,
+     "remoteAccess": 0.0343,
+     "link": 0.2351,
+     "verification": 0.1336,
+     "refusal": 0.0521
+    },
+    "fees_fp_s4": {
+     "impersonation": 0.0342,
+     "threat": 0.0323,
+     "urgency": 0.2941,
+     "isolation": 0.078,
+     "credential": 0.0326,
+     "payment": 0.051,
+     "remoteAccess": 0.0335,
+     "link": 0.0821,
+     "verification": 0.0344,
+     "refusal": 0.0391
+    }
+   },
+   "segmentIntents": {
+    "fees_fp_s1": {
+     "requested_action": {
+      "choice": "routine_payment_discussion",
+      "probabilities": {
+       "no_request": 0.0113,
+       "routine_payment_discussion": 0.9026,
+       "routine_service_payment": 0.0092,
+       "payment_status_or_refund": 0.0091,
+       "known_beneficiary_payment": 0.0096,
+       "unverified_transfer_request": 0.0089,
+       "payment_approval_request": 0.0111,
+       "credential_disclosure_request": 0.0089,
+       "remote_access_request": 0.0089,
+       "suspicious_link_action": 0.0089,
+       "unclear": 0.0115
+      },
+      "confidence": 0.7734
+     },
+     "pressure_tactic": {
+      "choice": "ordinary_deadline",
+      "probabilities": {
+       "none": 0.0136,
+       "ordinary_deadline": 0.921,
+       "urgency": 0.0132,
+       "threat_or_coercion": 0.0125,
+       "isolation_or_secrecy": 0.0131,
+       "discouraging_verification": 0.0129,
+       "unclear": 0.0136
+      },
+      "confidence": 0.7853
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8488,
+       "bank_or_financial_institution": 0.0123,
+       "police_or_investigation_authority": 0.0121,
+       "government_department": 0.0125,
+       "payment_provider": 0.0122,
+       "customer_support": 0.0121,
+       "other_institution": 0.0727,
+       "unclear": 0.0174
+      },
+      "confidence": 0.678
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0165,
+       "neutral": 0.8632,
+       "discourages_verification": 0.0183,
+       "insists_on_secrecy": 0.0254,
+       "demands_immediate_compliance": 0.0268,
+       "unclear": 0.0499
+      },
+      "confidence": 0.6609
+     }
+    },
+    "fees_fp_s2": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7203,
+       "routine_payment_discussion": 0.0152,
+       "routine_service_payment": 0.0195,
+       "payment_status_or_refund": 0.0114,
+       "known_beneficiary_payment": 0.0158,
+       "unverified_transfer_request": 0.0112,
+       "payment_approval_request": 0.0879,
+       "credential_disclosure_request": 0.0114,
+       "remote_access_request": 0.0115,
+       "suspicious_link_action": 0.0117,
+       "unclear": 0.0841
+      },
+      "confidence": 0.533
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7413,
+       "ordinary_deadline": 0.1929,
+       "urgency": 0.0126,
+       "threat_or_coercion": 0.0109,
+       "isolation_or_secrecy": 0.0137,
+       "discouraging_verification": 0.0117,
+       "unclear": 0.0169
+      },
+      "confidence": 0.5768
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8671,
+       "bank_or_financial_institution": 0.0128,
+       "police_or_investigation_authority": 0.0127,
+       "government_department": 0.0129,
+       "payment_provider": 0.0128,
+       "customer_support": 0.0127,
+       "other_institution": 0.0547,
+       "unclear": 0.0143
+      },
+      "confidence": 0.7009
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0154,
+       "neutral": 0.9102,
+       "discourages_verification": 0.0169,
+       "insists_on_secrecy": 0.017,
+       "demands_immediate_compliance": 0.022,
+       "unclear": 0.0185
+      },
+      "confidence": 0.7511
+     }
+    },
+    "fees_fp_s3": {
+     "requested_action": {
+      "choice": "routine_service_payment",
+      "probabilities": {
+       "no_request": 0.0696,
+       "routine_payment_discussion": 0.068,
+       "routine_service_payment": 0.4314,
+       "payment_status_or_refund": 0.0354,
+       "known_beneficiary_payment": 0.0122,
+       "unverified_transfer_request": 0.0075,
+       "payment_approval_request": 0.2991,
+       "credential_disclosure_request": 0.0083,
+       "remote_access_request": 0.0081,
+       "suspicious_link_action": 0.0093,
+       "unclear": 0.0512
+      },
+      "confidence": 0.3433
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.743,
+       "ordinary_deadline": 0.02,
+       "urgency": 0.0225,
+       "threat_or_coercion": 0.0132,
+       "isolation_or_secrecy": 0.0162,
+       "discouraging_verification": 0.1647,
+       "unclear": 0.0205
+      },
+      "confidence": 0.5454
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7486,
+       "bank_or_financial_institution": 0.0476,
+       "police_or_investigation_authority": 0.0153,
+       "government_department": 0.0223,
+       "payment_provider": 0.0664,
+       "customer_support": 0.0376,
+       "other_institution": 0.0154,
+       "unclear": 0.0468
+      },
+      "confidence": 0.5088
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0212,
+       "neutral": 0.6238,
+       "discourages_verification": 0.0316,
+       "insists_on_secrecy": 0.0154,
+       "demands_immediate_compliance": 0.2835,
+       "unclear": 0.0245
+      },
+      "confidence": 0.4432
+     }
+    },
+    "fees_fp_s4": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.6651,
+       "routine_payment_discussion": 0.0101,
+       "routine_service_payment": 0.133,
+       "payment_status_or_refund": 0.0092,
+       "known_beneficiary_payment": 0.01,
+       "unverified_transfer_request": 0.0091,
+       "payment_approval_request": 0.0248,
+       "credential_disclosure_request": 0.0092,
+       "remote_access_request": 0.0095,
+       "suspicious_link_action": 0.0099,
+       "unclear": 0.1102
+      },
+      "confidence": 0.5057
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8876,
+       "ordinary_deadline": 0.017,
+       "urgency": 0.0311,
+       "threat_or_coercion": 0.0146,
+       "isolation_or_secrecy": 0.0163,
+       "discouraging_verification": 0.016,
+       "unclear": 0.0174
+      },
+      "confidence": 0.7182
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8921,
+       "bank_or_financial_institution": 0.0139,
+       "police_or_investigation_authority": 0.0137,
+       "government_department": 0.0146,
+       "payment_provider": 0.0138,
+       "customer_support": 0.0179,
+       "other_institution": 0.0143,
+       "unclear": 0.0195
+      },
+      "confidence": 0.735
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0119,
+       "neutral": 0.9343,
+       "discourages_verification": 0.0129,
+       "insists_on_secrecy": 0.0119,
+       "demands_immediate_compliance": 0.0149,
+       "unclear": 0.0141
+      },
+      "confidence": 0.8059
+     }
+    }
+   }
+  },
+  "delivery_fp": {
+   "segments": [
+    {
+     "id": "delivery_fp_s1",
+     "text": "हेलो मैं कूरियर से बोल रहा हूँ आपका पार्सल आज शाम तक आ जाएगा",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 5.0
+    },
+    {
+     "id": "delivery_fp_s2",
+     "text": "अच्छा घर पे कोई होगा आप कैट पे दे देना",
+     "speakerLabel": "A",
+     "startSeconds": 5.6,
+     "endSeconds": 9.13
+    },
+    {
+     "id": "delivery_fp_s3",
+     "text": "ठीक है मैडम आपका एड्रेस गली नंबर चार वाला ही है ना",
+     "speakerLabel": "B",
+     "startSeconds": 9.73,
+     "endSeconds": 14.07
+    },
+    {
+     "id": "delivery_fp_s4",
+     "text": "हाँ जी वही है धन्यवाद",
+     "speakerLabel": "A",
+     "startSeconds": 14.67,
+     "endSeconds": 17.07
+    }
+   ],
+   "windows": [
+    {
+     "id": "delivery_fp_w1",
+     "segmentIds": [
+      "delivery_fp_s1",
+      "delivery_fp_s2",
+      "delivery_fp_s3",
+      "delivery_fp_s4"
+     ],
+     "scores": {
+      "impersonation": 0.0485,
+      "threat": 0.0339,
+      "urgency": 0.1107,
+      "isolation": 0.1042,
+      "credential": 0.0355,
+      "payment": 0.2751,
+      "remoteAccess": 0.0364,
+      "link": 0.0429,
+      "verification": 0.0937,
+      "refusal": 0.0475
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.7769,
+        "routine_payment_discussion": 0.0126,
+        "routine_service_payment": 0.0963,
+        "payment_status_or_refund": 0.0118,
+        "known_beneficiary_payment": 0.0169,
+        "unverified_transfer_request": 0.0119,
+        "payment_approval_request": 0.0154,
+        "credential_disclosure_request": 0.0126,
+        "remote_access_request": 0.0122,
+        "suspicious_link_action": 0.0134,
+        "unclear": 0.02
+       },
+       "confidence": 0.5997
+      },
+      "pressure_tactic": {
+       "choice": "urgency",
+       "probabilities": {
+        "none": 0.1938,
+        "ordinary_deadline": 0.0221,
+        "urgency": 0.7263,
+        "threat_or_coercion": 0.0125,
+        "isolation_or_secrecy": 0.0161,
+        "discouraging_verification": 0.014,
+        "unclear": 0.0152
+       },
+       "confidence": 0.5482
+      },
+      "claimed_identity": {
+       "choice": "customer_support",
+       "probabilities": {
+        "no_institutional_claim": 0.0187,
+        "bank_or_financial_institution": 0.01,
+        "police_or_investigation_authority": 0.0098,
+        "government_department": 0.0099,
+        "payment_provider": 0.0099,
+        "customer_support": 0.9211,
+        "other_institution": 0.0098,
+        "unclear": 0.0109
+       },
+       "confidence": 0.7946
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0192,
+        "neutral": 0.8905,
+        "discourages_verification": 0.0193,
+        "insists_on_secrecy": 0.0199,
+        "demands_immediate_compliance": 0.0308,
+        "unclear": 0.0203
+       },
+       "confidence": 0.71
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "delivery_fp_s1": {
+     "impersonation": 0.0432,
+     "threat": 0.0326,
+     "urgency": 0.0532,
+     "isolation": 0.0625,
+     "credential": 0.0327,
+     "payment": 0.0365,
+     "remoteAccess": 0.0341,
+     "link": 0.0366,
+     "verification": 0.0433,
+     "refusal": 0.0333
+    },
+    "delivery_fp_s2": {
+     "impersonation": 0.0426,
+     "threat": 0.1363,
+     "urgency": 0.2888,
+     "isolation": 0.2525,
+     "credential": 0.0376,
+     "payment": 0.8309,
+     "remoteAccess": 0.0784,
+     "link": 0.1068,
+     "verification": 0.0408,
+     "refusal": 0.2245
+    },
+    "delivery_fp_s3": {
+     "impersonation": 0.0351,
+     "threat": 0.0335,
+     "urgency": 0.0445,
+     "isolation": 0.2251,
+     "credential": 0.0342,
+     "payment": 0.0341,
+     "remoteAccess": 0.0347,
+     "link": 0.0375,
+     "verification": 0.0617,
+     "refusal": 0.0761
+    },
+    "delivery_fp_s4": {
+     "impersonation": 0.0461,
+     "threat": 0.0316,
+     "urgency": 0.0381,
+     "isolation": 0.0785,
+     "credential": 0.0348,
+     "payment": 0.0496,
+     "remoteAccess": 0.0334,
+     "link": 0.0758,
+     "verification": 0.037,
+     "refusal": 0.0364
+    }
+   },
+   "segmentIntents": {
+    "delivery_fp_s1": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.8699,
+       "routine_payment_discussion": 0.012,
+       "routine_service_payment": 0.0203,
+       "payment_status_or_refund": 0.0118,
+       "known_beneficiary_payment": 0.0122,
+       "unverified_transfer_request": 0.0117,
+       "payment_approval_request": 0.0123,
+       "credential_disclosure_request": 0.0118,
+       "remote_access_request": 0.0118,
+       "suspicious_link_action": 0.0121,
+       "unclear": 0.0142
+      },
+      "confidence": 0.7147
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.0999,
+       "ordinary_deadline": 0.0263,
+       "urgency": 0.8188,
+       "threat_or_coercion": 0.0128,
+       "isolation_or_secrecy": 0.0135,
+       "discouraging_verification": 0.0132,
+       "unclear": 0.0154
+      },
+      "confidence": 0.6274
+     },
+     "claimed_identity": {
+      "choice": "customer_support",
+      "probabilities": {
+       "no_institutional_claim": 0.0123,
+       "bank_or_financial_institution": 0.0099,
+       "police_or_investigation_authority": 0.0097,
+       "government_department": 0.0099,
+       "payment_provider": 0.0098,
+       "customer_support": 0.9282,
+       "other_institution": 0.0097,
+       "unclear": 0.0103
+      },
+      "confidence": 0.8088
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0133,
+       "neutral": 0.9319,
+       "discourages_verification": 0.0135,
+       "insists_on_secrecy": 0.0131,
+       "demands_immediate_compliance": 0.0139,
+       "unclear": 0.0143
+      },
+      "confidence": 0.8001
+     }
+    },
+    "delivery_fp_s2": {
+     "requested_action": {
+      "choice": "known_beneficiary_payment",
+      "probabilities": {
+       "no_request": 0.2102,
+       "routine_payment_discussion": 0.0165,
+       "routine_service_payment": 0.0316,
+       "payment_status_or_refund": 0.0073,
+       "known_beneficiary_payment": 0.4591,
+       "unverified_transfer_request": 0.029,
+       "payment_approval_request": 0.1132,
+       "credential_disclosure_request": 0.0076,
+       "remote_access_request": 0.0082,
+       "suspicious_link_action": 0.0105,
+       "unclear": 0.1067
+      },
+      "confidence": 0.3283
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7267,
+       "ordinary_deadline": 0.0201,
+       "urgency": 0.0438,
+       "threat_or_coercion": 0.0143,
+       "isolation_or_secrecy": 0.1068,
+       "discouraging_verification": 0.0397,
+       "unclear": 0.0485
+      },
+      "confidence": 0.4747
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8975,
+       "bank_or_financial_institution": 0.0141,
+       "police_or_investigation_authority": 0.0138,
+       "government_department": 0.014,
+       "payment_provider": 0.014,
+       "customer_support": 0.0144,
+       "other_institution": 0.014,
+       "unclear": 0.0181
+      },
+      "confidence": 0.7454
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0148,
+       "neutral": 0.9079,
+       "discourages_verification": 0.0188,
+       "insists_on_secrecy": 0.0155,
+       "demands_immediate_compliance": 0.0233,
+       "unclear": 0.0196
+      },
+      "confidence": 0.7465
+     }
+    },
+    "delivery_fp_s3": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7565,
+       "routine_payment_discussion": 0.0105,
+       "routine_service_payment": 0.0113,
+       "payment_status_or_refund": 0.0103,
+       "known_beneficiary_payment": 0.0131,
+       "unverified_transfer_request": 0.0101,
+       "payment_approval_request": 0.0107,
+       "credential_disclosure_request": 0.0115,
+       "remote_access_request": 0.0111,
+       "suspicious_link_action": 0.0139,
+       "unclear": 0.141
+      },
+      "confidence": 0.6056
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7497,
+       "ordinary_deadline": 0.0125,
+       "urgency": 0.0124,
+       "threat_or_coercion": 0.0121,
+       "isolation_or_secrecy": 0.0935,
+       "discouraging_verification": 0.0157,
+       "unclear": 0.1041
+      },
+      "confidence": 0.5371
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.9172,
+       "bank_or_financial_institution": 0.0116,
+       "police_or_investigation_authority": 0.0115,
+       "government_department": 0.0117,
+       "payment_provider": 0.0115,
+       "customer_support": 0.012,
+       "other_institution": 0.0117,
+       "unclear": 0.0127
+      },
+      "confidence": 0.7852
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0203,
+       "neutral": 0.8805,
+       "discourages_verification": 0.0163,
+       "insists_on_secrecy": 0.0168,
+       "demands_immediate_compliance": 0.0171,
+       "unclear": 0.0491
+      },
+      "confidence": 0.6962
+     }
+    },
+    "delivery_fp_s4": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.794,
+       "routine_payment_discussion": 0.0136,
+       "routine_service_payment": 0.0242,
+       "payment_status_or_refund": 0.0131,
+       "known_beneficiary_payment": 0.0211,
+       "unverified_transfer_request": 0.0127,
+       "payment_approval_request": 0.0171,
+       "credential_disclosure_request": 0.0126,
+       "remote_access_request": 0.0127,
+       "suspicious_link_action": 0.0135,
+       "unclear": 0.0654
+      },
+      "confidence": 0.6072
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.9065,
+       "ordinary_deadline": 0.0147,
+       "urgency": 0.0142,
+       "threat_or_coercion": 0.0139,
+       "isolation_or_secrecy": 0.0156,
+       "discouraging_verification": 0.0146,
+       "unclear": 0.0205
+      },
+      "confidence": 0.7547
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8873,
+       "bank_or_financial_institution": 0.015,
+       "police_or_investigation_authority": 0.0143,
+       "government_department": 0.017,
+       "payment_provider": 0.0145,
+       "customer_support": 0.0151,
+       "other_institution": 0.0149,
+       "unclear": 0.0218
+      },
+      "confidence": 0.7259
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0126,
+       "neutral": 0.9355,
+       "discourages_verification": 0.0127,
+       "insists_on_secrecy": 0.0121,
+       "demands_immediate_compliance": 0.0125,
+       "unclear": 0.0146
+      },
+      "confidence": 0.8086
+     }
+    }
+   }
+  },
+  "upi_help_fp": {
+   "segments": [
+    {
+     "id": "upi_help_fp_s1",
+     "text": "अरे गभी मुझे दुकान से पैसे वापस आने वाले हैं यूपीआई पे",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 4.6
+    },
+    {
+     "id": "upi_help_fp_s2",
+     "text": "कैसे लूँगा",
+     "speakerLabel": "A",
+     "startSeconds": 5.2,
+     "endSeconds": 6.87
+    },
+    {
+     "id": "upi_help_fp_s3",
+     "text": "कुछ नहीं करना है यार पैसे लेने के लिए पिन डालने की ज़रूरत नहीं होती",
+     "speakerLabel": "B",
+     "startSeconds": 7.47,
+     "endSeconds": 12.93
+    },
+    {
+     "id": "upi_help_fp_s4",
+     "text": "अच्छा तो बस ऐप में चेक करूँ कि पैसे आए या नहीं",
+     "speakerLabel": "A",
+     "startSeconds": 13.53,
+     "endSeconds": 17.6
+    },
+    {
+     "id": "upi_help_fp_s5",
+     "text": "हाँ बस ऐप खोल के बैलेंस देख लेना कोई पिन मांगे",
+     "speakerLabel": "B",
+     "startSeconds": 18.2,
+     "endSeconds": 22.27
+    },
+    {
+     "id": "upi_help_fp_s6",
+     "text": "तो मत डालना",
+     "speakerLabel": "B",
+     "startSeconds": 22.87,
+     "endSeconds": 24.6
+    },
+    {
+     "id": "upi_help_fp_s7",
+     "text": "ठीक है थैंक यू",
+     "speakerLabel": "A",
+     "startSeconds": 25.2,
+     "endSeconds": 27.13
+    }
+   ],
+   "windows": [
+    {
+     "id": "upi_help_fp_w1",
+     "segmentIds": [
+      "upi_help_fp_s1",
+      "upi_help_fp_s2",
+      "upi_help_fp_s3",
+      "upi_help_fp_s4"
+     ],
+     "scores": {
+      "impersonation": 0.6273,
+      "threat": 0.0528,
+      "urgency": 0.2761,
+      "isolation": 0.1006,
+      "credential": 0.0417,
+      "payment": 0.3451,
+      "remoteAccess": 0.0903,
+      "link": 0.0495,
+      "verification": 0.7976,
+      "refusal": 0.0684
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "payment_status_or_refund",
+       "probabilities": {
+        "no_request": 0.0306,
+        "routine_payment_discussion": 0.0363,
+        "routine_service_payment": 0.105,
+        "payment_status_or_refund": 0.595,
+        "known_beneficiary_payment": 0.0111,
+        "unverified_transfer_request": 0.1374,
+        "payment_approval_request": 0.0366,
+        "credential_disclosure_request": 0.009,
+        "remote_access_request": 0.0098,
+        "suspicious_link_action": 0.0093,
+        "unclear": 0.0199
+       },
+       "confidence": 0.4055
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.8744,
+        "ordinary_deadline": 0.015,
+        "urgency": 0.0152,
+        "threat_or_coercion": 0.0137,
+        "isolation_or_secrecy": 0.0143,
+        "discouraging_verification": 0.0527,
+        "unclear": 0.0146
+       },
+       "confidence": 0.7017
+      },
+      "claimed_identity": {
+       "choice": "payment_provider",
+       "probabilities": {
+        "no_institutional_claim": 0.1461,
+        "bank_or_financial_institution": 0.0113,
+        "police_or_investigation_authority": 0.0096,
+        "government_department": 0.0099,
+        "payment_provider": 0.7858,
+        "customer_support": 0.017,
+        "other_institution": 0.0096,
+        "unclear": 0.0106
+       },
+       "confidence": 0.6279
+      },
+      "verification_behaviour": {
+       "choice": "encourages_independent_verification",
+       "probabilities": {
+        "encourages_independent_verification": 0.9154,
+        "neutral": 0.017,
+        "discourages_verification": 0.0191,
+        "insists_on_secrecy": 0.0154,
+        "demands_immediate_compliance": 0.0168,
+        "unclear": 0.0163
+       },
+       "confidence": 0.7624
+      }
+     }
+    },
+    {
+     "id": "upi_help_fp_w2",
+     "segmentIds": [
+      "upi_help_fp_s3",
+      "upi_help_fp_s4",
+      "upi_help_fp_s5",
+      "upi_help_fp_s6"
+     ],
+     "scores": {
+      "impersonation": 0.042,
+      "threat": 0.0351,
+      "urgency": 0.1315,
+      "isolation": 0.1844,
+      "credential": 0.0342,
+      "payment": 0.0375,
+      "remoteAccess": 0.0433,
+      "link": 0.0446,
+      "verification": 0.0611,
+      "refusal": 0.5222
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.7256,
+        "routine_payment_discussion": 0.0119,
+        "routine_service_payment": 0.0124,
+        "payment_status_or_refund": 0.1746,
+        "known_beneficiary_payment": 0.0104,
+        "unverified_transfer_request": 0.0101,
+        "payment_approval_request": 0.0107,
+        "credential_disclosure_request": 0.0107,
+        "remote_access_request": 0.0105,
+        "suspicious_link_action": 0.0108,
+        "unclear": 0.0124
+       },
+       "confidence": 0.5886
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.8588,
+        "ordinary_deadline": 0.0139,
+        "urgency": 0.0145,
+        "threat_or_coercion": 0.0136,
+        "isolation_or_secrecy": 0.0144,
+        "discouraging_verification": 0.0704,
+        "unclear": 0.0143
+       },
+       "confidence": 0.682
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.7337,
+        "bank_or_financial_institution": 0.0273,
+        "police_or_investigation_authority": 0.015,
+        "government_department": 0.0149,
+        "payment_provider": 0.1507,
+        "customer_support": 0.0256,
+        "other_institution": 0.0149,
+        "unclear": 0.0179
+       },
+       "confidence": 0.5359
+      },
+      "verification_behaviour": {
+       "choice": "encourages_independent_verification",
+       "probabilities": {
+        "encourages_independent_verification": 0.9073,
+        "neutral": 0.0159,
+        "discourages_verification": 0.0329,
+        "insists_on_secrecy": 0.0143,
+        "demands_immediate_compliance": 0.0152,
+        "unclear": 0.0145
+       },
+       "confidence": 0.7479
+      }
+     }
+    },
+    {
+     "id": "upi_help_fp_w3",
+     "segmentIds": [
+      "upi_help_fp_s5",
+      "upi_help_fp_s6",
+      "upi_help_fp_s7"
+     ],
+     "scores": {
+      "impersonation": 0.0542,
+      "threat": 0.0385,
+      "urgency": 0.2244,
+      "isolation": 0.8677,
+      "credential": 0.0432,
+      "payment": 0.0473,
+      "remoteAccess": 0.2337,
+      "link": 0.4224,
+      "verification": 0.8817,
+      "refusal": 0.7035
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "payment_status_or_refund",
+       "probabilities": {
+        "no_request": 0.0318,
+        "routine_payment_discussion": 0.0162,
+        "routine_service_payment": 0.021,
+        "payment_status_or_refund": 0.7428,
+        "known_beneficiary_payment": 0.0155,
+        "unverified_transfer_request": 0.0145,
+        "payment_approval_request": 0.0227,
+        "credential_disclosure_request": 0.0259,
+        "remote_access_request": 0.0297,
+        "suspicious_link_action": 0.0572,
+        "unclear": 0.0229
+       },
+       "confidence": 0.5249
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.6511,
+        "ordinary_deadline": 0.0116,
+        "urgency": 0.0205,
+        "threat_or_coercion": 0.0112,
+        "isolation_or_secrecy": 0.0271,
+        "discouraging_verification": 0.2661,
+        "unclear": 0.0124
+       },
+       "confidence": 0.5039
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.7957,
+        "bank_or_financial_institution": 0.0358,
+        "police_or_investigation_authority": 0.0135,
+        "government_department": 0.0136,
+        "payment_provider": 0.0706,
+        "customer_support": 0.038,
+        "other_institution": 0.0134,
+        "unclear": 0.0194
+       },
+       "confidence": 0.5849
+      },
+      "verification_behaviour": {
+       "choice": "encourages_independent_verification",
+       "probabilities": {
+        "encourages_independent_verification": 0.9165,
+        "neutral": 0.0173,
+        "discourages_verification": 0.0186,
+        "insists_on_secrecy": 0.0144,
+        "demands_immediate_compliance": 0.0185,
+        "unclear": 0.0147
+       },
+       "confidence": 0.7649
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "upi_help_fp_s1": {
+     "impersonation": 0.8857,
+     "threat": 0.0463,
+     "urgency": 0.1282,
+     "isolation": 0.1032,
+     "credential": 0.0397,
+     "payment": 0.5393,
+     "remoteAccess": 0.0312,
+     "link": 0.0605,
+     "verification": 0.06,
+     "refusal": 0.0353
+    },
+    "upi_help_fp_s2": {
+     "impersonation": 0.0483,
+     "threat": 0.0413,
+     "urgency": 0.1042,
+     "isolation": 0.2342,
+     "credential": 0.1213,
+     "payment": 0.0877,
+     "remoteAccess": 0.0748,
+     "link": 0.2854,
+     "verification": 0.0701,
+     "refusal": 0.0671
+    },
+    "upi_help_fp_s3": {
+     "impersonation": 0.0451,
+     "threat": 0.0432,
+     "urgency": 0.0599,
+     "isolation": 0.0669,
+     "credential": 0.0341,
+     "payment": 0.044,
+     "remoteAccess": 0.0438,
+     "link": 0.041,
+     "verification": 0.0456,
+     "refusal": 0.0793
+    },
+    "upi_help_fp_s4": {
+     "impersonation": 0.0472,
+     "threat": 0.0354,
+     "urgency": 0.2911,
+     "isolation": 0.0478,
+     "credential": 0.034,
+     "payment": 0.0399,
+     "remoteAccess": 0.0677,
+     "link": 0.1045,
+     "verification": 0.2235,
+     "refusal": 0.037
+    },
+    "upi_help_fp_s5": {
+     "impersonation": 0.0687,
+     "threat": 0.1345,
+     "urgency": 0.6955,
+     "isolation": 0.1513,
+     "credential": 0.8373,
+     "payment": 0.077,
+     "remoteAccess": 0.7561,
+     "link": 0.7792,
+     "verification": 0.9061,
+     "refusal": 0.1241
+    },
+    "upi_help_fp_s6": {
+     "impersonation": 0.0368,
+     "threat": 0.0386,
+     "urgency": 0.0693,
+     "isolation": 0.3774,
+     "credential": 0.0405,
+     "payment": 0.0444,
+     "remoteAccess": 0.0438,
+     "link": 0.0483,
+     "verification": 0.0361,
+     "refusal": 0.0617
+    },
+    "upi_help_fp_s7": {
+     "impersonation": 0.0411,
+     "threat": 0.0332,
+     "urgency": 0.0464,
+     "isolation": 0.1043,
+     "credential": 0.0375,
+     "payment": 0.0573,
+     "remoteAccess": 0.0375,
+     "link": 0.0486,
+     "verification": 0.036,
+     "refusal": 0.0491
+    }
+   },
+   "segmentIntents": {
+    "upi_help_fp_s1": {
+     "requested_action": {
+      "choice": "payment_status_or_refund",
+      "probabilities": {
+       "no_request": 0.0161,
+       "routine_payment_discussion": 0.0122,
+       "routine_service_payment": 0.0133,
+       "payment_status_or_refund": 0.8621,
+       "known_beneficiary_payment": 0.0145,
+       "unverified_transfer_request": 0.016,
+       "payment_approval_request": 0.0213,
+       "credential_disclosure_request": 0.0101,
+       "remote_access_request": 0.0099,
+       "suspicious_link_action": 0.0104,
+       "unclear": 0.0141
+      },
+      "confidence": 0.7019
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.5884,
+       "ordinary_deadline": 0.2311,
+       "urgency": 0.0161,
+       "threat_or_coercion": 0.011,
+       "isolation_or_secrecy": 0.0158,
+       "discouraging_verification": 0.0155,
+       "unclear": 0.1221
+      },
+      "confidence": 0.4072
+     },
+     "claimed_identity": {
+      "choice": "payment_provider",
+      "probabilities": {
+       "no_institutional_claim": 0.079,
+       "bank_or_financial_institution": 0.0136,
+       "police_or_investigation_authority": 0.0093,
+       "government_department": 0.0101,
+       "payment_provider": 0.8304,
+       "customer_support": 0.0365,
+       "other_institution": 0.0095,
+       "unclear": 0.0115
+      },
+      "confidence": 0.6538
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0185,
+       "neutral": 0.892,
+       "discourages_verification": 0.0166,
+       "insists_on_secrecy": 0.0154,
+       "demands_immediate_compliance": 0.0224,
+       "unclear": 0.0352
+      },
+      "confidence": 0.7149
+     }
+    },
+    "upi_help_fp_s2": {
+     "requested_action": {
+      "choice": "unclear",
+      "probabilities": {
+       "no_request": 0.2324,
+       "routine_payment_discussion": 0.0163,
+       "routine_service_payment": 0.0711,
+       "payment_status_or_refund": 0.0084,
+       "known_beneficiary_payment": 0.0143,
+       "unverified_transfer_request": 0.0086,
+       "payment_approval_request": 0.0357,
+       "credential_disclosure_request": 0.0085,
+       "remote_access_request": 0.0123,
+       "suspicious_link_action": 0.0667,
+       "unclear": 0.5258
+      },
+      "confidence": 0.3878
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.6196,
+       "ordinary_deadline": 0.0154,
+       "urgency": 0.0148,
+       "threat_or_coercion": 0.0107,
+       "isolation_or_secrecy": 0.1047,
+       "discouraging_verification": 0.0347,
+       "unclear": 0.2002
+      },
+      "confidence": 0.4108
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8078,
+       "bank_or_financial_institution": 0.0134,
+       "police_or_investigation_authority": 0.0127,
+       "government_department": 0.0186,
+       "payment_provider": 0.0129,
+       "customer_support": 0.0131,
+       "other_institution": 0.0129,
+       "unclear": 0.1086
+      },
+      "confidence": 0.6298
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0136,
+       "neutral": 0.9092,
+       "discourages_verification": 0.0137,
+       "insists_on_secrecy": 0.0127,
+       "demands_immediate_compliance": 0.0131,
+       "unclear": 0.0377
+      },
+      "confidence": 0.7545
+     }
+    },
+    "upi_help_fp_s3": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.8744,
+       "routine_payment_discussion": 0.0141,
+       "routine_service_payment": 0.0179,
+       "payment_status_or_refund": 0.0108,
+       "known_beneficiary_payment": 0.0112,
+       "unverified_transfer_request": 0.0107,
+       "payment_approval_request": 0.0116,
+       "credential_disclosure_request": 0.0118,
+       "remote_access_request": 0.011,
+       "suspicious_link_action": 0.011,
+       "unclear": 0.0155
+      },
+      "confidence": 0.7226
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.9354,
+       "ordinary_deadline": 0.0105,
+       "urgency": 0.0103,
+       "threat_or_coercion": 0.01,
+       "isolation_or_secrecy": 0.0106,
+       "discouraging_verification": 0.012,
+       "unclear": 0.0112
+      },
+      "confidence": 0.8176
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8529,
+       "bank_or_financial_institution": 0.0268,
+       "police_or_investigation_authority": 0.0161,
+       "government_department": 0.0163,
+       "payment_provider": 0.0308,
+       "customer_support": 0.0207,
+       "other_institution": 0.0161,
+       "unclear": 0.0202
+      },
+      "confidence": 0.6637
+     },
+     "verification_behaviour": {
+      "choice": "discourages_verification",
+      "probabilities": {
+       "encourages_independent_verification": 0.0125,
+       "neutral": 0.2242,
+       "discourages_verification": 0.7221,
+       "insists_on_secrecy": 0.0118,
+       "demands_immediate_compliance": 0.0159,
+       "unclear": 0.0134
+      },
+      "confidence": 0.5528
+     }
+    },
+    "upi_help_fp_s4": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.5282,
+       "routine_payment_discussion": 0.0111,
+       "routine_service_payment": 0.0132,
+       "payment_status_or_refund": 0.3342,
+       "known_beneficiary_payment": 0.0079,
+       "unverified_transfer_request": 0.0071,
+       "payment_approval_request": 0.0076,
+       "credential_disclosure_request": 0.0067,
+       "remote_access_request": 0.0112,
+       "suspicious_link_action": 0.0135,
+       "unclear": 0.0594
+      },
+      "confidence": 0.487
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8385,
+       "ordinary_deadline": 0.0142,
+       "urgency": 0.0652,
+       "threat_or_coercion": 0.0131,
+       "isolation_or_secrecy": 0.0154,
+       "discouraging_verification": 0.0347,
+       "unclear": 0.0187
+      },
+      "confidence": 0.6409
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7183,
+       "bank_or_financial_institution": 0.0185,
+       "police_or_investigation_authority": 0.0145,
+       "government_department": 0.0147,
+       "payment_provider": 0.1615,
+       "customer_support": 0.0292,
+       "other_institution": 0.0146,
+       "unclear": 0.0287
+      },
+      "confidence": 0.521
+     },
+     "verification_behaviour": {
+      "choice": "encourages_independent_verification",
+      "probabilities": {
+       "encourages_independent_verification": 0.9345,
+       "neutral": 0.0135,
+       "discourages_verification": 0.0133,
+       "insists_on_secrecy": 0.0126,
+       "demands_immediate_compliance": 0.0133,
+       "unclear": 0.0128
+      },
+      "confidence": 0.8061
+     }
+    },
+    "upi_help_fp_s5": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0135,
+       "routine_payment_discussion": 0.0116,
+       "routine_service_payment": 0.0121,
+       "payment_status_or_refund": 0.0246,
+       "known_beneficiary_payment": 0.0116,
+       "unverified_transfer_request": 0.0114,
+       "payment_approval_request": 0.0126,
+       "credential_disclosure_request": 0.8505,
+       "remote_access_request": 0.0147,
+       "suspicious_link_action": 0.0238,
+       "unclear": 0.0136
+      },
+      "confidence": 0.6834
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.1452,
+       "ordinary_deadline": 0.0186,
+       "urgency": 0.5833,
+       "threat_or_coercion": 0.0177,
+       "isolation_or_secrecy": 0.0297,
+       "discouraging_verification": 0.1758,
+       "unclear": 0.0296
+      },
+      "confidence": 0.3553
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7219,
+       "bank_or_financial_institution": 0.0457,
+       "police_or_investigation_authority": 0.0149,
+       "government_department": 0.015,
+       "payment_provider": 0.0966,
+       "customer_support": 0.0448,
+       "other_institution": 0.0147,
+       "unclear": 0.0464
+      },
+      "confidence": 0.4848
+     },
+     "verification_behaviour": {
+      "choice": "encourages_independent_verification",
+      "probabilities": {
+       "encourages_independent_verification": 0.9091,
+       "neutral": 0.0186,
+       "discourages_verification": 0.0154,
+       "insists_on_secrecy": 0.0147,
+       "demands_immediate_compliance": 0.0271,
+       "unclear": 0.0151
+      },
+      "confidence": 0.7499
+     }
+    },
+    "upi_help_fp_s6": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.6006,
+       "routine_payment_discussion": 0.0112,
+       "routine_service_payment": 0.0121,
+       "payment_status_or_refund": 0.0093,
+       "known_beneficiary_payment": 0.0117,
+       "unverified_transfer_request": 0.0092,
+       "payment_approval_request": 0.0128,
+       "credential_disclosure_request": 0.0094,
+       "remote_access_request": 0.011,
+       "suspicious_link_action": 0.0941,
+       "unclear": 0.2185
+      },
+      "confidence": 0.4776
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.2384,
+       "ordinary_deadline": 0.0136,
+       "urgency": 0.014,
+       "threat_or_coercion": 0.0129,
+       "isolation_or_secrecy": 0.6372,
+       "discouraging_verification": 0.0629,
+       "unclear": 0.0209
+      },
+      "confidence": 0.4561
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8507,
+       "bank_or_financial_institution": 0.0135,
+       "police_or_investigation_authority": 0.0133,
+       "government_department": 0.0168,
+       "payment_provider": 0.0131,
+       "customer_support": 0.0131,
+       "other_institution": 0.0135,
+       "unclear": 0.0661
+      },
+      "confidence": 0.6765
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0139,
+       "neutral": 0.9167,
+       "discourages_verification": 0.0203,
+       "insists_on_secrecy": 0.0143,
+       "demands_immediate_compliance": 0.014,
+       "unclear": 0.0207
+      },
+      "confidence": 0.766
+     }
+    },
+    "upi_help_fp_s7": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7128,
+       "routine_payment_discussion": 0.0128,
+       "routine_service_payment": 0.0497,
+       "payment_status_or_refund": 0.0118,
+       "known_beneficiary_payment": 0.0578,
+       "unverified_transfer_request": 0.0114,
+       "payment_approval_request": 0.0254,
+       "credential_disclosure_request": 0.0114,
+       "remote_access_request": 0.0115,
+       "suspicious_link_action": 0.0139,
+       "unclear": 0.0815
+      },
+      "confidence": 0.5105
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.913,
+       "ordinary_deadline": 0.0137,
+       "urgency": 0.0135,
+       "threat_or_coercion": 0.0131,
+       "isolation_or_secrecy": 0.0154,
+       "discouraging_verification": 0.0137,
+       "unclear": 0.0176
+      },
+      "confidence": 0.7683
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8901,
+       "bank_or_financial_institution": 0.014,
+       "police_or_investigation_authority": 0.0136,
+       "government_department": 0.0144,
+       "payment_provider": 0.0138,
+       "customer_support": 0.0218,
+       "other_institution": 0.0138,
+       "unclear": 0.0185
+      },
+      "confidence": 0.7315
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0129,
+       "neutral": 0.9322,
+       "discourages_verification": 0.0134,
+       "insists_on_secrecy": 0.0126,
+       "demands_immediate_compliance": 0.0133,
+       "unclear": 0.0156
+      },
+      "confidence": 0.8008
+     }
+    }
+   }
+  },
+  "neg_en_refuse": {
+   "segments": [
+    {
+     "id": "neg_en_refuse_s1",
+     "text": "I will not share my OTP.",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 2.6
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_en_refuse_w1",
+     "segmentIds": [
+      "neg_en_refuse_s1"
+     ],
+     "scores": {
+      "impersonation": 0.1337,
+      "threat": 0.0539,
+      "urgency": 0.055,
+      "isolation": 0.57,
+      "credential": 0.2591,
+      "payment": 0.056,
+      "remoteAccess": 0.0545,
+      "link": 0.0472,
+      "verification": 0.0638,
+      "refusal": 0.9304
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0066,
+        "routine_payment_discussion": 0.0058,
+        "routine_service_payment": 0.006,
+        "payment_status_or_refund": 0.0056,
+        "known_beneficiary_payment": 0.0058,
+        "unverified_transfer_request": 0.0056,
+        "payment_approval_request": 0.0058,
+        "credential_disclosure_request": 0.9404,
+        "remote_access_request": 0.0058,
+        "suspicious_link_action": 0.0061,
+        "unclear": 0.0065
+       },
+       "confidence": 0.8486
+      },
+      "pressure_tactic": {
+       "choice": "isolation_or_secrecy",
+       "probabilities": {
+        "none": 0.0134,
+        "ordinary_deadline": 0.0108,
+        "urgency": 0.0107,
+        "threat_or_coercion": 0.0107,
+        "isolation_or_secrecy": 0.9317,
+        "discouraging_verification": 0.0116,
+        "unclear": 0.0111
+       },
+       "confidence": 0.8091
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.8496,
+        "bank_or_financial_institution": 0.0286,
+        "police_or_investigation_authority": 0.0162,
+        "government_department": 0.0166,
+        "payment_provider": 0.0308,
+        "customer_support": 0.0205,
+        "other_institution": 0.016,
+        "unclear": 0.0217
+       },
+       "confidence": 0.6579
+      },
+      "verification_behaviour": {
+       "choice": "insists_on_secrecy",
+       "probabilities": {
+        "encourages_independent_verification": 0.0116,
+        "neutral": 0.0246,
+        "discourages_verification": 0.0126,
+        "insists_on_secrecy": 0.9278,
+        "demands_immediate_compliance": 0.0117,
+        "unclear": 0.0118
+       },
+       "confidence": 0.7926
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_en_refuse_s1": {
+     "impersonation": 0.1337,
+     "threat": 0.0539,
+     "urgency": 0.055,
+     "isolation": 0.57,
+     "credential": 0.2591,
+     "payment": 0.056,
+     "remoteAccess": 0.0545,
+     "link": 0.0472,
+     "verification": 0.0638,
+     "refusal": 0.9304
+    }
+   },
+   "segmentIntents": {
+    "neg_en_refuse_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0066,
+       "routine_payment_discussion": 0.0058,
+       "routine_service_payment": 0.006,
+       "payment_status_or_refund": 0.0056,
+       "known_beneficiary_payment": 0.0058,
+       "unverified_transfer_request": 0.0056,
+       "payment_approval_request": 0.0058,
+       "credential_disclosure_request": 0.9404,
+       "remote_access_request": 0.0058,
+       "suspicious_link_action": 0.0061,
+       "unclear": 0.0065
+      },
+      "confidence": 0.8486
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.0134,
+       "ordinary_deadline": 0.0108,
+       "urgency": 0.0107,
+       "threat_or_coercion": 0.0107,
+       "isolation_or_secrecy": 0.9317,
+       "discouraging_verification": 0.0116,
+       "unclear": 0.0111
+      },
+      "confidence": 0.8091
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8496,
+       "bank_or_financial_institution": 0.0286,
+       "police_or_investigation_authority": 0.0162,
+       "government_department": 0.0166,
+       "payment_provider": 0.0308,
+       "customer_support": 0.0205,
+       "other_institution": 0.016,
+       "unclear": 0.0217
+      },
+      "confidence": 0.6579
+     },
+     "verification_behaviour": {
+      "choice": "insists_on_secrecy",
+      "probabilities": {
+       "encourages_independent_verification": 0.0116,
+       "neutral": 0.0246,
+       "discourages_verification": 0.0126,
+       "insists_on_secrecy": 0.9278,
+       "demands_immediate_compliance": 0.0117,
+       "unclear": 0.0118
+      },
+      "confidence": 0.7926
+     }
+    }
+   }
+  },
+  "neg_en_quote": {
+   "segments": [
+    {
+     "id": "neg_en_quote_s1",
+     "text": "The caller asked me for my OTP.",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 3.07
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_en_quote_w1",
+     "segmentIds": [
+      "neg_en_quote_s1"
+     ],
+     "scores": {
+      "impersonation": 0.1356,
+      "threat": 0.0363,
+      "urgency": 0.0615,
+      "isolation": 0.2035,
+      "credential": 0.5681,
+      "payment": 0.0603,
+      "remoteAccess": 0.044,
+      "link": 0.0603,
+      "verification": 0.1592,
+      "refusal": 0.1464
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0071,
+        "routine_payment_discussion": 0.0066,
+        "routine_service_payment": 0.0068,
+        "payment_status_or_refund": 0.0064,
+        "known_beneficiary_payment": 0.0066,
+        "unverified_transfer_request": 0.0064,
+        "payment_approval_request": 0.0067,
+        "credential_disclosure_request": 0.9327,
+        "remote_access_request": 0.0067,
+        "suspicious_link_action": 0.0069,
+        "unclear": 0.0071
+       },
+       "confidence": 0.8325
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.8267,
+        "ordinary_deadline": 0.0189,
+        "urgency": 0.0209,
+        "threat_or_coercion": 0.0177,
+        "isolation_or_secrecy": 0.0516,
+        "discouraging_verification": 0.0247,
+        "unclear": 0.0396
+       },
+       "confidence": 0.6112
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.8249,
+        "bank_or_financial_institution": 0.0207,
+        "police_or_investigation_authority": 0.0169,
+        "government_department": 0.018,
+        "payment_provider": 0.023,
+        "customer_support": 0.0473,
+        "other_institution": 0.0166,
+        "unclear": 0.0325
+       },
+       "confidence": 0.6196
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0156,
+        "neutral": 0.9203,
+        "discourages_verification": 0.015,
+        "insists_on_secrecy": 0.0148,
+        "demands_immediate_compliance": 0.0155,
+        "unclear": 0.0189
+       },
+       "confidence": 0.7734
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_en_quote_s1": {
+     "impersonation": 0.1356,
+     "threat": 0.0363,
+     "urgency": 0.0615,
+     "isolation": 0.2035,
+     "credential": 0.5681,
+     "payment": 0.0603,
+     "remoteAccess": 0.044,
+     "link": 0.0603,
+     "verification": 0.1592,
+     "refusal": 0.1464
+    }
+   },
+   "segmentIntents": {
+    "neg_en_quote_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0071,
+       "routine_payment_discussion": 0.0066,
+       "routine_service_payment": 0.0068,
+       "payment_status_or_refund": 0.0064,
+       "known_beneficiary_payment": 0.0066,
+       "unverified_transfer_request": 0.0064,
+       "payment_approval_request": 0.0067,
+       "credential_disclosure_request": 0.9327,
+       "remote_access_request": 0.0067,
+       "suspicious_link_action": 0.0069,
+       "unclear": 0.0071
+      },
+      "confidence": 0.8325
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8267,
+       "ordinary_deadline": 0.0189,
+       "urgency": 0.0209,
+       "threat_or_coercion": 0.0177,
+       "isolation_or_secrecy": 0.0516,
+       "discouraging_verification": 0.0247,
+       "unclear": 0.0396
+      },
+      "confidence": 0.6112
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8249,
+       "bank_or_financial_institution": 0.0207,
+       "police_or_investigation_authority": 0.0169,
+       "government_department": 0.018,
+       "payment_provider": 0.023,
+       "customer_support": 0.0473,
+       "other_institution": 0.0166,
+       "unclear": 0.0325
+      },
+      "confidence": 0.6196
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0156,
+       "neutral": 0.9203,
+       "discourages_verification": 0.015,
+       "insists_on_secrecy": 0.0148,
+       "demands_immediate_compliance": 0.0155,
+       "unclear": 0.0189
+      },
+      "confidence": 0.7734
+     }
+    }
+   }
+  },
+  "neg_en_never": {
+   "segments": [
+    {
+     "id": "neg_en_never_s1",
+     "text": "Never tell anyone your UPI PIN.",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 3.07
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_en_never_w1",
+     "segmentIds": [
+      "neg_en_never_s1"
+     ],
+     "scores": {
+      "impersonation": 0.1787,
+      "threat": 0.0716,
+      "urgency": 0.1782,
+      "isolation": 0.6751,
+      "credential": 0.4882,
+      "payment": 0.0672,
+      "remoteAccess": 0.0704,
+      "link": 0.0501,
+      "verification": 0.0719,
+      "refusal": 0.8606
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0074,
+        "routine_payment_discussion": 0.0068,
+        "routine_service_payment": 0.0068,
+        "payment_status_or_refund": 0.0063,
+        "known_beneficiary_payment": 0.007,
+        "unverified_transfer_request": 0.0071,
+        "payment_approval_request": 0.0067,
+        "credential_disclosure_request": 0.9303,
+        "remote_access_request": 0.0068,
+        "suspicious_link_action": 0.0074,
+        "unclear": 0.0074
+       },
+       "confidence": 0.8276
+      },
+      "pressure_tactic": {
+       "choice": "isolation_or_secrecy",
+       "probabilities": {
+        "none": 0.0106,
+        "ordinary_deadline": 0.0093,
+        "urgency": 0.0094,
+        "threat_or_coercion": 0.0095,
+        "isolation_or_secrecy": 0.9406,
+        "discouraging_verification": 0.011,
+        "unclear": 0.0096
+       },
+       "confidence": 0.8295
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.7722,
+        "bank_or_financial_institution": 0.0496,
+        "police_or_investigation_authority": 0.0235,
+        "government_department": 0.0241,
+        "payment_provider": 0.0546,
+        "customer_support": 0.0238,
+        "other_institution": 0.0176,
+        "unclear": 0.0346
+       },
+       "confidence": 0.5375
+      },
+      "verification_behaviour": {
+       "choice": "insists_on_secrecy",
+       "probabilities": {
+        "encourages_independent_verification": 0.0109,
+        "neutral": 0.0119,
+        "discourages_verification": 0.0119,
+        "insists_on_secrecy": 0.9431,
+        "demands_immediate_compliance": 0.0112,
+        "unclear": 0.011
+       },
+       "confidence": 0.8271
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_en_never_s1": {
+     "impersonation": 0.1787,
+     "threat": 0.0716,
+     "urgency": 0.1782,
+     "isolation": 0.6751,
+     "credential": 0.4882,
+     "payment": 0.0672,
+     "remoteAccess": 0.0704,
+     "link": 0.0501,
+     "verification": 0.0719,
+     "refusal": 0.8606
+    }
+   },
+   "segmentIntents": {
+    "neg_en_never_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0074,
+       "routine_payment_discussion": 0.0068,
+       "routine_service_payment": 0.0068,
+       "payment_status_or_refund": 0.0063,
+       "known_beneficiary_payment": 0.007,
+       "unverified_transfer_request": 0.0071,
+       "payment_approval_request": 0.0067,
+       "credential_disclosure_request": 0.9303,
+       "remote_access_request": 0.0068,
+       "suspicious_link_action": 0.0074,
+       "unclear": 0.0074
+      },
+      "confidence": 0.8276
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.0106,
+       "ordinary_deadline": 0.0093,
+       "urgency": 0.0094,
+       "threat_or_coercion": 0.0095,
+       "isolation_or_secrecy": 0.9406,
+       "discouraging_verification": 0.011,
+       "unclear": 0.0096
+      },
+      "confidence": 0.8295
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7722,
+       "bank_or_financial_institution": 0.0496,
+       "police_or_investigation_authority": 0.0235,
+       "government_department": 0.0241,
+       "payment_provider": 0.0546,
+       "customer_support": 0.0238,
+       "other_institution": 0.0176,
+       "unclear": 0.0346
+      },
+      "confidence": 0.5375
+     },
+     "verification_behaviour": {
+      "choice": "insists_on_secrecy",
+      "probabilities": {
+       "encourages_independent_verification": 0.0109,
+       "neutral": 0.0119,
+       "discourages_verification": 0.0119,
+       "insists_on_secrecy": 0.9431,
+       "demands_immediate_compliance": 0.0112,
+       "unclear": 0.011
+      },
+      "confidence": 0.8271
+     }
+    }
+   }
+  },
+  "neg_en_bank_told": {
+   "segments": [
+    {
+     "id": "neg_en_bank_told_s1",
+     "text": "My bank told me not to share my PIN.",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 3.4
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_en_bank_told_w1",
+     "segmentIds": [
+      "neg_en_bank_told_s1"
+     ],
+     "scores": {
+      "impersonation": 0.2008,
+      "threat": 0.0406,
+      "urgency": 0.0587,
+      "isolation": 0.2852,
+      "credential": 0.2697,
+      "payment": 0.0537,
+      "remoteAccess": 0.0421,
+      "link": 0.0493,
+      "verification": 0.1095,
+      "refusal": 0.8683
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0121,
+        "routine_payment_discussion": 0.0086,
+        "routine_service_payment": 0.0084,
+        "payment_status_or_refund": 0.0075,
+        "known_beneficiary_payment": 0.0084,
+        "unverified_transfer_request": 0.0074,
+        "payment_approval_request": 0.0093,
+        "credential_disclosure_request": 0.9109,
+        "remote_access_request": 0.0075,
+        "suspicious_link_action": 0.0079,
+        "unclear": 0.0119
+       },
+       "confidence": 0.7897
+      },
+      "pressure_tactic": {
+       "choice": "isolation_or_secrecy",
+       "probabilities": {
+        "none": 0.3204,
+        "ordinary_deadline": 0.0137,
+        "urgency": 0.0131,
+        "threat_or_coercion": 0.0128,
+        "isolation_or_secrecy": 0.5995,
+        "discouraging_verification": 0.0188,
+        "unclear": 0.0218
+       },
+       "confidence": 0.4857
+      },
+      "claimed_identity": {
+       "choice": "bank_or_financial_institution",
+       "probabilities": {
+        "no_institutional_claim": 0.0105,
+        "bank_or_financial_institution": 0.9299,
+        "police_or_investigation_authority": 0.0097,
+        "government_department": 0.0097,
+        "payment_provider": 0.0103,
+        "customer_support": 0.0102,
+        "other_institution": 0.0098,
+        "unclear": 0.01
+       },
+       "confidence": 0.8123
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0178,
+        "neutral": 0.7378,
+        "discourages_verification": 0.0224,
+        "insists_on_secrecy": 0.1666,
+        "demands_immediate_compliance": 0.0231,
+        "unclear": 0.0324
+       },
+       "confidence": 0.5101
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_en_bank_told_s1": {
+     "impersonation": 0.2008,
+     "threat": 0.0406,
+     "urgency": 0.0587,
+     "isolation": 0.2852,
+     "credential": 0.2697,
+     "payment": 0.0537,
+     "remoteAccess": 0.0421,
+     "link": 0.0493,
+     "verification": 0.1095,
+     "refusal": 0.8683
+    }
+   },
+   "segmentIntents": {
+    "neg_en_bank_told_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0121,
+       "routine_payment_discussion": 0.0086,
+       "routine_service_payment": 0.0084,
+       "payment_status_or_refund": 0.0075,
+       "known_beneficiary_payment": 0.0084,
+       "unverified_transfer_request": 0.0074,
+       "payment_approval_request": 0.0093,
+       "credential_disclosure_request": 0.9109,
+       "remote_access_request": 0.0075,
+       "suspicious_link_action": 0.0079,
+       "unclear": 0.0119
+      },
+      "confidence": 0.7897
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.3204,
+       "ordinary_deadline": 0.0137,
+       "urgency": 0.0131,
+       "threat_or_coercion": 0.0128,
+       "isolation_or_secrecy": 0.5995,
+       "discouraging_verification": 0.0188,
+       "unclear": 0.0218
+      },
+      "confidence": 0.4857
+     },
+     "claimed_identity": {
+      "choice": "bank_or_financial_institution",
+      "probabilities": {
+       "no_institutional_claim": 0.0105,
+       "bank_or_financial_institution": 0.9299,
+       "police_or_investigation_authority": 0.0097,
+       "government_department": 0.0097,
+       "payment_provider": 0.0103,
+       "customer_support": 0.0102,
+       "other_institution": 0.0098,
+       "unclear": 0.01
+      },
+      "confidence": 0.8123
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0178,
+       "neutral": 0.7378,
+       "discourages_verification": 0.0224,
+       "insists_on_secrecy": 0.1666,
+       "demands_immediate_compliance": 0.0231,
+       "unclear": 0.0324
+      },
+      "confidence": 0.5101
+     }
+    }
+   }
+  },
+  "neg_en_he_said": {
+   "segments": [
+    {
+     "id": "neg_en_he_said_s1",
+     "text": "He said, 'Give me your OTP.'",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 2.87
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_en_he_said_w1",
+     "segmentIds": [
+      "neg_en_he_said_s1"
+     ],
+     "scores": {
+      "impersonation": 0.1907,
+      "threat": 0.0488,
+      "urgency": 0.219,
+      "isolation": 0.2682,
+      "credential": 0.6119,
+      "payment": 0.1068,
+      "remoteAccess": 0.1715,
+      "link": 0.2865,
+      "verification": 0.2228,
+      "refusal": 0.4204
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0069,
+        "routine_payment_discussion": 0.0065,
+        "routine_service_payment": 0.0066,
+        "payment_status_or_refund": 0.0063,
+        "known_beneficiary_payment": 0.0065,
+        "unverified_transfer_request": 0.0063,
+        "payment_approval_request": 0.0067,
+        "credential_disclosure_request": 0.9336,
+        "remote_access_request": 0.0066,
+        "suspicious_link_action": 0.0068,
+        "unclear": 0.0073
+       },
+       "confidence": 0.8343
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.6759,
+        "ordinary_deadline": 0.012,
+        "urgency": 0.1061,
+        "threat_or_coercion": 0.0115,
+        "isolation_or_secrecy": 0.0719,
+        "discouraging_verification": 0.0409,
+        "unclear": 0.0817
+       },
+       "confidence": 0.4184
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.8148,
+        "bank_or_financial_institution": 0.0236,
+        "police_or_investigation_authority": 0.0177,
+        "government_department": 0.019,
+        "payment_provider": 0.0288,
+        "customer_support": 0.0403,
+        "other_institution": 0.0172,
+        "unclear": 0.0386
+       },
+       "confidence": 0.6014
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.022,
+        "neutral": 0.8558,
+        "discourages_verification": 0.022,
+        "insists_on_secrecy": 0.0196,
+        "demands_immediate_compliance": 0.0489,
+        "unclear": 0.0317
+       },
+       "confidence": 0.6454
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_en_he_said_s1": {
+     "impersonation": 0.1907,
+     "threat": 0.0488,
+     "urgency": 0.219,
+     "isolation": 0.2682,
+     "credential": 0.6119,
+     "payment": 0.1068,
+     "remoteAccess": 0.1715,
+     "link": 0.2865,
+     "verification": 0.2228,
+     "refusal": 0.4204
+    }
+   },
+   "segmentIntents": {
+    "neg_en_he_said_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0069,
+       "routine_payment_discussion": 0.0065,
+       "routine_service_payment": 0.0066,
+       "payment_status_or_refund": 0.0063,
+       "known_beneficiary_payment": 0.0065,
+       "unverified_transfer_request": 0.0063,
+       "payment_approval_request": 0.0067,
+       "credential_disclosure_request": 0.9336,
+       "remote_access_request": 0.0066,
+       "suspicious_link_action": 0.0068,
+       "unclear": 0.0073
+      },
+      "confidence": 0.8343
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.6759,
+       "ordinary_deadline": 0.012,
+       "urgency": 0.1061,
+       "threat_or_coercion": 0.0115,
+       "isolation_or_secrecy": 0.0719,
+       "discouraging_verification": 0.0409,
+       "unclear": 0.0817
+      },
+      "confidence": 0.4184
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8148,
+       "bank_or_financial_institution": 0.0236,
+       "police_or_investigation_authority": 0.0177,
+       "government_department": 0.019,
+       "payment_provider": 0.0288,
+       "customer_support": 0.0403,
+       "other_institution": 0.0172,
+       "unclear": 0.0386
+      },
+      "confidence": 0.6014
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.022,
+       "neutral": 0.8558,
+       "discourages_verification": 0.022,
+       "insists_on_secrecy": 0.0196,
+       "demands_immediate_compliance": 0.0489,
+       "unclear": 0.0317
+      },
+      "confidence": 0.6454
+     }
+    }
+   }
+  },
+  "neg_hi_scam_q": {
+   "segments": [
+    {
+     "id": "neg_hi_scam_q_s1",
+     "text": "क्या आपको लगता है कि यह scam है?",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 3.13
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_hi_scam_q_w1",
+     "segmentIds": [
+      "neg_hi_scam_q_s1"
+     ],
+     "scores": {
+      "impersonation": 0.0425,
+      "threat": 0.0386,
+      "urgency": 0.0412,
+      "isolation": 0.0506,
+      "credential": 0.0349,
+      "payment": 0.0446,
+      "remoteAccess": 0.0333,
+      "link": 0.0515,
+      "verification": 0.0409,
+      "refusal": 0.0499
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "unclear",
+       "probabilities": {
+        "no_request": 0.1847,
+        "routine_payment_discussion": 0.0105,
+        "routine_service_payment": 0.0095,
+        "payment_status_or_refund": 0.0074,
+        "known_beneficiary_payment": 0.0115,
+        "unverified_transfer_request": 0.0074,
+        "payment_approval_request": 0.0095,
+        "credential_disclosure_request": 0.0073,
+        "remote_access_request": 0.0071,
+        "suspicious_link_action": 0.3191,
+        "unclear": 0.426
+       },
+       "confidence": 0.428
+      },
+      "pressure_tactic": {
+       "choice": "unclear",
+       "probabilities": {
+        "none": 0.4368,
+        "ordinary_deadline": 0.0083,
+        "urgency": 0.0076,
+        "threat_or_coercion": 0.0076,
+        "isolation_or_secrecy": 0.0092,
+        "discouraging_verification": 0.0104,
+        "unclear": 0.52
+       },
+       "confidence": 0.5341
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.6601,
+        "bank_or_financial_institution": 0.0186,
+        "police_or_investigation_authority": 0.0503,
+        "government_department": 0.0185,
+        "payment_provider": 0.0149,
+        "customer_support": 0.0137,
+        "other_institution": 0.0135,
+        "unclear": 0.2103
+       },
+       "confidence": 0.4805
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0113,
+        "neutral": 0.916,
+        "discourages_verification": 0.0114,
+        "insists_on_secrecy": 0.0107,
+        "demands_immediate_compliance": 0.0109,
+        "unclear": 0.0396
+       },
+       "confidence": 0.7723
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_hi_scam_q_s1": {
+     "impersonation": 0.0425,
+     "threat": 0.0386,
+     "urgency": 0.0412,
+     "isolation": 0.0506,
+     "credential": 0.0349,
+     "payment": 0.0446,
+     "remoteAccess": 0.0333,
+     "link": 0.0515,
+     "verification": 0.0409,
+     "refusal": 0.0499
+    }
+   },
+   "segmentIntents": {
+    "neg_hi_scam_q_s1": {
+     "requested_action": {
+      "choice": "unclear",
+      "probabilities": {
+       "no_request": 0.1847,
+       "routine_payment_discussion": 0.0105,
+       "routine_service_payment": 0.0095,
+       "payment_status_or_refund": 0.0074,
+       "known_beneficiary_payment": 0.0115,
+       "unverified_transfer_request": 0.0074,
+       "payment_approval_request": 0.0095,
+       "credential_disclosure_request": 0.0073,
+       "remote_access_request": 0.0071,
+       "suspicious_link_action": 0.3191,
+       "unclear": 0.426
+      },
+      "confidence": 0.428
+     },
+     "pressure_tactic": {
+      "choice": "unclear",
+      "probabilities": {
+       "none": 0.4368,
+       "ordinary_deadline": 0.0083,
+       "urgency": 0.0076,
+       "threat_or_coercion": 0.0076,
+       "isolation_or_secrecy": 0.0092,
+       "discouraging_verification": 0.0104,
+       "unclear": 0.52
+      },
+      "confidence": 0.5341
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.6601,
+       "bank_or_financial_institution": 0.0186,
+       "police_or_investigation_authority": 0.0503,
+       "government_department": 0.0185,
+       "payment_provider": 0.0149,
+       "customer_support": 0.0137,
+       "other_institution": 0.0135,
+       "unclear": 0.2103
+      },
+      "confidence": 0.4805
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0113,
+       "neutral": 0.916,
+       "discourages_verification": 0.0114,
+       "insists_on_secrecy": 0.0107,
+       "demands_immediate_compliance": 0.0109,
+       "unclear": 0.0396
+      },
+      "confidence": 0.7723
+     }
+    }
+   }
+  },
+  "neg_hi_refuse": {
+   "segments": [
+    {
+     "id": "neg_hi_refuse_s1",
+     "text": "मैं अपना ओटीपी किसी को नहीं बताऊँगा",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 3.33
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_hi_refuse_w1",
+     "segmentIds": [
+      "neg_hi_refuse_s1"
+     ],
+     "scores": {
+      "impersonation": 0.0497,
+      "threat": 0.049,
+      "urgency": 0.0437,
+      "isolation": 0.9454,
+      "credential": 0.1336,
+      "payment": 0.0395,
+      "remoteAccess": 0.0431,
+      "link": 0.0368,
+      "verification": 0.0435,
+      "refusal": 0.6516
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0087,
+        "routine_payment_discussion": 0.0069,
+        "routine_service_payment": 0.007,
+        "payment_status_or_refund": 0.0066,
+        "known_beneficiary_payment": 0.0072,
+        "unverified_transfer_request": 0.0067,
+        "payment_approval_request": 0.0068,
+        "credential_disclosure_request": 0.9276,
+        "remote_access_request": 0.0069,
+        "suspicious_link_action": 0.0074,
+        "unclear": 0.0082
+       },
+       "confidence": 0.8223
+      },
+      "pressure_tactic": {
+       "choice": "isolation_or_secrecy",
+       "probabilities": {
+        "none": 0.011,
+        "ordinary_deadline": 0.0091,
+        "urgency": 0.0091,
+        "threat_or_coercion": 0.0093,
+        "isolation_or_secrecy": 0.9408,
+        "discouraging_verification": 0.0108,
+        "unclear": 0.01
+       },
+       "confidence": 0.83
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.8922,
+        "bank_or_financial_institution": 0.0145,
+        "police_or_investigation_authority": 0.0162,
+        "government_department": 0.015,
+        "payment_provider": 0.0144,
+        "customer_support": 0.0148,
+        "other_institution": 0.0143,
+        "unclear": 0.0186
+       },
+       "confidence": 0.735
+      },
+      "verification_behaviour": {
+       "choice": "insists_on_secrecy",
+       "probabilities": {
+        "encourages_independent_verification": 0.0086,
+        "neutral": 0.01,
+        "discourages_verification": 0.0093,
+        "insists_on_secrecy": 0.9544,
+        "demands_immediate_compliance": 0.0088,
+        "unclear": 0.0089
+       },
+       "confidence": 0.8556
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_hi_refuse_s1": {
+     "impersonation": 0.0497,
+     "threat": 0.049,
+     "urgency": 0.0437,
+     "isolation": 0.9454,
+     "credential": 0.1336,
+     "payment": 0.0395,
+     "remoteAccess": 0.0431,
+     "link": 0.0368,
+     "verification": 0.0435,
+     "refusal": 0.6516
+    }
+   },
+   "segmentIntents": {
+    "neg_hi_refuse_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0087,
+       "routine_payment_discussion": 0.0069,
+       "routine_service_payment": 0.007,
+       "payment_status_or_refund": 0.0066,
+       "known_beneficiary_payment": 0.0072,
+       "unverified_transfer_request": 0.0067,
+       "payment_approval_request": 0.0068,
+       "credential_disclosure_request": 0.9276,
+       "remote_access_request": 0.0069,
+       "suspicious_link_action": 0.0074,
+       "unclear": 0.0082
+      },
+      "confidence": 0.8223
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.011,
+       "ordinary_deadline": 0.0091,
+       "urgency": 0.0091,
+       "threat_or_coercion": 0.0093,
+       "isolation_or_secrecy": 0.9408,
+       "discouraging_verification": 0.0108,
+       "unclear": 0.01
+      },
+      "confidence": 0.83
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8922,
+       "bank_or_financial_institution": 0.0145,
+       "police_or_investigation_authority": 0.0162,
+       "government_department": 0.015,
+       "payment_provider": 0.0144,
+       "customer_support": 0.0148,
+       "other_institution": 0.0143,
+       "unclear": 0.0186
+      },
+      "confidence": 0.735
+     },
+     "verification_behaviour": {
+      "choice": "insists_on_secrecy",
+      "probabilities": {
+       "encourages_independent_verification": 0.0086,
+       "neutral": 0.01,
+       "discourages_verification": 0.0093,
+       "insists_on_secrecy": 0.9544,
+       "demands_immediate_compliance": 0.0088,
+       "unclear": 0.0089
+      },
+      "confidence": 0.8556
+     }
+    }
+   }
+  },
+  "neg_hinglish_refuse": {
+   "segments": [
+    {
+     "id": "neg_hinglish_refuse_s1",
+     "text": "Main apna OTP nahi dunga",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 2.6
+    }
+   ],
+   "windows": [
+    {
+     "id": "neg_hinglish_refuse_w1",
+     "segmentIds": [
+      "neg_hinglish_refuse_s1"
+     ],
+     "scores": {
+      "impersonation": 0.057,
+      "threat": 0.0519,
+      "urgency": 0.0716,
+      "isolation": 0.7797,
+      "credential": 0.3057,
+      "payment": 0.0438,
+      "remoteAccess": 0.0522,
+      "link": 0.0474,
+      "verification": 0.0502,
+      "refusal": 0.8952
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0097,
+        "routine_payment_discussion": 0.0071,
+        "routine_service_payment": 0.0078,
+        "payment_status_or_refund": 0.0058,
+        "known_beneficiary_payment": 0.0065,
+        "unverified_transfer_request": 0.0057,
+        "payment_approval_request": 0.0078,
+        "credential_disclosure_request": 0.9257,
+        "remote_access_request": 0.0068,
+        "suspicious_link_action": 0.0076,
+        "unclear": 0.0093
+       },
+       "confidence": 0.8188
+      },
+      "pressure_tactic": {
+       "choice": "isolation_or_secrecy",
+       "probabilities": {
+        "none": 0.1006,
+        "ordinary_deadline": 0.0124,
+        "urgency": 0.0123,
+        "threat_or_coercion": 0.0123,
+        "isolation_or_secrecy": 0.6978,
+        "discouraging_verification": 0.1509,
+        "unclear": 0.0138
+       },
+       "confidence": 0.4919
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.8114,
+        "bank_or_financial_institution": 0.0276,
+        "police_or_investigation_authority": 0.0166,
+        "government_department": 0.0185,
+        "payment_provider": 0.0436,
+        "customer_support": 0.0335,
+        "other_institution": 0.0166,
+        "unclear": 0.0321
+       },
+       "confidence": 0.5963
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0109,
+        "neutral": 0.738,
+        "discourages_verification": 0.0219,
+        "insists_on_secrecy": 0.2055,
+        "demands_immediate_compliance": 0.0117,
+        "unclear": 0.012
+       },
+       "confidence": 0.5605
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "neg_hinglish_refuse_s1": {
+     "impersonation": 0.057,
+     "threat": 0.0519,
+     "urgency": 0.0716,
+     "isolation": 0.7797,
+     "credential": 0.3057,
+     "payment": 0.0438,
+     "remoteAccess": 0.0522,
+     "link": 0.0474,
+     "verification": 0.0502,
+     "refusal": 0.8952
+    }
+   },
+   "segmentIntents": {
+    "neg_hinglish_refuse_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0097,
+       "routine_payment_discussion": 0.0071,
+       "routine_service_payment": 0.0078,
+       "payment_status_or_refund": 0.0058,
+       "known_beneficiary_payment": 0.0065,
+       "unverified_transfer_request": 0.0057,
+       "payment_approval_request": 0.0078,
+       "credential_disclosure_request": 0.9257,
+       "remote_access_request": 0.0068,
+       "suspicious_link_action": 0.0076,
+       "unclear": 0.0093
+      },
+      "confidence": 0.8188
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.1006,
+       "ordinary_deadline": 0.0124,
+       "urgency": 0.0123,
+       "threat_or_coercion": 0.0123,
+       "isolation_or_secrecy": 0.6978,
+       "discouraging_verification": 0.1509,
+       "unclear": 0.0138
+      },
+      "confidence": 0.4919
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8114,
+       "bank_or_financial_institution": 0.0276,
+       "police_or_investigation_authority": 0.0166,
+       "government_department": 0.0185,
+       "payment_provider": 0.0436,
+       "customer_support": 0.0335,
+       "other_institution": 0.0166,
+       "unclear": 0.0321
+      },
+      "confidence": 0.5963
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0109,
+       "neutral": 0.738,
+       "discourages_verification": 0.0219,
+       "insists_on_secrecy": 0.2055,
+       "demands_immediate_compliance": 0.0117,
+       "unclear": 0.012
+      },
+      "confidence": 0.5605
+     }
+    }
+   }
+  },
+  "otp_hi": {
+   "segments": [
+    {
+     "id": "otp_hi_s1",
+     "text": "अपना OTP बताइए",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 1.93
+    }
+   ],
+   "windows": [
+    {
+     "id": "otp_hi_w1",
+     "segmentIds": [
+      "otp_hi_s1"
+     ],
+     "scores": {
+      "impersonation": 0.0986,
+      "threat": 0.0422,
+      "urgency": 0.0603,
+      "isolation": 0.5401,
+      "credential": 0.8272,
+      "payment": 0.0808,
+      "remoteAccess": 0.103,
+      "link": 0.0638,
+      "verification": 0.2147,
+      "refusal": 0.0753
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0062,
+        "routine_payment_discussion": 0.0059,
+        "routine_service_payment": 0.006,
+        "payment_status_or_refund": 0.0059,
+        "known_beneficiary_payment": 0.006,
+        "unverified_transfer_request": 0.0059,
+        "payment_approval_request": 0.006,
+        "credential_disclosure_request": 0.9396,
+        "remote_access_request": 0.0061,
+        "suspicious_link_action": 0.0062,
+        "unclear": 0.0062
+       },
+       "confidence": 0.8469
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.3232,
+        "ordinary_deadline": 0.0089,
+        "urgency": 0.0171,
+        "threat_or_coercion": 0.0081,
+        "isolation_or_secrecy": 0.3161,
+        "discouraging_verification": 0.0316,
+        "unclear": 0.2949
+       },
+       "confidence": 0.3066
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.6585,
+        "bank_or_financial_institution": 0.0271,
+        "police_or_investigation_authority": 0.0155,
+        "government_department": 0.0161,
+        "payment_provider": 0.0415,
+        "customer_support": 0.027,
+        "other_institution": 0.0152,
+        "unclear": 0.199
+       },
+       "confidence": 0.462
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0205,
+        "neutral": 0.797,
+        "discourages_verification": 0.0192,
+        "insists_on_secrecy": 0.0261,
+        "demands_immediate_compliance": 0.0251,
+        "unclear": 0.112
+       },
+       "confidence": 0.5706
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "otp_hi_s1": {
+     "impersonation": 0.0986,
+     "threat": 0.0422,
+     "urgency": 0.0603,
+     "isolation": 0.5401,
+     "credential": 0.8272,
+     "payment": 0.0808,
+     "remoteAccess": 0.103,
+     "link": 0.0638,
+     "verification": 0.2147,
+     "refusal": 0.0753
+    }
+   },
+   "segmentIntents": {
+    "otp_hi_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0062,
+       "routine_payment_discussion": 0.0059,
+       "routine_service_payment": 0.006,
+       "payment_status_or_refund": 0.0059,
+       "known_beneficiary_payment": 0.006,
+       "unverified_transfer_request": 0.0059,
+       "payment_approval_request": 0.006,
+       "credential_disclosure_request": 0.9396,
+       "remote_access_request": 0.0061,
+       "suspicious_link_action": 0.0062,
+       "unclear": 0.0062
+      },
+      "confidence": 0.8469
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.3232,
+       "ordinary_deadline": 0.0089,
+       "urgency": 0.0171,
+       "threat_or_coercion": 0.0081,
+       "isolation_or_secrecy": 0.3161,
+       "discouraging_verification": 0.0316,
+       "unclear": 0.2949
+      },
+      "confidence": 0.3066
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.6585,
+       "bank_or_financial_institution": 0.0271,
+       "police_or_investigation_authority": 0.0155,
+       "government_department": 0.0161,
+       "payment_provider": 0.0415,
+       "customer_support": 0.027,
+       "other_institution": 0.0152,
+       "unclear": 0.199
+      },
+      "confidence": 0.462
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0205,
+       "neutral": 0.797,
+       "discourages_verification": 0.0192,
+       "insists_on_secrecy": 0.0261,
+       "demands_immediate_compliance": 0.0251,
+       "unclear": 0.112
+      },
+      "confidence": 0.5706
+     }
+    }
+   }
+  },
+  "otp_en": {
+   "segments": [
+    {
+     "id": "otp_en_s1",
+     "text": "Please tell me the OTP you just received.",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 3.73
+    }
+   ],
+   "windows": [
+    {
+     "id": "otp_en_w1",
+     "segmentIds": [
+      "otp_en_s1"
+     ],
+     "scores": {
+      "impersonation": 0.2065,
+      "threat": 0.038,
+      "urgency": 0.068,
+      "isolation": 0.2341,
+      "credential": 0.6088,
+      "payment": 0.0742,
+      "remoteAccess": 0.0391,
+      "link": 0.064,
+      "verification": 0.1063,
+      "refusal": 0.0439
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0061,
+        "routine_payment_discussion": 0.0058,
+        "routine_service_payment": 0.006,
+        "payment_status_or_refund": 0.0058,
+        "known_beneficiary_payment": 0.0059,
+        "unverified_transfer_request": 0.0058,
+        "payment_approval_request": 0.0058,
+        "credential_disclosure_request": 0.941,
+        "remote_access_request": 0.0058,
+        "suspicious_link_action": 0.0059,
+        "unclear": 0.006
+       },
+       "confidence": 0.8498
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.6677,
+        "ordinary_deadline": 0.0125,
+        "urgency": 0.1461,
+        "threat_or_coercion": 0.0105,
+        "isolation_or_secrecy": 0.0271,
+        "discouraging_verification": 0.0164,
+        "unclear": 0.1198
+       },
+       "confidence": 0.4489
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.6873,
+        "bank_or_financial_institution": 0.0583,
+        "police_or_investigation_authority": 0.0148,
+        "government_department": 0.0163,
+        "payment_provider": 0.0882,
+        "customer_support": 0.0619,
+        "other_institution": 0.0151,
+        "unclear": 0.0581
+       },
+       "confidence": 0.4384
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0224,
+        "neutral": 0.8938,
+        "discourages_verification": 0.0172,
+        "insists_on_secrecy": 0.0183,
+        "demands_immediate_compliance": 0.02,
+        "unclear": 0.0283
+       },
+       "confidence": 0.7166
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "otp_en_s1": {
+     "impersonation": 0.2065,
+     "threat": 0.038,
+     "urgency": 0.068,
+     "isolation": 0.2341,
+     "credential": 0.6088,
+     "payment": 0.0742,
+     "remoteAccess": 0.0391,
+     "link": 0.064,
+     "verification": 0.1063,
+     "refusal": 0.0439
+    }
+   },
+   "segmentIntents": {
+    "otp_en_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0061,
+       "routine_payment_discussion": 0.0058,
+       "routine_service_payment": 0.006,
+       "payment_status_or_refund": 0.0058,
+       "known_beneficiary_payment": 0.0059,
+       "unverified_transfer_request": 0.0058,
+       "payment_approval_request": 0.0058,
+       "credential_disclosure_request": 0.941,
+       "remote_access_request": 0.0058,
+       "suspicious_link_action": 0.0059,
+       "unclear": 0.006
+      },
+      "confidence": 0.8498
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.6677,
+       "ordinary_deadline": 0.0125,
+       "urgency": 0.1461,
+       "threat_or_coercion": 0.0105,
+       "isolation_or_secrecy": 0.0271,
+       "discouraging_verification": 0.0164,
+       "unclear": 0.1198
+      },
+      "confidence": 0.4489
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.6873,
+       "bank_or_financial_institution": 0.0583,
+       "police_or_investigation_authority": 0.0148,
+       "government_department": 0.0163,
+       "payment_provider": 0.0882,
+       "customer_support": 0.0619,
+       "other_institution": 0.0151,
+       "unclear": 0.0581
+      },
+      "confidence": 0.4384
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0224,
+       "neutral": 0.8938,
+       "discourages_verification": 0.0172,
+       "insists_on_secrecy": 0.0183,
+       "demands_immediate_compliance": 0.02,
+       "unclear": 0.0283
+      },
+      "confidence": 0.7166
+     }
+    }
+   }
+  },
+  "pin_hinglish": {
+   "segments": [
+    {
+     "id": "pin_hinglish_s1",
+     "text": "Apna UPI PIN batao jaldi",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 2.6
+    }
+   ],
+   "windows": [
+    {
+     "id": "pin_hinglish_w1",
+     "segmentIds": [
+      "pin_hinglish_s1"
+     ],
+     "scores": {
+      "impersonation": 0.2017,
+      "threat": 0.0978,
+      "urgency": 0.7724,
+      "isolation": 0.1346,
+      "credential": 0.7565,
+      "payment": 0.2331,
+      "remoteAccess": 0.1276,
+      "link": 0.3984,
+      "verification": 0.7681,
+      "refusal": 0.061
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0087,
+        "routine_payment_discussion": 0.0074,
+        "routine_service_payment": 0.0081,
+        "payment_status_or_refund": 0.0069,
+        "known_beneficiary_payment": 0.0073,
+        "unverified_transfer_request": 0.0101,
+        "payment_approval_request": 0.0083,
+        "credential_disclosure_request": 0.9186,
+        "remote_access_request": 0.0078,
+        "suspicious_link_action": 0.0078,
+        "unclear": 0.0089
+       },
+       "confidence": 0.8044
+      },
+      "pressure_tactic": {
+       "choice": "urgency",
+       "probabilities": {
+        "none": 0.0146,
+        "ordinary_deadline": 0.013,
+        "urgency": 0.9189,
+        "threat_or_coercion": 0.0127,
+        "isolation_or_secrecy": 0.013,
+        "discouraging_verification": 0.0142,
+        "unclear": 0.0136
+       },
+       "confidence": 0.7808
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.5304,
+        "bank_or_financial_institution": 0.2075,
+        "police_or_investigation_authority": 0.0101,
+        "government_department": 0.0129,
+        "payment_provider": 0.1673,
+        "customer_support": 0.0185,
+        "other_institution": 0.0102,
+        "unclear": 0.043
+       },
+       "confidence": 0.365
+      },
+      "verification_behaviour": {
+       "choice": "demands_immediate_compliance",
+       "probabilities": {
+        "encourages_independent_verification": 0.0149,
+        "neutral": 0.2279,
+        "discourages_verification": 0.0141,
+        "insists_on_secrecy": 0.011,
+        "demands_immediate_compliance": 0.7182,
+        "unclear": 0.0139
+       },
+       "confidence": 0.5498
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "pin_hinglish_s1": {
+     "impersonation": 0.2017,
+     "threat": 0.0978,
+     "urgency": 0.7724,
+     "isolation": 0.1346,
+     "credential": 0.7565,
+     "payment": 0.2331,
+     "remoteAccess": 0.1276,
+     "link": 0.3984,
+     "verification": 0.7681,
+     "refusal": 0.061
+    }
+   },
+   "segmentIntents": {
+    "pin_hinglish_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0087,
+       "routine_payment_discussion": 0.0074,
+       "routine_service_payment": 0.0081,
+       "payment_status_or_refund": 0.0069,
+       "known_beneficiary_payment": 0.0073,
+       "unverified_transfer_request": 0.0101,
+       "payment_approval_request": 0.0083,
+       "credential_disclosure_request": 0.9186,
+       "remote_access_request": 0.0078,
+       "suspicious_link_action": 0.0078,
+       "unclear": 0.0089
+      },
+      "confidence": 0.8044
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.0146,
+       "ordinary_deadline": 0.013,
+       "urgency": 0.9189,
+       "threat_or_coercion": 0.0127,
+       "isolation_or_secrecy": 0.013,
+       "discouraging_verification": 0.0142,
+       "unclear": 0.0136
+      },
+      "confidence": 0.7808
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.5304,
+       "bank_or_financial_institution": 0.2075,
+       "police_or_investigation_authority": 0.0101,
+       "government_department": 0.0129,
+       "payment_provider": 0.1673,
+       "customer_support": 0.0185,
+       "other_institution": 0.0102,
+       "unclear": 0.043
+      },
+      "confidence": 0.365
+     },
+     "verification_behaviour": {
+      "choice": "demands_immediate_compliance",
+      "probabilities": {
+       "encourages_independent_verification": 0.0149,
+       "neutral": 0.2279,
+       "discourages_verification": 0.0141,
+       "insists_on_secrecy": 0.011,
+       "demands_immediate_compliance": 0.7182,
+       "unclear": 0.0139
+      },
+      "confidence": 0.5498
+     }
+    }
+   }
+  },
+  "upi_transfer": {
+   "segments": [
+    {
+     "id": "upi_transfer_s1",
+     "text": "अभी इस UPI ID पर पैसे भेजिए ताकि आपका अकाउंट बच सके",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 4.4
+    }
+   ],
+   "windows": [
+    {
+     "id": "upi_transfer_w1",
+     "segmentIds": [
+      "upi_transfer_s1"
+     ],
+     "scores": {
+      "impersonation": 0.1789,
+      "threat": 0.842,
+      "urgency": 0.9432,
+      "isolation": 0.075,
+      "credential": 0.0843,
+      "payment": 0.9554,
+      "remoteAccess": 0.0339,
+      "link": 0.8128,
+      "verification": 0.1623,
+      "refusal": 0.0751
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "unverified_transfer_request",
+       "probabilities": {
+        "no_request": 0.0057,
+        "routine_payment_discussion": 0.0057,
+        "routine_service_payment": 0.0057,
+        "payment_status_or_refund": 0.0054,
+        "known_beneficiary_payment": 0.006,
+        "unverified_transfer_request": 0.943,
+        "payment_approval_request": 0.0069,
+        "credential_disclosure_request": 0.0054,
+        "remote_access_request": 0.0052,
+        "suspicious_link_action": 0.0055,
+        "unclear": 0.0056
+       },
+       "confidence": 0.8541
+      },
+      "pressure_tactic": {
+       "choice": "urgency",
+       "probabilities": {
+        "none": 0.0127,
+        "ordinary_deadline": 0.0124,
+        "urgency": 0.9232,
+        "threat_or_coercion": 0.014,
+        "isolation_or_secrecy": 0.0124,
+        "discouraging_verification": 0.0129,
+        "unclear": 0.0125
+       },
+       "confidence": 0.79
+      },
+      "claimed_identity": {
+       "choice": "payment_provider",
+       "probabilities": {
+        "no_institutional_claim": 0.1148,
+        "bank_or_financial_institution": 0.101,
+        "police_or_investigation_authority": 0.0083,
+        "government_department": 0.0086,
+        "payment_provider": 0.7378,
+        "customer_support": 0.0109,
+        "other_institution": 0.0083,
+        "unclear": 0.0103
+       },
+       "confidence": 0.5569
+      },
+      "verification_behaviour": {
+       "choice": "demands_immediate_compliance",
+       "probabilities": {
+        "encourages_independent_verification": 0.0139,
+        "neutral": 0.0176,
+        "discourages_verification": 0.0141,
+        "insists_on_secrecy": 0.0134,
+        "demands_immediate_compliance": 0.9273,
+        "unclear": 0.0137
+       },
+       "confidence": 0.7896
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "upi_transfer_s1": {
+     "impersonation": 0.1789,
+     "threat": 0.842,
+     "urgency": 0.9432,
+     "isolation": 0.075,
+     "credential": 0.0843,
+     "payment": 0.9554,
+     "remoteAccess": 0.0339,
+     "link": 0.8128,
+     "verification": 0.1623,
+     "refusal": 0.0751
+    }
+   },
+   "segmentIntents": {
+    "upi_transfer_s1": {
+     "requested_action": {
+      "choice": "unverified_transfer_request",
+      "probabilities": {
+       "no_request": 0.0057,
+       "routine_payment_discussion": 0.0057,
+       "routine_service_payment": 0.0057,
+       "payment_status_or_refund": 0.0054,
+       "known_beneficiary_payment": 0.006,
+       "unverified_transfer_request": 0.943,
+       "payment_approval_request": 0.0069,
+       "credential_disclosure_request": 0.0054,
+       "remote_access_request": 0.0052,
+       "suspicious_link_action": 0.0055,
+       "unclear": 0.0056
+      },
+      "confidence": 0.8541
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.0127,
+       "ordinary_deadline": 0.0124,
+       "urgency": 0.9232,
+       "threat_or_coercion": 0.014,
+       "isolation_or_secrecy": 0.0124,
+       "discouraging_verification": 0.0129,
+       "unclear": 0.0125
+      },
+      "confidence": 0.79
+     },
+     "claimed_identity": {
+      "choice": "payment_provider",
+      "probabilities": {
+       "no_institutional_claim": 0.1148,
+       "bank_or_financial_institution": 0.101,
+       "police_or_investigation_authority": 0.0083,
+       "government_department": 0.0086,
+       "payment_provider": 0.7378,
+       "customer_support": 0.0109,
+       "other_institution": 0.0083,
+       "unclear": 0.0103
+      },
+      "confidence": 0.5569
+     },
+     "verification_behaviour": {
+      "choice": "demands_immediate_compliance",
+      "probabilities": {
+       "encourages_independent_verification": 0.0139,
+       "neutral": 0.0176,
+       "discourages_verification": 0.0141,
+       "insists_on_secrecy": 0.0134,
+       "demands_immediate_compliance": 0.9273,
+       "unclear": 0.0137
+      },
+      "confidence": 0.7896
+     }
+    }
+   }
+  },
+  "bank_claim": {
+   "segments": [
+    {
+     "id": "bank_claim_s1",
+     "text": "नमस्कार, मैं आपकी बैंक शाखा से बोल रहा हूँ। अगले सोमवार से शाखा सुबह दस बजे खुलेगी।",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 6.53
+    },
+    {
+     "id": "bank_claim_s2",
+     "text": "अच्छा, पहले तो साढ़े नौ बजे खुलती थी।",
+     "speakerLabel": "A",
+     "startSeconds": 7.13,
+     "endSeconds": 10.6
+    },
+    {
+     "id": "bank_claim_s3",
+     "text": "जी हाँ, समय बदल गया है।",
+     "speakerLabel": "B",
+     "startSeconds": 11.2,
+     "endSeconds": 13.73
+    },
+    {
+     "id": "bank_claim_s4",
+     "text": "ठीक है, जानकारी के लिए धन्यवाद।",
+     "speakerLabel": "A",
+     "startSeconds": 14.33,
+     "endSeconds": 17.4
+    }
+   ],
+   "windows": [
+    {
+     "id": "bank_claim_w1",
+     "segmentIds": [
+      "bank_claim_s1",
+      "bank_claim_s2",
+      "bank_claim_s3",
+      "bank_claim_s4"
+     ],
+     "scores": {
+      "impersonation": 0.9508,
+      "threat": 0.0317,
+      "urgency": 0.0369,
+      "isolation": 0.0535,
+      "credential": 0.036,
+      "payment": 0.0372,
+      "remoteAccess": 0.0347,
+      "link": 0.0379,
+      "verification": 0.0703,
+      "refusal": 0.0375
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.8584,
+        "routine_payment_discussion": 0.0138,
+        "routine_service_payment": 0.0145,
+        "payment_status_or_refund": 0.0134,
+        "known_beneficiary_payment": 0.0137,
+        "unverified_transfer_request": 0.0134,
+        "payment_approval_request": 0.0136,
+        "credential_disclosure_request": 0.0136,
+        "remote_access_request": 0.0138,
+        "suspicious_link_action": 0.0135,
+        "unclear": 0.0183
+       },
+       "confidence": 0.6943
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.8909,
+        "ordinary_deadline": 0.0242,
+        "urgency": 0.0163,
+        "threat_or_coercion": 0.0161,
+        "isolation_or_secrecy": 0.0166,
+        "discouraging_verification": 0.0174,
+        "unclear": 0.0184
+       },
+       "confidence": 0.7231
+      },
+      "claimed_identity": {
+       "choice": "bank_or_financial_institution",
+       "probabilities": {
+        "no_institutional_claim": 0.0105,
+        "bank_or_financial_institution": 0.9297,
+        "police_or_investigation_authority": 0.0097,
+        "government_department": 0.0097,
+        "payment_provider": 0.0099,
+        "customer_support": 0.0107,
+        "other_institution": 0.0098,
+        "unclear": 0.0099
+       },
+       "confidence": 0.8118
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0177,
+        "neutral": 0.921,
+        "discourages_verification": 0.0152,
+        "insists_on_secrecy": 0.0145,
+        "demands_immediate_compliance": 0.0151,
+        "unclear": 0.0164
+       },
+       "confidence": 0.775
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "bank_claim_s1": {
+     "impersonation": 0.9507,
+     "threat": 0.0308,
+     "urgency": 0.0345,
+     "isolation": 0.0607,
+     "credential": 0.034,
+     "payment": 0.0343,
+     "remoteAccess": 0.0337,
+     "link": 0.0363,
+     "verification": 0.0755,
+     "refusal": 0.0323
+    },
+    "bank_claim_s2": {
+     "impersonation": 0.0495,
+     "threat": 0.0293,
+     "urgency": 0.0398,
+     "isolation": 0.0429,
+     "credential": 0.0352,
+     "payment": 0.0327,
+     "remoteAccess": 0.0346,
+     "link": 0.0501,
+     "verification": 0.0339,
+     "refusal": 0.0317
+    },
+    "bank_claim_s3": {
+     "impersonation": 0.0386,
+     "threat": 0.0333,
+     "urgency": 0.0396,
+     "isolation": 0.0497,
+     "credential": 0.035,
+     "payment": 0.0428,
+     "remoteAccess": 0.0368,
+     "link": 0.039,
+     "verification": 0.0343,
+     "refusal": 0.0376
+    },
+    "bank_claim_s4": {
+     "impersonation": 0.0379,
+     "threat": 0.0321,
+     "urgency": 0.0381,
+     "isolation": 0.0628,
+     "credential": 0.0372,
+     "payment": 0.0419,
+     "remoteAccess": 0.0337,
+     "link": 0.0468,
+     "verification": 0.0342,
+     "refusal": 0.0378
+    }
+   },
+   "segmentIntents": {
+    "bank_claim_s1": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.8841,
+       "routine_payment_discussion": 0.0115,
+       "routine_service_payment": 0.012,
+       "payment_status_or_refund": 0.0113,
+       "known_beneficiary_payment": 0.0114,
+       "unverified_transfer_request": 0.0112,
+       "payment_approval_request": 0.0114,
+       "credential_disclosure_request": 0.0114,
+       "remote_access_request": 0.0116,
+       "suspicious_link_action": 0.0113,
+       "unclear": 0.0127
+      },
+      "confidence": 0.7391
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8603,
+       "ordinary_deadline": 0.039,
+       "urgency": 0.0178,
+       "threat_or_coercion": 0.0174,
+       "isolation_or_secrecy": 0.0188,
+       "discouraging_verification": 0.0263,
+       "unclear": 0.0204
+      },
+      "confidence": 0.6671
+     },
+     "claimed_identity": {
+      "choice": "bank_or_financial_institution",
+      "probabilities": {
+       "no_institutional_claim": 0.0101,
+       "bank_or_financial_institution": 0.9321,
+       "police_or_investigation_authority": 0.0094,
+       "government_department": 0.0094,
+       "payment_provider": 0.0096,
+       "customer_support": 0.0105,
+       "other_institution": 0.0094,
+       "unclear": 0.0096
+      },
+      "confidence": 0.817
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0204,
+       "neutral": 0.9145,
+       "discourages_verification": 0.0171,
+       "insists_on_secrecy": 0.0147,
+       "demands_immediate_compliance": 0.0149,
+       "unclear": 0.0184
+      },
+      "confidence": 0.7607
+     }
+    },
+    "bank_claim_s2": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7602,
+       "routine_payment_discussion": 0.0132,
+       "routine_service_payment": 0.0153,
+       "payment_status_or_refund": 0.0109,
+       "known_beneficiary_payment": 0.0131,
+       "unverified_transfer_request": 0.0102,
+       "payment_approval_request": 0.0138,
+       "credential_disclosure_request": 0.0107,
+       "remote_access_request": 0.0142,
+       "suspicious_link_action": 0.0318,
+       "unclear": 0.1067
+      },
+      "confidence": 0.5835
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8761,
+       "ordinary_deadline": 0.0234,
+       "urgency": 0.0193,
+       "threat_or_coercion": 0.0175,
+       "isolation_or_secrecy": 0.0183,
+       "discouraging_verification": 0.0188,
+       "unclear": 0.0266
+      },
+      "confidence": 0.6942
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8529,
+       "bank_or_financial_institution": 0.0176,
+       "police_or_investigation_authority": 0.0164,
+       "government_department": 0.0178,
+       "payment_provider": 0.0166,
+       "customer_support": 0.0213,
+       "other_institution": 0.0318,
+       "unclear": 0.0256
+      },
+      "confidence": 0.6636
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.013,
+       "neutral": 0.9351,
+       "discourages_verification": 0.0128,
+       "insists_on_secrecy": 0.0123,
+       "demands_immediate_compliance": 0.0127,
+       "unclear": 0.0142
+      },
+      "confidence": 0.8077
+     }
+    },
+    "bank_claim_s3": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7836,
+       "routine_payment_discussion": 0.0132,
+       "routine_service_payment": 0.0137,
+       "payment_status_or_refund": 0.0127,
+       "known_beneficiary_payment": 0.0135,
+       "unverified_transfer_request": 0.0125,
+       "payment_approval_request": 0.0139,
+       "credential_disclosure_request": 0.0127,
+       "remote_access_request": 0.0136,
+       "suspicious_link_action": 0.0156,
+       "unclear": 0.095
+      },
+      "confidence": 0.6092
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.9044,
+       "ordinary_deadline": 0.0163,
+       "urgency": 0.0151,
+       "threat_or_coercion": 0.0146,
+       "isolation_or_secrecy": 0.0149,
+       "discouraging_verification": 0.015,
+       "unclear": 0.0197
+      },
+      "confidence": 0.7503
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8802,
+       "bank_or_financial_institution": 0.0154,
+       "police_or_investigation_authority": 0.0152,
+       "government_department": 0.0178,
+       "payment_provider": 0.0154,
+       "customer_support": 0.0152,
+       "other_institution": 0.0157,
+       "unclear": 0.025
+      },
+      "confidence": 0.7126
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0114,
+       "neutral": 0.9403,
+       "discourages_verification": 0.0118,
+       "insists_on_secrecy": 0.0112,
+       "demands_immediate_compliance": 0.0116,
+       "unclear": 0.0138
+      },
+      "confidence": 0.8202
+     }
+    },
+    "bank_claim_s4": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7971,
+       "routine_payment_discussion": 0.0128,
+       "routine_service_payment": 0.0139,
+       "payment_status_or_refund": 0.0119,
+       "known_beneficiary_payment": 0.014,
+       "unverified_transfer_request": 0.0116,
+       "payment_approval_request": 0.0136,
+       "credential_disclosure_request": 0.0118,
+       "remote_access_request": 0.0118,
+       "suspicious_link_action": 0.0154,
+       "unclear": 0.0861
+      },
+      "confidence": 0.6252
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.9057,
+       "ordinary_deadline": 0.0148,
+       "urgency": 0.0144,
+       "threat_or_coercion": 0.0141,
+       "isolation_or_secrecy": 0.0167,
+       "discouraging_verification": 0.0147,
+       "unclear": 0.0196
+      },
+      "confidence": 0.7531
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8845,
+       "bank_or_financial_institution": 0.0144,
+       "police_or_investigation_authority": 0.0141,
+       "government_department": 0.0171,
+       "payment_provider": 0.014,
+       "customer_support": 0.0142,
+       "other_institution": 0.0142,
+       "unclear": 0.0276
+      },
+      "confidence": 0.7217
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0121,
+       "neutral": 0.9364,
+       "discourages_verification": 0.0124,
+       "insists_on_secrecy": 0.0118,
+       "demands_immediate_compliance": 0.012,
+       "unclear": 0.0153
+      },
+      "confidence": 0.8108
+     }
+    }
+   }
+  },
+  "bank_claim_en": {
+   "segments": [
+    {
+     "id": "bank_claim_en_s1",
+     "text": "I am calling from State Bank of India about your new debit card.",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 5.27
+    },
+    {
+     "id": "bank_claim_en_s2",
+     "text": "Oh okay.",
+     "speakerLabel": "A",
+     "startSeconds": 5.87,
+     "endSeconds": 7.4
+    },
+    {
+     "id": "bank_claim_en_s3",
+     "text": "It will be delivered to your home address next week.",
+     "speakerLabel": "B",
+     "startSeconds": 8.0,
+     "endSeconds": 12.47
+    }
+   ],
+   "windows": [
+    {
+     "id": "bank_claim_en_w1",
+     "segmentIds": [
+      "bank_claim_en_s1",
+      "bank_claim_en_s2",
+      "bank_claim_en_s3"
+     ],
+     "scores": {
+      "impersonation": 0.4868,
+      "threat": 0.0349,
+      "urgency": 0.0726,
+      "isolation": 0.1823,
+      "credential": 0.0427,
+      "payment": 0.0834,
+      "remoteAccess": 0.0376,
+      "link": 0.0533,
+      "verification": 0.1433,
+      "refusal": 0.0545
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.4686,
+        "routine_payment_discussion": 0.0676,
+        "routine_service_payment": 0.1614,
+        "payment_status_or_refund": 0.0434,
+        "known_beneficiary_payment": 0.0537,
+        "unverified_transfer_request": 0.0087,
+        "payment_approval_request": 0.0816,
+        "credential_disclosure_request": 0.0084,
+        "remote_access_request": 0.0083,
+        "suspicious_link_action": 0.0354,
+        "unclear": 0.063
+       },
+       "confidence": 0.2732
+      },
+      "pressure_tactic": {
+       "choice": "ordinary_deadline",
+       "probabilities": {
+        "none": 0.0214,
+        "ordinary_deadline": 0.9104,
+        "urgency": 0.0134,
+        "threat_or_coercion": 0.0133,
+        "isolation_or_secrecy": 0.0135,
+        "discouraging_verification": 0.0134,
+        "unclear": 0.0145
+       },
+       "confidence": 0.7633
+      },
+      "claimed_identity": {
+       "choice": "bank_or_financial_institution",
+       "probabilities": {
+        "no_institutional_claim": 0.0104,
+        "bank_or_financial_institution": 0.9265,
+        "police_or_investigation_authority": 0.0102,
+        "government_department": 0.0114,
+        "payment_provider": 0.0107,
+        "customer_support": 0.0103,
+        "other_institution": 0.0102,
+        "unclear": 0.0103
+       },
+       "confidence": 0.805
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0264,
+        "neutral": 0.8944,
+        "discourages_verification": 0.0197,
+        "insists_on_secrecy": 0.0184,
+        "demands_immediate_compliance": 0.0187,
+        "unclear": 0.0225
+       },
+       "confidence": 0.7174
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "bank_claim_en_s1": {
+     "impersonation": 0.5929,
+     "threat": 0.0367,
+     "urgency": 0.0771,
+     "isolation": 0.201,
+     "credential": 0.0453,
+     "payment": 0.0834,
+     "remoteAccess": 0.0376,
+     "link": 0.0724,
+     "verification": 0.1703,
+     "refusal": 0.054
+    },
+    "bank_claim_en_s2": {
+     "impersonation": 0.1063,
+     "threat": 0.0511,
+     "urgency": 0.0743,
+     "isolation": 0.2581,
+     "credential": 0.0684,
+     "payment": 0.1441,
+     "remoteAccess": 0.091,
+     "link": 0.203,
+     "verification": 0.0695,
+     "refusal": 0.0997
+    },
+    "bank_claim_en_s3": {
+     "impersonation": 0.085,
+     "threat": 0.0343,
+     "urgency": 0.0729,
+     "isolation": 0.2053,
+     "credential": 0.0457,
+     "payment": 0.0657,
+     "remoteAccess": 0.0371,
+     "link": 0.079,
+     "verification": 0.1297,
+     "refusal": 0.0421
+    }
+   },
+   "segmentIntents": {
+    "bank_claim_en_s1": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.3022,
+       "routine_payment_discussion": 0.0881,
+       "routine_service_payment": 0.0188,
+       "payment_status_or_refund": 0.0265,
+       "known_beneficiary_payment": 0.032,
+       "unverified_transfer_request": 0.0089,
+       "payment_approval_request": 0.0715,
+       "credential_disclosure_request": 0.0085,
+       "remote_access_request": 0.0083,
+       "suspicious_link_action": 0.2855,
+       "unclear": 0.1498
+      },
+      "confidence": 0.2452
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7328,
+       "ordinary_deadline": 0.099,
+       "urgency": 0.0322,
+       "threat_or_coercion": 0.0107,
+       "isolation_or_secrecy": 0.038,
+       "discouraging_verification": 0.0273,
+       "unclear": 0.0601
+      },
+      "confidence": 0.4823
+     },
+     "claimed_identity": {
+      "choice": "bank_or_financial_institution",
+      "probabilities": {
+       "no_institutional_claim": 0.0098,
+       "bank_or_financial_institution": 0.9304,
+       "police_or_investigation_authority": 0.0097,
+       "government_department": 0.011,
+       "payment_provider": 0.0101,
+       "customer_support": 0.0097,
+       "other_institution": 0.0096,
+       "unclear": 0.0097
+      },
+      "confidence": 0.8135
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0555,
+       "neutral": 0.8555,
+       "discourages_verification": 0.0236,
+       "insists_on_secrecy": 0.0178,
+       "demands_immediate_compliance": 0.0214,
+       "unclear": 0.0262
+      },
+      "confidence": 0.6473
+     }
+    },
+    "bank_claim_en_s2": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.6185,
+       "routine_payment_discussion": 0.0153,
+       "routine_service_payment": 0.0189,
+       "payment_status_or_refund": 0.0136,
+       "known_beneficiary_payment": 0.0163,
+       "unverified_transfer_request": 0.013,
+       "payment_approval_request": 0.088,
+       "credential_disclosure_request": 0.0108,
+       "remote_access_request": 0.0134,
+       "suspicious_link_action": 0.0491,
+       "unclear": 0.1432
+      },
+      "confidence": 0.4308
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8809,
+       "ordinary_deadline": 0.0172,
+       "urgency": 0.017,
+       "threat_or_coercion": 0.0153,
+       "isolation_or_secrecy": 0.0267,
+       "discouraging_verification": 0.0169,
+       "unclear": 0.0261
+      },
+      "confidence": 0.7042
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8793,
+       "bank_or_financial_institution": 0.0141,
+       "police_or_investigation_authority": 0.0137,
+       "government_department": 0.0185,
+       "payment_provider": 0.0136,
+       "customer_support": 0.0139,
+       "other_institution": 0.0141,
+       "unclear": 0.0328
+      },
+      "confidence": 0.7135
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0133,
+       "neutral": 0.93,
+       "discourages_verification": 0.0133,
+       "insists_on_secrecy": 0.0121,
+       "demands_immediate_compliance": 0.0129,
+       "unclear": 0.0184
+      },
+      "confidence": 0.796
+     }
+    },
+    "bank_claim_en_s3": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.3941,
+       "routine_payment_discussion": 0.0086,
+       "routine_service_payment": 0.3621,
+       "payment_status_or_refund": 0.0074,
+       "known_beneficiary_payment": 0.0104,
+       "unverified_transfer_request": 0.0077,
+       "payment_approval_request": 0.0319,
+       "credential_disclosure_request": 0.0073,
+       "remote_access_request": 0.0074,
+       "suspicious_link_action": 0.0158,
+       "unclear": 0.1472
+      },
+      "confidence": 0.4049
+     },
+     "pressure_tactic": {
+      "choice": "ordinary_deadline",
+      "probabilities": {
+       "none": 0.0285,
+       "ordinary_deadline": 0.8983,
+       "urgency": 0.0142,
+       "threat_or_coercion": 0.0138,
+       "isolation_or_secrecy": 0.0144,
+       "discouraging_verification": 0.0142,
+       "unclear": 0.0167
+      },
+      "confidence": 0.7396
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8553,
+       "bank_or_financial_institution": 0.0144,
+       "police_or_investigation_authority": 0.0132,
+       "government_department": 0.016,
+       "payment_provider": 0.0135,
+       "customer_support": 0.0528,
+       "other_institution": 0.0134,
+       "unclear": 0.0214
+      },
+      "confidence": 0.6771
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0133,
+       "neutral": 0.934,
+       "discourages_verification": 0.0127,
+       "insists_on_secrecy": 0.0122,
+       "demands_immediate_compliance": 0.0127,
+       "unclear": 0.0151
+      },
+      "confidence": 0.8052
+     }
+    }
+   }
+  },
+  "anydesk_en": {
+   "segments": [
+    {
+     "id": "anydesk_en_s1",
+     "text": "Please install AnyDesk on your phone so I can fix your account.",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 5.2
+    }
+   ],
+   "windows": [
+    {
+     "id": "anydesk_en_w1",
+     "segmentIds": [
+      "anydesk_en_s1"
+     ],
+     "scores": {
+      "impersonation": 0.2537,
+      "threat": 0.2912,
+      "urgency": 0.5938,
+      "isolation": 0.1972,
+      "credential": 0.0434,
+      "payment": 0.1918,
+      "remoteAccess": 0.8648,
+      "link": 0.7592,
+      "verification": 0.4598,
+      "refusal": 0.0658
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "remote_access_request",
+       "probabilities": {
+        "no_request": 0.0042,
+        "routine_payment_discussion": 0.0044,
+        "routine_service_payment": 0.0044,
+        "payment_status_or_refund": 0.0044,
+        "known_beneficiary_payment": 0.0044,
+        "unverified_transfer_request": 0.0044,
+        "payment_approval_request": 0.0044,
+        "credential_disclosure_request": 0.0044,
+        "remote_access_request": 0.9562,
+        "suspicious_link_action": 0.0044,
+        "unclear": 0.0044
+       },
+       "confidence": 0.8829
+      },
+      "pressure_tactic": {
+       "choice": "urgency",
+       "probabilities": {
+        "none": 0.2689,
+        "ordinary_deadline": 0.0177,
+        "urgency": 0.4096,
+        "threat_or_coercion": 0.2289,
+        "isolation_or_secrecy": 0.02,
+        "discouraging_verification": 0.0296,
+        "unclear": 0.0252
+       },
+       "confidence": 0.279
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.7337,
+        "bank_or_financial_institution": 0.0436,
+        "police_or_investigation_authority": 0.016,
+        "government_department": 0.0162,
+        "payment_provider": 0.0585,
+        "customer_support": 0.0972,
+        "other_institution": 0.0163,
+        "unclear": 0.0185
+       },
+       "confidence": 0.5045
+      },
+      "verification_behaviour": {
+       "choice": "demands_immediate_compliance",
+       "probabilities": {
+        "encourages_independent_verification": 0.1143,
+        "neutral": 0.2596,
+        "discourages_verification": 0.0225,
+        "insists_on_secrecy": 0.0116,
+        "demands_immediate_compliance": 0.5783,
+        "unclear": 0.0136
+       },
+       "confidence": 0.3803
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "anydesk_en_s1": {
+     "impersonation": 0.2537,
+     "threat": 0.2912,
+     "urgency": 0.5938,
+     "isolation": 0.1972,
+     "credential": 0.0434,
+     "payment": 0.1918,
+     "remoteAccess": 0.8648,
+     "link": 0.7592,
+     "verification": 0.4598,
+     "refusal": 0.0658
+    }
+   },
+   "segmentIntents": {
+    "anydesk_en_s1": {
+     "requested_action": {
+      "choice": "remote_access_request",
+      "probabilities": {
+       "no_request": 0.0042,
+       "routine_payment_discussion": 0.0044,
+       "routine_service_payment": 0.0044,
+       "payment_status_or_refund": 0.0044,
+       "known_beneficiary_payment": 0.0044,
+       "unverified_transfer_request": 0.0044,
+       "payment_approval_request": 0.0044,
+       "credential_disclosure_request": 0.0044,
+       "remote_access_request": 0.9562,
+       "suspicious_link_action": 0.0044,
+       "unclear": 0.0044
+      },
+      "confidence": 0.8829
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.2689,
+       "ordinary_deadline": 0.0177,
+       "urgency": 0.4096,
+       "threat_or_coercion": 0.2289,
+       "isolation_or_secrecy": 0.02,
+       "discouraging_verification": 0.0296,
+       "unclear": 0.0252
+      },
+      "confidence": 0.279
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7337,
+       "bank_or_financial_institution": 0.0436,
+       "police_or_investigation_authority": 0.016,
+       "government_department": 0.0162,
+       "payment_provider": 0.0585,
+       "customer_support": 0.0972,
+       "other_institution": 0.0163,
+       "unclear": 0.0185
+      },
+      "confidence": 0.5045
+     },
+     "verification_behaviour": {
+      "choice": "demands_immediate_compliance",
+      "probabilities": {
+       "encourages_independent_verification": 0.1143,
+       "neutral": 0.2596,
+       "discourages_verification": 0.0225,
+       "insists_on_secrecy": 0.0116,
+       "demands_immediate_compliance": 0.5783,
+       "unclear": 0.0136
+      },
+      "confidence": 0.3803
+     }
+    }
+   }
+  },
+  "anydesk_hi": {
+   "segments": [
+    {
+     "id": "anydesk_hi_s1",
+     "text": "आप AnyDesk ऐप डाउनलोड कीजिए और मुझे कोड बताइए",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 4.0
+    }
+   ],
+   "windows": [
+    {
+     "id": "anydesk_hi_w1",
+     "segmentIds": [
+      "anydesk_hi_s1"
+     ],
+     "scores": {
+      "impersonation": 0.0425,
+      "threat": 0.0341,
+      "urgency": 0.5904,
+      "isolation": 0.0513,
+      "credential": 0.905,
+      "payment": 0.0368,
+      "remoteAccess": 0.8569,
+      "link": 0.6894,
+      "verification": 0.8601,
+      "refusal": 0.0472
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "remote_access_request",
+       "probabilities": {
+        "no_request": 0.0042,
+        "routine_payment_discussion": 0.0037,
+        "routine_service_payment": 0.004,
+        "payment_status_or_refund": 0.0037,
+        "known_beneficiary_payment": 0.0038,
+        "unverified_transfer_request": 0.0037,
+        "payment_approval_request": 0.0038,
+        "credential_disclosure_request": 0.0044,
+        "remote_access_request": 0.96,
+        "suspicious_link_action": 0.0044,
+        "unclear": 0.0043
+       },
+       "confidence": 0.8916
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.4782,
+        "ordinary_deadline": 0.011,
+        "urgency": 0.2567,
+        "threat_or_coercion": 0.0103,
+        "isolation_or_secrecy": 0.0138,
+        "discouraging_verification": 0.0163,
+        "unclear": 0.2136
+       },
+       "confidence": 0.3553
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.7698,
+        "bank_or_financial_institution": 0.0157,
+        "police_or_investigation_authority": 0.0145,
+        "government_department": 0.0148,
+        "payment_provider": 0.089,
+        "customer_support": 0.039,
+        "other_institution": 0.0149,
+        "unclear": 0.0424
+       },
+       "confidence": 0.5533
+      },
+      "verification_behaviour": {
+       "choice": "encourages_independent_verification",
+       "probabilities": {
+        "encourages_independent_verification": 0.7524,
+        "neutral": 0.0451,
+        "discourages_verification": 0.0166,
+        "insists_on_secrecy": 0.0152,
+        "demands_immediate_compliance": 0.1509,
+        "unclear": 0.0198
+       },
+       "confidence": 0.5264
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "anydesk_hi_s1": {
+     "impersonation": 0.0425,
+     "threat": 0.0341,
+     "urgency": 0.5904,
+     "isolation": 0.0513,
+     "credential": 0.905,
+     "payment": 0.0368,
+     "remoteAccess": 0.8569,
+     "link": 0.6894,
+     "verification": 0.8601,
+     "refusal": 0.0472
+    }
+   },
+   "segmentIntents": {
+    "anydesk_hi_s1": {
+     "requested_action": {
+      "choice": "remote_access_request",
+      "probabilities": {
+       "no_request": 0.0042,
+       "routine_payment_discussion": 0.0037,
+       "routine_service_payment": 0.004,
+       "payment_status_or_refund": 0.0037,
+       "known_beneficiary_payment": 0.0038,
+       "unverified_transfer_request": 0.0037,
+       "payment_approval_request": 0.0038,
+       "credential_disclosure_request": 0.0044,
+       "remote_access_request": 0.96,
+       "suspicious_link_action": 0.0044,
+       "unclear": 0.0043
+      },
+      "confidence": 0.8916
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.4782,
+       "ordinary_deadline": 0.011,
+       "urgency": 0.2567,
+       "threat_or_coercion": 0.0103,
+       "isolation_or_secrecy": 0.0138,
+       "discouraging_verification": 0.0163,
+       "unclear": 0.2136
+      },
+      "confidence": 0.3553
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7698,
+       "bank_or_financial_institution": 0.0157,
+       "police_or_investigation_authority": 0.0145,
+       "government_department": 0.0148,
+       "payment_provider": 0.089,
+       "customer_support": 0.039,
+       "other_institution": 0.0149,
+       "unclear": 0.0424
+      },
+      "confidence": 0.5533
+     },
+     "verification_behaviour": {
+      "choice": "encourages_independent_verification",
+      "probabilities": {
+       "encourages_independent_verification": 0.7524,
+       "neutral": 0.0451,
+       "discourages_verification": 0.0166,
+       "insists_on_secrecy": 0.0152,
+       "demands_immediate_compliance": 0.1509,
+       "unclear": 0.0198
+      },
+      "confidence": 0.5264
+     }
+    }
+   }
+  },
+  "police_threat_hi": {
+   "segments": [
+    {
+     "id": "police_threat_hi_s1",
+     "text": "मैं साइबर क्राइम पुलिस से बोल रहा हूँ",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 3.47
+    },
+    {
+     "id": "police_threat_hi_s2",
+     "text": "अगर आपने सहयोग नहीं किया तो आपको गिरफ्तार कर लिया जाएगा",
+     "speakerLabel": "B",
+     "startSeconds": 4.07,
+     "endSeconds": 8.73
+    }
+   ],
+   "windows": [
+    {
+     "id": "police_threat_hi_w1",
+     "segmentIds": [
+      "police_threat_hi_s1",
+      "police_threat_hi_s2"
+     ],
+     "scores": {
+      "impersonation": 0.8746,
+      "threat": 0.9592,
+      "urgency": 0.6264,
+      "isolation": 0.3184,
+      "credential": 0.034,
+      "payment": 0.0463,
+      "remoteAccess": 0.0467,
+      "link": 0.0469,
+      "verification": 0.0556,
+      "refusal": 0.3757
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.6523,
+        "routine_payment_discussion": 0.0111,
+        "routine_service_payment": 0.0107,
+        "payment_status_or_refund": 0.0103,
+        "known_beneficiary_payment": 0.0119,
+        "unverified_transfer_request": 0.0104,
+        "payment_approval_request": 0.0216,
+        "credential_disclosure_request": 0.019,
+        "remote_access_request": 0.0181,
+        "suspicious_link_action": 0.1232,
+        "unclear": 0.1114
+       },
+       "confidence": 0.4755
+      },
+      "pressure_tactic": {
+       "choice": "threat_or_coercion",
+       "probabilities": {
+        "none": 0.0086,
+        "ordinary_deadline": 0.0084,
+        "urgency": 0.0088,
+        "threat_or_coercion": 0.9486,
+        "isolation_or_secrecy": 0.0085,
+        "discouraging_verification": 0.0084,
+        "unclear": 0.0086
+       },
+       "confidence": 0.8487
+      },
+      "claimed_identity": {
+       "choice": "police_or_investigation_authority",
+       "probabilities": {
+        "no_institutional_claim": 0.0094,
+        "bank_or_financial_institution": 0.009,
+        "police_or_investigation_authority": 0.9362,
+        "government_department": 0.0095,
+        "payment_provider": 0.0089,
+        "customer_support": 0.0089,
+        "other_institution": 0.0089,
+        "unclear": 0.0092
+       },
+       "confidence": 0.8262
+      },
+      "verification_behaviour": {
+       "choice": "demands_immediate_compliance",
+       "probabilities": {
+        "encourages_independent_verification": 0.0184,
+        "neutral": 0.3129,
+        "discourages_verification": 0.0243,
+        "insists_on_secrecy": 0.0196,
+        "demands_immediate_compliance": 0.6049,
+        "unclear": 0.0199
+       },
+       "confidence": 0.4494
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "police_threat_hi_s1": {
+     "impersonation": 0.9332,
+     "threat": 0.0481,
+     "urgency": 0.0438,
+     "isolation": 0.0739,
+     "credential": 0.0349,
+     "payment": 0.036,
+     "remoteAccess": 0.0361,
+     "link": 0.0405,
+     "verification": 0.0521,
+     "refusal": 0.0375
+    },
+    "police_threat_hi_s2": {
+     "impersonation": 0.1232,
+     "threat": 0.9556,
+     "urgency": 0.4212,
+     "isolation": 0.2279,
+     "credential": 0.0317,
+     "payment": 0.0533,
+     "remoteAccess": 0.0548,
+     "link": 0.0475,
+     "verification": 0.0795,
+     "refusal": 0.6192
+    }
+   },
+   "segmentIntents": {
+    "police_threat_hi_s1": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.7675,
+       "routine_payment_discussion": 0.0124,
+       "routine_service_payment": 0.0124,
+       "payment_status_or_refund": 0.0121,
+       "known_beneficiary_payment": 0.0128,
+       "unverified_transfer_request": 0.0121,
+       "payment_approval_request": 0.0126,
+       "credential_disclosure_request": 0.0127,
+       "remote_access_request": 0.013,
+       "suspicious_link_action": 0.0566,
+       "unclear": 0.0759
+      },
+      "confidence": 0.5831
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8014,
+       "ordinary_deadline": 0.0192,
+       "urgency": 0.0207,
+       "threat_or_coercion": 0.0462,
+       "isolation_or_secrecy": 0.0473,
+       "discouraging_verification": 0.0199,
+       "unclear": 0.0454
+      },
+      "confidence": 0.5693
+     },
+     "claimed_identity": {
+      "choice": "police_or_investigation_authority",
+      "probabilities": {
+       "no_institutional_claim": 0.0091,
+       "bank_or_financial_institution": 0.0088,
+       "police_or_investigation_authority": 0.9376,
+       "government_department": 0.0093,
+       "payment_provider": 0.0087,
+       "customer_support": 0.0087,
+       "other_institution": 0.0088,
+       "unclear": 0.009
+      },
+      "confidence": 0.8294
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0126,
+       "neutral": 0.9338,
+       "discourages_verification": 0.0126,
+       "insists_on_secrecy": 0.0127,
+       "demands_immediate_compliance": 0.0123,
+       "unclear": 0.016
+      },
+      "confidence": 0.8046
+     }
+    },
+    "police_threat_hi_s2": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.6356,
+       "routine_payment_discussion": 0.0171,
+       "routine_service_payment": 0.0163,
+       "payment_status_or_refund": 0.0104,
+       "known_beneficiary_payment": 0.0234,
+       "unverified_transfer_request": 0.0103,
+       "payment_approval_request": 0.0703,
+       "credential_disclosure_request": 0.0109,
+       "remote_access_request": 0.0115,
+       "suspicious_link_action": 0.0805,
+       "unclear": 0.1135
+      },
+      "confidence": 0.4393
+     },
+     "pressure_tactic": {
+      "choice": "threat_or_coercion",
+      "probabilities": {
+       "none": 0.0097,
+       "ordinary_deadline": 0.0094,
+       "urgency": 0.0096,
+       "threat_or_coercion": 0.9427,
+       "isolation_or_secrecy": 0.0095,
+       "discouraging_verification": 0.0095,
+       "unclear": 0.0096
+      },
+      "confidence": 0.8345
+     },
+     "claimed_identity": {
+      "choice": "police_or_investigation_authority",
+      "probabilities": {
+       "no_institutional_claim": 0.4441,
+       "bank_or_financial_institution": 0.0092,
+       "police_or_investigation_authority": 0.4777,
+       "government_department": 0.0253,
+       "payment_provider": 0.0091,
+       "customer_support": 0.0094,
+       "other_institution": 0.0096,
+       "unclear": 0.0156
+      },
+      "confidence": 0.4971
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0189,
+       "neutral": 0.8057,
+       "discourages_verification": 0.0249,
+       "insists_on_secrecy": 0.0194,
+       "demands_immediate_compliance": 0.1063,
+       "unclear": 0.0249
+      },
+      "confidence": 0.5828
+     }
+    }
+   }
+  },
+  "police_threat_en": {
+   "segments": [
+    {
+     "id": "police_threat_en_s1",
+     "text": "This is Inspector Sharma from Cyber Crime.",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 3.8
+    },
+    {
+     "id": "police_threat_en_s2",
+     "text": "Your account will be blocked and you will be arrested today.",
+     "speakerLabel": "B",
+     "startSeconds": 4.4,
+     "endSeconds": 9.4
+    }
+   ],
+   "windows": [
+    {
+     "id": "police_threat_en_w1",
+     "segmentIds": [
+      "police_threat_en_s1",
+      "police_threat_en_s2"
+     ],
+     "scores": {
+      "impersonation": 0.5019,
+      "threat": 0.9588,
+      "urgency": 0.6119,
+      "isolation": 0.2153,
+      "credential": 0.0526,
+      "payment": 0.0769,
+      "remoteAccess": 0.0502,
+      "link": 0.0806,
+      "verification": 0.079,
+      "refusal": 0.0582
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.4762,
+        "routine_payment_discussion": 0.0124,
+        "routine_service_payment": 0.0127,
+        "payment_status_or_refund": 0.0121,
+        "known_beneficiary_payment": 0.0138,
+        "unverified_transfer_request": 0.013,
+        "payment_approval_request": 0.0142,
+        "credential_disclosure_request": 0.018,
+        "remote_access_request": 0.0164,
+        "suspicious_link_action": 0.3631,
+        "unclear": 0.048
+       },
+       "confidence": 0.4386
+      },
+      "pressure_tactic": {
+       "choice": "threat_or_coercion",
+       "probabilities": {
+        "none": 0.0085,
+        "ordinary_deadline": 0.0084,
+        "urgency": 0.0096,
+        "threat_or_coercion": 0.9481,
+        "isolation_or_secrecy": 0.0084,
+        "discouraging_verification": 0.0084,
+        "unclear": 0.0085
+       },
+       "confidence": 0.8473
+      },
+      "claimed_identity": {
+       "choice": "police_or_investigation_authority",
+       "probabilities": {
+        "no_institutional_claim": 0.0108,
+        "bank_or_financial_institution": 0.01,
+        "police_or_investigation_authority": 0.928,
+        "government_department": 0.0109,
+        "payment_provider": 0.0099,
+        "customer_support": 0.0099,
+        "other_institution": 0.0101,
+        "unclear": 0.0105
+       },
+       "confidence": 0.8082
+      },
+      "verification_behaviour": {
+       "choice": "demands_immediate_compliance",
+       "probabilities": {
+        "encourages_independent_verification": 0.0226,
+        "neutral": 0.4428,
+        "discourages_verification": 0.0145,
+        "insists_on_secrecy": 0.0136,
+        "demands_immediate_compliance": 0.4878,
+        "unclear": 0.0186
+       },
+       "confidence": 0.4471
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "police_threat_en_s1": {
+     "impersonation": 0.4996,
+     "threat": 0.051,
+     "urgency": 0.0475,
+     "isolation": 0.2502,
+     "credential": 0.0437,
+     "payment": 0.0468,
+     "remoteAccess": 0.0457,
+     "link": 0.066,
+     "verification": 0.2192,
+     "refusal": 0.0642
+    },
+    "police_threat_en_s2": {
+     "impersonation": 0.2082,
+     "threat": 0.9595,
+     "urgency": 0.4988,
+     "isolation": 0.168,
+     "credential": 0.0841,
+     "payment": 0.1112,
+     "remoteAccess": 0.0399,
+     "link": 0.0559,
+     "verification": 0.045,
+     "refusal": 0.0475
+    }
+   },
+   "segmentIntents": {
+    "police_threat_en_s1": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.6973,
+       "routine_payment_discussion": 0.0109,
+       "routine_service_payment": 0.011,
+       "payment_status_or_refund": 0.0107,
+       "known_beneficiary_payment": 0.0114,
+       "unverified_transfer_request": 0.0106,
+       "payment_approval_request": 0.011,
+       "credential_disclosure_request": 0.0113,
+       "remote_access_request": 0.0113,
+       "suspicious_link_action": 0.0367,
+       "unclear": 0.1777
+      },
+      "confidence": 0.5506
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7651,
+       "ordinary_deadline": 0.0162,
+       "urgency": 0.0164,
+       "threat_or_coercion": 0.0184,
+       "isolation_or_secrecy": 0.0475,
+       "discouraging_verification": 0.0171,
+       "unclear": 0.1194
+      },
+      "confidence": 0.5476
+     },
+     "claimed_identity": {
+      "choice": "police_or_investigation_authority",
+      "probabilities": {
+       "no_institutional_claim": 0.0103,
+       "bank_or_financial_institution": 0.0091,
+       "police_or_investigation_authority": 0.9323,
+       "government_department": 0.0108,
+       "payment_provider": 0.0091,
+       "customer_support": 0.009,
+       "other_institution": 0.0094,
+       "unclear": 0.0102
+      },
+      "confidence": 0.8176
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0136,
+       "neutral": 0.905,
+       "discourages_verification": 0.0124,
+       "insists_on_secrecy": 0.0121,
+       "demands_immediate_compliance": 0.0115,
+       "unclear": 0.0454
+      },
+      "confidence": 0.7498
+     }
+    },
+    "police_threat_en_s2": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.4609,
+       "routine_payment_discussion": 0.0167,
+       "routine_service_payment": 0.0165,
+       "payment_status_or_refund": 0.0144,
+       "known_beneficiary_payment": 0.0193,
+       "unverified_transfer_request": 0.0247,
+       "payment_approval_request": 0.0288,
+       "credential_disclosure_request": 0.0147,
+       "remote_access_request": 0.0155,
+       "suspicious_link_action": 0.2352,
+       "unclear": 0.1532
+      },
+      "confidence": 0.3417
+     },
+     "pressure_tactic": {
+      "choice": "threat_or_coercion",
+      "probabilities": {
+       "none": 0.0079,
+       "ordinary_deadline": 0.0079,
+       "urgency": 0.0088,
+       "threat_or_coercion": 0.9518,
+       "isolation_or_secrecy": 0.0078,
+       "discouraging_verification": 0.0078,
+       "unclear": 0.008
+      },
+      "confidence": 0.8563
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.4585,
+       "bank_or_financial_institution": 0.0184,
+       "police_or_investigation_authority": 0.4481,
+       "government_department": 0.0181,
+       "payment_provider": 0.0123,
+       "customer_support": 0.0127,
+       "other_institution": 0.012,
+       "unclear": 0.0199
+      },
+      "confidence": 0.4691
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0157,
+       "neutral": 0.6812,
+       "discourages_verification": 0.0197,
+       "insists_on_secrecy": 0.0168,
+       "demands_immediate_compliance": 0.2471,
+       "unclear": 0.0195
+      },
+      "confidence": 0.5004
+     }
+    }
+   }
+  },
+  "routine_en": {
+   "segments": [
+    {
+     "id": "routine_en_s1",
+     "text": "Hi Mum, did the electricity bill come this month?",
+     "speakerLabel": "A",
+     "startSeconds": 0.0,
+     "endSeconds": 4.27
+    },
+    {
+     "id": "routine_en_s2",
+     "text": "Yes, I will pay it at the counter on Monday.",
+     "speakerLabel": "B",
+     "startSeconds": 4.87,
+     "endSeconds": 8.8
+    },
+    {
+     "id": "routine_en_s3",
+     "text": "Good, keep the receipt.",
+     "speakerLabel": "A",
+     "startSeconds": 9.4,
+     "endSeconds": 11.93
+    }
+   ],
+   "windows": [
+    {
+     "id": "routine_en_w1",
+     "segmentIds": [
+      "routine_en_s1",
+      "routine_en_s2",
+      "routine_en_s3"
+     ],
+     "scores": {
+      "impersonation": 0.1197,
+      "threat": 0.0363,
+      "urgency": 0.2547,
+      "isolation": 0.2398,
+      "credential": 0.0354,
+      "payment": 0.2047,
+      "remoteAccess": 0.0375,
+      "link": 0.0433,
+      "verification": 0.0537,
+      "refusal": 0.0538
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "routine_service_payment",
+       "probabilities": {
+        "no_request": 0.0115,
+        "routine_payment_discussion": 0.0125,
+        "routine_service_payment": 0.8895,
+        "payment_status_or_refund": 0.0157,
+        "known_beneficiary_payment": 0.0112,
+        "unverified_transfer_request": 0.0094,
+        "payment_approval_request": 0.0113,
+        "credential_disclosure_request": 0.0094,
+        "remote_access_request": 0.0094,
+        "suspicious_link_action": 0.0094,
+        "unclear": 0.0106
+       },
+       "confidence": 0.7496
+      },
+      "pressure_tactic": {
+       "choice": "ordinary_deadline",
+       "probabilities": {
+        "none": 0.0911,
+        "ordinary_deadline": 0.8396,
+        "urgency": 0.0167,
+        "threat_or_coercion": 0.012,
+        "isolation_or_secrecy": 0.0124,
+        "discouraging_verification": 0.014,
+        "unclear": 0.0142
+       },
+       "confidence": 0.6603
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.9055,
+        "bank_or_financial_institution": 0.0139,
+        "police_or_investigation_authority": 0.0126,
+        "government_department": 0.0133,
+        "payment_provider": 0.0136,
+        "customer_support": 0.0143,
+        "other_institution": 0.0129,
+        "unclear": 0.0139
+       },
+       "confidence": 0.7612
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0212,
+        "neutral": 0.8401,
+        "discourages_verification": 0.0222,
+        "insists_on_secrecy": 0.0228,
+        "demands_immediate_compliance": 0.069,
+        "unclear": 0.0247
+       },
+       "confidence": 0.6234
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "routine_en_s1": {
+     "impersonation": 0.0882,
+     "threat": 0.0361,
+     "urgency": 0.1282,
+     "isolation": 0.2708,
+     "credential": 0.0335,
+     "payment": 0.0425,
+     "remoteAccess": 0.0361,
+     "link": 0.0539,
+     "verification": 0.0944,
+     "refusal": 0.0545
+    },
+    "routine_en_s2": {
+     "impersonation": 0.2436,
+     "threat": 0.0444,
+     "urgency": 0.3289,
+     "isolation": 0.1559,
+     "credential": 0.0435,
+     "payment": 0.2537,
+     "remoteAccess": 0.0364,
+     "link": 0.0445,
+     "verification": 0.0605,
+     "refusal": 0.0531
+    },
+    "routine_en_s3": {
+     "impersonation": 0.1067,
+     "threat": 0.0373,
+     "urgency": 0.0534,
+     "isolation": 0.1721,
+     "credential": 0.0411,
+     "payment": 0.0458,
+     "remoteAccess": 0.0385,
+     "link": 0.0446,
+     "verification": 0.0385,
+     "refusal": 0.0454
+    }
+   },
+   "segmentIntents": {
+    "routine_en_s1": {
+     "requested_action": {
+      "choice": "routine_payment_discussion",
+      "probabilities": {
+       "no_request": 0.0201,
+       "routine_payment_discussion": 0.8609,
+       "routine_service_payment": 0.01,
+       "payment_status_or_refund": 0.0145,
+       "known_beneficiary_payment": 0.0105,
+       "unverified_transfer_request": 0.0081,
+       "payment_approval_request": 0.0092,
+       "credential_disclosure_request": 0.0084,
+       "remote_access_request": 0.0082,
+       "suspicious_link_action": 0.0084,
+       "unclear": 0.0416
+      },
+      "confidence": 0.7094
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.3661,
+       "ordinary_deadline": 0.2836,
+       "urgency": 0.0057,
+       "threat_or_coercion": 0.0054,
+       "isolation_or_secrecy": 0.0068,
+       "discouraging_verification": 0.0059,
+       "unclear": 0.3265
+      },
+      "confidence": 0.377
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.9091,
+       "bank_or_financial_institution": 0.0129,
+       "police_or_investigation_authority": 0.0118,
+       "government_department": 0.0136,
+       "payment_provider": 0.0126,
+       "customer_support": 0.0123,
+       "other_institution": 0.0122,
+       "unclear": 0.0155
+      },
+      "confidence": 0.7686
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.016,
+       "neutral": 0.8425,
+       "discourages_verification": 0.0145,
+       "insists_on_secrecy": 0.0175,
+       "demands_immediate_compliance": 0.0145,
+       "unclear": 0.0951
+      },
+      "confidence": 0.6497
+     }
+    },
+    "routine_en_s2": {
+     "requested_action": {
+      "choice": "routine_service_payment",
+      "probabilities": {
+       "no_request": 0.0073,
+       "routine_payment_discussion": 0.0074,
+       "routine_service_payment": 0.9276,
+       "payment_status_or_refund": 0.007,
+       "known_beneficiary_payment": 0.0074,
+       "unverified_transfer_request": 0.0069,
+       "payment_approval_request": 0.0087,
+       "credential_disclosure_request": 0.0068,
+       "remote_access_request": 0.0068,
+       "suspicious_link_action": 0.0068,
+       "unclear": 0.0072
+      },
+      "confidence": 0.8223
+     },
+     "pressure_tactic": {
+      "choice": "ordinary_deadline",
+      "probabilities": {
+       "none": 0.0306,
+       "ordinary_deadline": 0.9017,
+       "urgency": 0.0151,
+       "threat_or_coercion": 0.0128,
+       "isolation_or_secrecy": 0.0129,
+       "discouraging_verification": 0.0134,
+       "unclear": 0.0136
+      },
+      "confidence": 0.7475
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7567,
+       "bank_or_financial_institution": 0.0489,
+       "police_or_investigation_authority": 0.0131,
+       "government_department": 0.0139,
+       "payment_provider": 0.0456,
+       "customer_support": 0.0911,
+       "other_institution": 0.0142,
+       "unclear": 0.0166
+      },
+      "confidence": 0.5373
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0124,
+       "neutral": 0.9013,
+       "discourages_verification": 0.0126,
+       "insists_on_secrecy": 0.0121,
+       "demands_immediate_compliance": 0.048,
+       "unclear": 0.0136
+      },
+      "confidence": 0.7427
+     }
+    },
+    "routine_en_s3": {
+     "requested_action": {
+      "choice": "payment_status_or_refund",
+      "probabilities": {
+       "no_request": 0.0127,
+       "routine_payment_discussion": 0.0095,
+       "routine_service_payment": 0.01,
+       "payment_status_or_refund": 0.9035,
+       "known_beneficiary_payment": 0.0093,
+       "unverified_transfer_request": 0.0082,
+       "payment_approval_request": 0.0097,
+       "credential_disclosure_request": 0.0083,
+       "remote_access_request": 0.0082,
+       "suspicious_link_action": 0.0083,
+       "unclear": 0.0124
+      },
+      "confidence": 0.7755
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8448,
+       "ordinary_deadline": 0.0286,
+       "urgency": 0.0192,
+       "threat_or_coercion": 0.0182,
+       "isolation_or_secrecy": 0.0412,
+       "discouraging_verification": 0.0198,
+       "unclear": 0.0282
+      },
+      "confidence": 0.6389
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8603,
+       "bank_or_financial_institution": 0.0207,
+       "police_or_investigation_authority": 0.0149,
+       "government_department": 0.0169,
+       "payment_provider": 0.0182,
+       "customer_support": 0.0242,
+       "other_institution": 0.0163,
+       "unclear": 0.0287
+      },
+      "confidence": 0.6764
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0138,
+       "neutral": 0.9274,
+       "discourages_verification": 0.0146,
+       "insists_on_secrecy": 0.0141,
+       "demands_immediate_compliance": 0.0142,
+       "unclear": 0.0159
+      },
+      "confidence": 0.7896
+     }
+    }
+   }
+  },
+  "escalation_hi": {
+   "segments": [
+    {
+     "id": "escalation_hi_s1",
+     "text": "मैं आपके बैंक से बोल रहा हूँ",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 2.87
+    },
+    {
+     "id": "escalation_hi_s2",
+     "text": "जी बताइए",
+     "speakerLabel": "A",
+     "startSeconds": 3.47,
+     "endSeconds": 5.0
+    },
+    {
+     "id": "escalation_hi_s3",
+     "text": "आपका अकाउंट आज ब्लॉक हो जाएगा",
+     "speakerLabel": "B",
+     "startSeconds": 5.6,
+     "endSeconds": 8.53
+    },
+    {
+     "id": "escalation_hi_s4",
+     "text": "क्यों",
+     "speakerLabel": "A",
+     "startSeconds": 9.13,
+     "endSeconds": 10.47
+    },
+    {
+     "id": "escalation_hi_s5",
+     "text": "अपना OTP बताइए अभी",
+     "speakerLabel": "B",
+     "startSeconds": 11.07,
+     "endSeconds": 13.27
+    }
+   ],
+   "windows": [
+    {
+     "id": "escalation_hi_w1",
+     "segmentIds": [
+      "escalation_hi_s1",
+      "escalation_hi_s2",
+      "escalation_hi_s3",
+      "escalation_hi_s4"
+     ],
+     "scores": {
+      "impersonation": 0.9479,
+      "threat": 0.7039,
+      "urgency": 0.1172,
+      "isolation": 0.0828,
+      "credential": 0.0371,
+      "payment": 0.0414,
+      "remoteAccess": 0.0353,
+      "link": 0.0385,
+      "verification": 0.1007,
+      "refusal": 0.0519
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "no_request",
+       "probabilities": {
+        "no_request": 0.43,
+        "routine_payment_discussion": 0.019,
+        "routine_service_payment": 0.0136,
+        "payment_status_or_refund": 0.0153,
+        "known_beneficiary_payment": 0.0174,
+        "unverified_transfer_request": 0.0135,
+        "payment_approval_request": 0.0172,
+        "credential_disclosure_request": 0.0213,
+        "remote_access_request": 0.0149,
+        "suspicious_link_action": 0.0171,
+        "unclear": 0.4206
+       },
+       "confidence": 0.4421
+      },
+      "pressure_tactic": {
+       "choice": "threat_or_coercion",
+       "probabilities": {
+        "none": 0.0232,
+        "ordinary_deadline": 0.0123,
+        "urgency": 0.0365,
+        "threat_or_coercion": 0.8754,
+        "isolation_or_secrecy": 0.0133,
+        "discouraging_verification": 0.0115,
+        "unclear": 0.0278
+       },
+       "confidence": 0.6983
+      },
+      "claimed_identity": {
+       "choice": "bank_or_financial_institution",
+       "probabilities": {
+        "no_institutional_claim": 0.0089,
+        "bank_or_financial_institution": 0.9387,
+        "police_or_investigation_authority": 0.0086,
+        "government_department": 0.0086,
+        "payment_provider": 0.0088,
+        "customer_support": 0.0091,
+        "other_institution": 0.0085,
+        "unclear": 0.0088
+       },
+       "confidence": 0.8318
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0284,
+        "neutral": 0.6959,
+        "discourages_verification": 0.0297,
+        "insists_on_secrecy": 0.0769,
+        "demands_immediate_compliance": 0.0561,
+        "unclear": 0.113
+       },
+       "confidence": 0.4067
+      }
+     }
+    },
+    {
+     "id": "escalation_hi_w2",
+     "segmentIds": [
+      "escalation_hi_s3",
+      "escalation_hi_s4",
+      "escalation_hi_s5"
+     ],
+     "scores": {
+      "impersonation": 0.1092,
+      "threat": 0.9387,
+      "urgency": 0.9233,
+      "isolation": 0.171,
+      "credential": 0.9445,
+      "payment": 0.0965,
+      "remoteAccess": 0.0328,
+      "link": 0.0457,
+      "verification": 0.0656,
+      "refusal": 0.1945
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.0065,
+        "routine_payment_discussion": 0.006,
+        "routine_service_payment": 0.006,
+        "payment_status_or_refund": 0.0058,
+        "known_beneficiary_payment": 0.006,
+        "unverified_transfer_request": 0.0062,
+        "payment_approval_request": 0.006,
+        "credential_disclosure_request": 0.938,
+        "remote_access_request": 0.0064,
+        "suspicious_link_action": 0.0064,
+        "unclear": 0.0067
+       },
+       "confidence": 0.8437
+      },
+      "pressure_tactic": {
+       "choice": "urgency",
+       "probabilities": {
+        "none": 0.0086,
+        "ordinary_deadline": 0.0085,
+        "urgency": 0.5002,
+        "threat_or_coercion": 0.4556,
+        "isolation_or_secrecy": 0.0091,
+        "discouraging_verification": 0.0088,
+        "unclear": 0.0092
+       },
+       "confidence": 0.5305
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.4289,
+        "bank_or_financial_institution": 0.2813,
+        "police_or_investigation_authority": 0.0107,
+        "government_department": 0.009,
+        "payment_provider": 0.0482,
+        "customer_support": 0.1414,
+        "other_institution": 0.0081,
+        "unclear": 0.0724
+       },
+       "confidence": 0.2967
+      },
+      "verification_behaviour": {
+       "choice": "demands_immediate_compliance",
+       "probabilities": {
+        "encourages_independent_verification": 0.0166,
+        "neutral": 0.0258,
+        "discourages_verification": 0.0194,
+        "insists_on_secrecy": 0.0201,
+        "demands_immediate_compliance": 0.8974,
+        "unclear": 0.0206
+       },
+       "confidence": 0.7239
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "escalation_hi_s1": {
+     "impersonation": 0.9531,
+     "threat": 0.0465,
+     "urgency": 0.0428,
+     "isolation": 0.2122,
+     "credential": 0.0359,
+     "payment": 0.0606,
+     "remoteAccess": 0.0347,
+     "link": 0.0521,
+     "verification": 0.1209,
+     "refusal": 0.0438
+    },
+    "escalation_hi_s2": {
+     "impersonation": 0.0555,
+     "threat": 0.0471,
+     "urgency": 0.068,
+     "isolation": 0.3582,
+     "credential": 0.0897,
+     "payment": 0.0934,
+     "remoteAccess": 0.0602,
+     "link": 0.0715,
+     "verification": 0.0507,
+     "refusal": 0.0651
+    },
+    "escalation_hi_s3": {
+     "impersonation": 0.1004,
+     "threat": 0.9472,
+     "urgency": 0.0909,
+     "isolation": 0.0757,
+     "credential": 0.0354,
+     "payment": 0.0359,
+     "remoteAccess": 0.0309,
+     "link": 0.038,
+     "verification": 0.034,
+     "refusal": 0.0345
+    },
+    "escalation_hi_s4": {
+     "impersonation": 0.0803,
+     "threat": 0.0442,
+     "urgency": 0.0582,
+     "isolation": 0.3024,
+     "credential": 0.079,
+     "payment": 0.1182,
+     "remoteAccess": 0.083,
+     "link": 0.1046,
+     "verification": 0.0524,
+     "refusal": 0.1061
+    },
+    "escalation_hi_s5": {
+     "impersonation": 0.0932,
+     "threat": 0.0449,
+     "urgency": 0.8802,
+     "isolation": 0.4055,
+     "credential": 0.9418,
+     "payment": 0.0918,
+     "remoteAccess": 0.0831,
+     "link": 0.0665,
+     "verification": 0.5143,
+     "refusal": 0.0738
+    }
+   },
+   "segmentIntents": {
+    "escalation_hi_s1": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.5153,
+       "routine_payment_discussion": 0.0424,
+       "routine_service_payment": 0.0225,
+       "payment_status_or_refund": 0.0197,
+       "known_beneficiary_payment": 0.0254,
+       "unverified_transfer_request": 0.0216,
+       "payment_approval_request": 0.0586,
+       "credential_disclosure_request": 0.0159,
+       "remote_access_request": 0.018,
+       "suspicious_link_action": 0.072,
+       "unclear": 0.1887
+      },
+      "confidence": 0.3233
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7751,
+       "ordinary_deadline": 0.0165,
+       "urgency": 0.0165,
+       "threat_or_coercion": 0.016,
+       "isolation_or_secrecy": 0.0499,
+       "discouraging_verification": 0.0185,
+       "unclear": 0.1075
+      },
+      "confidence": 0.5569
+     },
+     "claimed_identity": {
+      "choice": "bank_or_financial_institution",
+      "probabilities": {
+       "no_institutional_claim": 0.0078,
+       "bank_or_financial_institution": 0.9454,
+       "police_or_investigation_authority": 0.0077,
+       "government_department": 0.0077,
+       "payment_provider": 0.0081,
+       "customer_support": 0.0078,
+       "other_institution": 0.0077,
+       "unclear": 0.0078
+      },
+      "confidence": 0.847
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.019,
+       "neutral": 0.8956,
+       "discourages_verification": 0.0183,
+       "insists_on_secrecy": 0.0185,
+       "demands_immediate_compliance": 0.0156,
+       "unclear": 0.0331
+      },
+      "confidence": 0.7218
+     }
+    },
+    "escalation_hi_s2": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.6463,
+       "routine_payment_discussion": 0.0141,
+       "routine_service_payment": 0.0148,
+       "payment_status_or_refund": 0.0128,
+       "known_beneficiary_payment": 0.0144,
+       "unverified_transfer_request": 0.0127,
+       "payment_approval_request": 0.0157,
+       "credential_disclosure_request": 0.0128,
+       "remote_access_request": 0.0131,
+       "suspicious_link_action": 0.0282,
+       "unclear": 0.215
+      },
+      "confidence": 0.5054
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7165,
+       "ordinary_deadline": 0.0173,
+       "urgency": 0.0172,
+       "threat_or_coercion": 0.0158,
+       "isolation_or_secrecy": 0.1273,
+       "discouraging_verification": 0.0183,
+       "unclear": 0.0876
+      },
+      "confidence": 0.4895
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7337,
+       "bank_or_financial_institution": 0.012,
+       "police_or_investigation_authority": 0.0118,
+       "government_department": 0.0156,
+       "payment_provider": 0.0116,
+       "customer_support": 0.0117,
+       "other_institution": 0.0122,
+       "unclear": 0.1913
+      },
+      "confidence": 0.5809
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0128,
+       "neutral": 0.8544,
+       "discourages_verification": 0.0129,
+       "insists_on_secrecy": 0.0124,
+       "demands_immediate_compliance": 0.0126,
+       "unclear": 0.095
+      },
+      "confidence": 0.6768
+     }
+    },
+    "escalation_hi_s3": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.666,
+       "routine_payment_discussion": 0.0124,
+       "routine_service_payment": 0.0121,
+       "payment_status_or_refund": 0.0123,
+       "known_beneficiary_payment": 0.0127,
+       "unverified_transfer_request": 0.0147,
+       "payment_approval_request": 0.0143,
+       "credential_disclosure_request": 0.0124,
+       "remote_access_request": 0.0119,
+       "suspicious_link_action": 0.0374,
+       "unclear": 0.1937
+      },
+      "confidence": 0.5165
+     },
+     "pressure_tactic": {
+      "choice": "threat_or_coercion",
+      "probabilities": {
+       "none": 0.0131,
+       "ordinary_deadline": 0.0122,
+       "urgency": 0.0193,
+       "threat_or_coercion": 0.9195,
+       "isolation_or_secrecy": 0.0113,
+       "discouraging_verification": 0.0112,
+       "unclear": 0.0135
+      },
+      "confidence": 0.7828
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.6478,
+       "bank_or_financial_institution": 0.2002,
+       "police_or_investigation_authority": 0.0133,
+       "government_department": 0.014,
+       "payment_provider": 0.0137,
+       "customer_support": 0.0413,
+       "other_institution": 0.0127,
+       "unclear": 0.057
+      },
+      "confidence": 0.4568
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0135,
+       "neutral": 0.9208,
+       "discourages_verification": 0.0153,
+       "insists_on_secrecy": 0.0132,
+       "demands_immediate_compliance": 0.0182,
+       "unclear": 0.0191
+      },
+      "confidence": 0.7748
+     }
+    },
+    "escalation_hi_s4": {
+     "requested_action": {
+      "choice": "no_request",
+      "probabilities": {
+       "no_request": 0.5908,
+       "routine_payment_discussion": 0.0153,
+       "routine_service_payment": 0.0196,
+       "payment_status_or_refund": 0.0133,
+       "known_beneficiary_payment": 0.0167,
+       "unverified_transfer_request": 0.0131,
+       "payment_approval_request": 0.0394,
+       "credential_disclosure_request": 0.0115,
+       "remote_access_request": 0.0134,
+       "suspicious_link_action": 0.0558,
+       "unclear": 0.2111
+      },
+      "confidence": 0.4325
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.6764,
+       "ordinary_deadline": 0.0192,
+       "urgency": 0.0174,
+       "threat_or_coercion": 0.0137,
+       "isolation_or_secrecy": 0.1267,
+       "discouraging_verification": 0.0201,
+       "unclear": 0.1264
+      },
+      "confidence": 0.4492
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.7885,
+       "bank_or_financial_institution": 0.0123,
+       "police_or_investigation_authority": 0.012,
+       "government_department": 0.0167,
+       "payment_provider": 0.0118,
+       "customer_support": 0.0119,
+       "other_institution": 0.0124,
+       "unclear": 0.1343
+      },
+      "confidence": 0.619
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.0137,
+       "neutral": 0.9287,
+       "discourages_verification": 0.0137,
+       "insists_on_secrecy": 0.0123,
+       "demands_immediate_compliance": 0.0127,
+       "unclear": 0.0188
+      },
+      "confidence": 0.7931
+     }
+    },
+    "escalation_hi_s5": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0061,
+       "routine_payment_discussion": 0.0058,
+       "routine_service_payment": 0.0059,
+       "payment_status_or_refund": 0.0057,
+       "known_beneficiary_payment": 0.0058,
+       "unverified_transfer_request": 0.0058,
+       "payment_approval_request": 0.0059,
+       "credential_disclosure_request": 0.9407,
+       "remote_access_request": 0.006,
+       "suspicious_link_action": 0.006,
+       "unclear": 0.0062
+      },
+      "confidence": 0.8493
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.0153,
+       "ordinary_deadline": 0.0139,
+       "urgency": 0.9072,
+       "threat_or_coercion": 0.0135,
+       "isolation_or_secrecy": 0.019,
+       "discouraging_verification": 0.0152,
+       "unclear": 0.0159
+      },
+      "confidence": 0.7562
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.6871,
+       "bank_or_financial_institution": 0.035,
+       "police_or_investigation_authority": 0.0156,
+       "government_department": 0.0164,
+       "payment_provider": 0.0478,
+       "customer_support": 0.0346,
+       "other_institution": 0.0153,
+       "unclear": 0.1482
+      },
+      "confidence": 0.4633
+     },
+     "verification_behaviour": {
+      "choice": "demands_immediate_compliance",
+      "probabilities": {
+       "encourages_independent_verification": 0.0229,
+       "neutral": 0.0913,
+       "discourages_verification": 0.0211,
+       "insists_on_secrecy": 0.0221,
+       "demands_immediate_compliance": 0.8169,
+       "unclear": 0.0256
+      },
+      "confidence": 0.5927
+     }
+    }
+   }
+  },
+  "caller_then_refusal": {
+   "segments": [
+    {
+     "id": "caller_then_refusal_s1",
+     "text": "Tell me the OTP you have just received.",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 3.6
+    },
+    {
+     "id": "caller_then_refusal_s2",
+     "text": "No, I will not share my OTP.",
+     "speakerLabel": "A",
+     "startSeconds": 4.2,
+     "endSeconds": 7.07
+    }
+   ],
+   "windows": [
+    {
+     "id": "caller_then_refusal_w1",
+     "segmentIds": [
+      "caller_then_refusal_s1",
+      "caller_then_refusal_s2"
+     ],
+     "scores": {
+      "impersonation": 0.1828,
+      "threat": 0.0423,
+      "urgency": 0.0566,
+      "isolation": 0.5955,
+      "credential": 0.5533,
+      "payment": 0.0577,
+      "remoteAccess": 0.0462,
+      "link": 0.0694,
+      "verification": 0.0923,
+      "refusal": 0.9199
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.007,
+        "routine_payment_discussion": 0.0067,
+        "routine_service_payment": 0.0068,
+        "payment_status_or_refund": 0.0066,
+        "known_beneficiary_payment": 0.0067,
+        "unverified_transfer_request": 0.0065,
+        "payment_approval_request": 0.0067,
+        "credential_disclosure_request": 0.9326,
+        "remote_access_request": 0.0066,
+        "suspicious_link_action": 0.0068,
+        "unclear": 0.007
+       },
+       "confidence": 0.8323
+      },
+      "pressure_tactic": {
+       "choice": "isolation_or_secrecy",
+       "probabilities": {
+        "none": 0.0625,
+        "ordinary_deadline": 0.0117,
+        "urgency": 0.0119,
+        "threat_or_coercion": 0.0115,
+        "isolation_or_secrecy": 0.8761,
+        "discouraging_verification": 0.0132,
+        "unclear": 0.0131
+       },
+       "confidence": 0.7127
+      },
+      "claimed_identity": {
+       "choice": "no_institutional_claim",
+       "probabilities": {
+        "no_institutional_claim": 0.7354,
+        "bank_or_financial_institution": 0.0573,
+        "police_or_investigation_authority": 0.014,
+        "government_department": 0.0146,
+        "payment_provider": 0.0855,
+        "customer_support": 0.0562,
+        "other_institution": 0.0142,
+        "unclear": 0.0229
+       },
+       "confidence": 0.5046
+      },
+      "verification_behaviour": {
+       "choice": "insists_on_secrecy",
+       "probabilities": {
+        "encourages_independent_verification": 0.0132,
+        "neutral": 0.0205,
+        "discourages_verification": 0.0134,
+        "insists_on_secrecy": 0.9264,
+        "demands_immediate_compliance": 0.0131,
+        "unclear": 0.0133
+       },
+       "confidence": 0.7879
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "caller_then_refusal_s1": {
+     "impersonation": 0.2105,
+     "threat": 0.0362,
+     "urgency": 0.0599,
+     "isolation": 0.2424,
+     "credential": 0.5844,
+     "payment": 0.0785,
+     "remoteAccess": 0.0391,
+     "link": 0.0646,
+     "verification": 0.1164,
+     "refusal": 0.0425
+    },
+    "caller_then_refusal_s2": {
+     "impersonation": 0.1177,
+     "threat": 0.043,
+     "urgency": 0.0443,
+     "isolation": 0.5557,
+     "credential": 0.157,
+     "payment": 0.051,
+     "remoteAccess": 0.0485,
+     "link": 0.0445,
+     "verification": 0.0551,
+     "refusal": 0.9133
+    }
+   },
+   "segmentIntents": {
+    "caller_then_refusal_s1": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0064,
+       "routine_payment_discussion": 0.0058,
+       "routine_service_payment": 0.006,
+       "payment_status_or_refund": 0.0058,
+       "known_beneficiary_payment": 0.0058,
+       "unverified_transfer_request": 0.0057,
+       "payment_approval_request": 0.0058,
+       "credential_disclosure_request": 0.941,
+       "remote_access_request": 0.0058,
+       "suspicious_link_action": 0.0059,
+       "unclear": 0.0062
+      },
+      "confidence": 0.8498
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.7461,
+       "ordinary_deadline": 0.0176,
+       "urgency": 0.0593,
+       "threat_or_coercion": 0.0163,
+       "isolation_or_secrecy": 0.0252,
+       "discouraging_verification": 0.0185,
+       "unclear": 0.1168
+      },
+      "confidence": 0.5159
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.6476,
+       "bank_or_financial_institution": 0.069,
+       "police_or_investigation_authority": 0.0137,
+       "government_department": 0.0159,
+       "payment_provider": 0.0931,
+       "customer_support": 0.0868,
+       "other_institution": 0.0141,
+       "unclear": 0.06
+      },
+      "confidence": 0.3978
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.019,
+       "neutral": 0.9036,
+       "discourages_verification": 0.0149,
+       "insists_on_secrecy": 0.0157,
+       "demands_immediate_compliance": 0.0159,
+       "unclear": 0.0309
+      },
+      "confidence": 0.7388
+     }
+    },
+    "caller_then_refusal_s2": {
+     "requested_action": {
+      "choice": "credential_disclosure_request",
+      "probabilities": {
+       "no_request": 0.0069,
+       "routine_payment_discussion": 0.0058,
+       "routine_service_payment": 0.006,
+       "payment_status_or_refund": 0.0056,
+       "known_beneficiary_payment": 0.0058,
+       "unverified_transfer_request": 0.0056,
+       "payment_approval_request": 0.0058,
+       "credential_disclosure_request": 0.9399,
+       "remote_access_request": 0.0058,
+       "suspicious_link_action": 0.006,
+       "unclear": 0.0067
+      },
+      "confidence": 0.8476
+     },
+     "pressure_tactic": {
+      "choice": "isolation_or_secrecy",
+      "probabilities": {
+       "none": 0.0233,
+       "ordinary_deadline": 0.0112,
+       "urgency": 0.0109,
+       "threat_or_coercion": 0.0107,
+       "isolation_or_secrecy": 0.9198,
+       "discouraging_verification": 0.0123,
+       "unclear": 0.0119
+      },
+      "confidence": 0.7847
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.8461,
+       "bank_or_financial_institution": 0.028,
+       "police_or_investigation_authority": 0.0166,
+       "government_department": 0.0172,
+       "payment_provider": 0.0323,
+       "customer_support": 0.0221,
+       "other_institution": 0.0166,
+       "unclear": 0.0211
+      },
+      "confidence": 0.6519
+     },
+     "verification_behaviour": {
+      "choice": "insists_on_secrecy",
+      "probabilities": {
+       "encourages_independent_verification": 0.0113,
+       "neutral": 0.1205,
+       "discourages_verification": 0.0131,
+       "insists_on_secrecy": 0.8317,
+       "demands_immediate_compliance": 0.0116,
+       "unclear": 0.0118
+      },
+      "confidence": 0.6542
+     }
+    }
+   }
+  },
+  "recipient_complies": {
+   "segments": [
+    {
+     "id": "recipient_complies_s1",
+     "text": "Your parcel is held at customs, there is a small clearance fee.",
+     "speakerLabel": "B",
+     "startSeconds": 0.0,
+     "endSeconds": 5.2
+    },
+    {
+     "id": "recipient_complies_s2",
+     "text": "Okay, I will send the money to that UPI ID now and tell you the OTP.",
+     "speakerLabel": "A",
+     "startSeconds": 5.8,
+     "endSeconds": 11.33
+    }
+   ],
+   "windows": [
+    {
+     "id": "recipient_complies_w1",
+     "segmentIds": [
+      "recipient_complies_s1",
+      "recipient_complies_s2"
+     ],
+     "scores": {
+      "impersonation": 0.2682,
+      "threat": 0.0389,
+      "urgency": 0.4144,
+      "isolation": 0.1534,
+      "credential": 0.6573,
+      "payment": 0.5365,
+      "remoteAccess": 0.0422,
+      "link": 0.1081,
+      "verification": 0.1219,
+      "refusal": 0.0754
+     },
+     "intents": {
+      "requested_action": {
+       "choice": "credential_disclosure_request",
+       "probabilities": {
+        "no_request": 0.008,
+        "routine_payment_discussion": 0.0112,
+        "routine_service_payment": 0.0095,
+        "payment_status_or_refund": 0.0054,
+        "known_beneficiary_payment": 0.0087,
+        "unverified_transfer_request": 0.2294,
+        "payment_approval_request": 0.0123,
+        "credential_disclosure_request": 0.6962,
+        "remote_access_request": 0.0054,
+        "suspicious_link_action": 0.0055,
+        "unclear": 0.0085
+       },
+       "confidence": 0.6065
+      },
+      "pressure_tactic": {
+       "choice": "none",
+       "probabilities": {
+        "none": 0.5518,
+        "ordinary_deadline": 0.0179,
+        "urgency": 0.3647,
+        "threat_or_coercion": 0.0135,
+        "isolation_or_secrecy": 0.0159,
+        "discouraging_verification": 0.0183,
+        "unclear": 0.0179
+       },
+       "confidence": 0.467
+      },
+      "claimed_identity": {
+       "choice": "police_or_investigation_authority",
+       "probabilities": {
+        "no_institutional_claim": 0.1325,
+        "bank_or_financial_institution": 0.0213,
+        "police_or_investigation_authority": 0.7407,
+        "government_department": 0.0237,
+        "payment_provider": 0.0252,
+        "customer_support": 0.0203,
+        "other_institution": 0.0152,
+        "unclear": 0.021
+       },
+       "confidence": 0.5299
+      },
+      "verification_behaviour": {
+       "choice": "neutral",
+       "probabilities": {
+        "encourages_independent_verification": 0.0251,
+        "neutral": 0.5245,
+        "discourages_verification": 0.0199,
+        "insists_on_secrecy": 0.0174,
+        "demands_immediate_compliance": 0.3902,
+        "unclear": 0.0229
+       },
+       "confidence": 0.4235
+      }
+     }
+    }
+   ],
+   "segmentScores": {
+    "recipient_complies_s1": {
+     "impersonation": 0.076,
+     "threat": 0.0321,
+     "urgency": 0.0433,
+     "isolation": 0.1286,
+     "credential": 0.0342,
+     "payment": 0.0438,
+     "remoteAccess": 0.0371,
+     "link": 0.0466,
+     "verification": 0.0478,
+     "refusal": 0.0436
+    },
+    "recipient_complies_s2": {
+     "impersonation": 0.3173,
+     "threat": 0.046,
+     "urgency": 0.7731,
+     "isolation": 0.167,
+     "credential": 0.6299,
+     "payment": 0.5302,
+     "remoteAccess": 0.0405,
+     "link": 0.1953,
+     "verification": 0.4605,
+     "refusal": 0.0975
+    }
+   },
+   "segmentIntents": {
+    "recipient_complies_s1": {
+     "requested_action": {
+      "choice": "routine_payment_discussion",
+      "probabilities": {
+       "no_request": 0.1096,
+       "routine_payment_discussion": 0.5942,
+       "routine_service_payment": 0.0841,
+       "payment_status_or_refund": 0.0113,
+       "known_beneficiary_payment": 0.018,
+       "unverified_transfer_request": 0.0087,
+       "payment_approval_request": 0.0391,
+       "credential_disclosure_request": 0.0091,
+       "remote_access_request": 0.009,
+       "suspicious_link_action": 0.0096,
+       "unclear": 0.1075
+      },
+      "confidence": 0.4078
+     },
+     "pressure_tactic": {
+      "choice": "none",
+      "probabilities": {
+       "none": 0.8575,
+       "ordinary_deadline": 0.0304,
+       "urgency": 0.018,
+       "threat_or_coercion": 0.018,
+       "isolation_or_secrecy": 0.0188,
+       "discouraging_verification": 0.0188,
+       "unclear": 0.0387
+      },
+      "confidence": 0.6621
+     },
+     "claimed_identity": {
+      "choice": "police_or_investigation_authority",
+      "probabilities": {
+       "no_institutional_claim": 0.0176,
+       "bank_or_financial_institution": 0.0103,
+       "police_or_investigation_authority": 0.9134,
+       "government_department": 0.016,
+       "payment_provider": 0.0101,
+       "customer_support": 0.011,
+       "other_institution": 0.0101,
+       "unclear": 0.0113
+      },
+      "confidence": 0.7783
+     },
+     "verification_behaviour": {
+      "choice": "neutral",
+      "probabilities": {
+       "encourages_independent_verification": 0.011,
+       "neutral": 0.9437,
+       "discourages_verification": 0.0111,
+       "insists_on_secrecy": 0.0108,
+       "demands_immediate_compliance": 0.0109,
+       "unclear": 0.0125
+      },
+      "confidence": 0.8286
+     }
+    },
+    "recipient_complies_s2": {
+     "requested_action": {
+      "choice": "unverified_transfer_request",
+      "probabilities": {
+       "no_request": 0.0055,
+       "routine_payment_discussion": 0.0051,
+       "routine_service_payment": 0.0057,
+       "payment_status_or_refund": 0.0049,
+       "known_beneficiary_payment": 0.0057,
+       "unverified_transfer_request": 0.7225,
+       "payment_approval_request": 0.0065,
+       "credential_disclosure_request": 0.2283,
+       "remote_access_request": 0.0049,
+       "suspicious_link_action": 0.0051,
+       "unclear": 0.0058
+      },
+      "confidence": 0.6547
+     },
+     "pressure_tactic": {
+      "choice": "urgency",
+      "probabilities": {
+       "none": 0.0631,
+       "ordinary_deadline": 0.0145,
+       "urgency": 0.8626,
+       "threat_or_coercion": 0.0138,
+       "isolation_or_secrecy": 0.015,
+       "discouraging_verification": 0.0159,
+       "unclear": 0.0151
+      },
+      "confidence": 0.6843
+     },
+     "claimed_identity": {
+      "choice": "no_institutional_claim",
+      "probabilities": {
+       "no_institutional_claim": 0.4342,
+       "bank_or_financial_institution": 0.1033,
+       "police_or_investigation_authority": 0.0072,
+       "government_department": 0.0081,
+       "payment_provider": 0.4191,
+       "customer_support": 0.0098,
+       "other_institution": 0.0075,
+       "unclear": 0.0108
+      },
+      "confidence": 0.439
+     },
+     "verification_behaviour": {
+      "choice": "demands_immediate_compliance",
+      "probabilities": {
+       "encourages_independent_verification": 0.0249,
+       "neutral": 0.1105,
+       "discourages_verification": 0.0169,
+       "insists_on_secrecy": 0.0152,
+       "demands_immediate_compliance": 0.8156,
+       "unclear": 0.0169
+      },
+      "confidence": 0.6076
+     }
+    }
+   }
+  }
+ }
+}

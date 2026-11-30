@@ -55,11 +55,10 @@ body {
   html[data-size="xl"] .cc-actions { position: static; }
 }
 
-/* Recorded-call session: at Extra Large text the fixed panes get too small, so the whole
-   screen scrolls and only the playback controls stay pinned. */
-html[data-size="xl"] .cc-session { height: auto; min-height: var(--app-h); }
-html[data-size="xl"] .cc-session-scroll { overflow: visible; flex: 1 0 auto; }
-html[data-size="xl"] .cc-session-footer { position: sticky; bottom: 0; z-index: 10; }
+/* Recorded-call session: the page scrolls; the playback bar is sticky and in flow,
+   so it reserves its own space and never covers the end of the content. Scroll padding keeps
+   scrollIntoView targets (current segment, warning) clear of the bar. */
+html:has(.cc-rec) { scroll-padding-top: 0.5rem; scroll-padding-bottom: 7rem; }
 
 /* Desktop demo: the app runs in a 390 x 844 iframe inside a phone frame (real phone viewport). */
 html[data-framed] body { padding: 0; background: #e9ece8; }

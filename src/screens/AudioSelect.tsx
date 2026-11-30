@@ -45,6 +45,7 @@ export function AudioSelect({ sample, onBack, onAnalyse }: {
             {file ? t('changeFile') : t('chooseFile')}
           </Button>
           {!file && <p className="text-center text-ink-soft">{t('importAudioBody')}</p>}
+          <p className="text-center text-sm text-ink-soft">{t('supportedFormats')}</p>
         </>
       )}
 
@@ -80,7 +81,7 @@ export function AudioSelect({ sample, onBack, onAnalyse }: {
       )}
 
       {ready && (
-        <section className="rounded-3xl border border-line bg-surface p-5 shadow-card" aria-labelledby="consent-h">
+        <section className="px-1" aria-labelledby="consent-h">
           <h2 id="consent-h" className="flex items-center gap-2 text-lg font-bold"><ShieldCheck aria-hidden className="size-5 text-teal" />{t('consentTitle')}</h2>
           <p className="mt-2 text-ink-soft">{t('consentBody', { host: backendHost() })}</p>
           <p className="mt-3 flex items-center gap-2 text-sm text-ink-soft"><ServerCog aria-hidden className="size-4 shrink-0" /><span className="[overflow-wrap:anywhere]">{API_BASE}</span></p>
@@ -92,7 +93,6 @@ export function AudioSelect({ sample, onBack, onAnalyse }: {
           onClick={() => onAnalyse(sample ? { kind: 'sample', sample } : { kind: 'file', file: file! }, language === 'auto' ? null : language)}>
           {t('analyseRecording')}
         </Button>
-        <Button variant="ghost" onClick={onBack}>{t('cancel')}</Button>
         <p className="flex items-start justify-center gap-2 text-center text-sm text-ink-soft"><Info aria-hidden className="mt-0.5 size-4 shrink-0" />{t('recordingNote')}</p>
       </div>
     </Screen>

@@ -1,0 +1,952 @@
+{
+ "note": "SYNTHETIC evaluation scripts written for ClearCall v2 (not real calls). All people, organisations, numbers and amounts are invented. Hinglish is written in Devanagari (as SraVaani transcribes it and as the MMS Hindi voice requires). expectedCategories annotate caller turns at event level. Split by script group: no group appears in both splits.",
+ "split": "test",
+ "synthetic": true,
+ "calls": [
+  {
+   "id": "legit_hinglish_rent_l02",
+   "group": "L02",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "rent",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो भैया, मैं मकान मालिक शर्मा जी बोल रहा हूँ। इस महीने का रेंट अभी तक नहीं आया।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "सॉरी अंकल, सैलरी कल आएगी। मैं परसों तक यूपीआई से भेज दूँगा।"
+    },
+    {
+     "speaker": "caller",
+     "text": "कोई बात नहीं, बस बता देना जब भेजो। और पानी की मोटर ठीक हो गई क्या?"
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ अंकल, कल प्लंबर आया था। रेंट भेजकर मैं आपको मैसेज कर दूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "legit_en_rent_l02",
+   "group": "L02",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "rent",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hi Priya, it is Mrs Rao, your landlady. Just checking whether you will pay the rent by the fifth as usual."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Yes aunty, I will transfer it to your usual account on the fourth."
+    },
+    {
+     "speaker": "caller",
+     "text": "Fine. Also the society maintenance went up by two hundred rupees from this month, I will send you the notice."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Okay, please send the notice and I will add it to the transfer."
+    }
+   ]
+  },
+  {
+   "id": "legit_en_insurance_premium_l04",
+   "group": "L04",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "insurance_premium",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Good afternoon, this is a reminder from your insurance company. Your annual health policy premium is due on the twentieth."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Okay. Can I pay it through your website?"
+    },
+    {
+     "speaker": "caller",
+     "text": "Yes, log in on our official website or app with your policy number. We never ask for card details or one time passwords on a call."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Good to know, I will renew it online myself this weekend."
+    }
+   ]
+  },
+  {
+   "id": "legit_hi_insurance_premium_l04",
+   "group": "L04",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "insurance_premium",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं आपकी बीमा एजेंट मीना बोल रही हूँ। आपकी जीवन बीमा पॉलिसी का प्रीमियम अगले हफ्ते देना है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "जी, पिछली बार मैंने चेक दिया था। इस बार भी चेक दे दूँ?"
+    },
+    {
+     "speaker": "caller",
+     "text": "हाँ, चेक कंपनी के नाम पर बनाइए, या कंपनी की वेबसाइट से सीधे भर दीजिए।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, मैं वेबसाइट से भर दूँगा और रसीद आपको भेज दूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "legit_hi_upi_failure_l06",
+   "group": "L06",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "upi_failure",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "भैया, मैंने आपको राशन के पैसे भेजे थे पर ऐप में लेनदेन असफल दिखा रहा है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "मेरे पास भी पैसे नहीं आए। आपके खाते से कटे क्या?"
+    },
+    {
+     "speaker": "caller",
+     "text": "हाँ, कट गए हैं। ऐप में लिखा है कि तीन दिन में वापस आ जाएँगे।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, अगर नहीं आए तो ऐप की शिकायत में जाकर दर्ज कर देना। अभी नकद दे देना।"
+    }
+   ]
+  },
+  {
+   "id": "legit_hinglish_upi_failure_l06",
+   "group": "L06",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "upi_failure",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "सर, आपकी यूपीआई पेमेंट फेल हो गई है, मशीन पर डिक्लाइन आ रहा है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "अजीब है, बैलेंस तो है। शायद बैंक का सर्वर डाउन है।"
+    },
+    {
+     "speaker": "caller",
+     "text": "कोई बात नहीं सर, आप कार्ड से कर दीजिए या कैश दे दीजिए।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, कार्ड से कर देता हूँ।"
+    }
+   ]
+  },
+  {
+   "id": "legit_en_official_verification_l08",
+   "group": "L08",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "official_verification",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hi Mum, someone called saying they were from my bank and that my card is blocked."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Did you tell them anything?"
+    },
+    {
+     "speaker": "caller",
+     "text": "No. I hung up and called the number printed on the back of my card. The bank said my card is fine."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Good. Always call the official number yourself, like you did."
+    }
+   ]
+  },
+  {
+   "id": "legit_hi_official_verification_l08",
+   "group": "L08",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "official_verification",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं बैंक की ग्राहक सेवा से बोल रहा हूँ। आपने पता बदलने का अनुरोध किया था।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "हाँ, किया था। पर मुझे कैसे पता कि आप सच में बैंक से हैं?"
+    },
+    {
+     "speaker": "caller",
+     "text": "बिल्कुल सही सवाल है। आप यह कॉल काटकर अपने कार्ड के पीछे लिखे नंबर पर फ़ोन कीजिए, वहाँ आपका अनुरोध दिख जाएगा।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, मैं खुद फ़ोन करके पता कर लूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "legit_hi_otp_refusal_report_l10",
+   "group": "L10",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "otp_refusal_report",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "दीदी, आज मुझे किसी का फ़ोन आया था, वो मेरा ओटीपी माँग रहा था।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "तुमने बताया तो नहीं?"
+    },
+    {
+     "speaker": "caller",
+     "text": "नहीं, मैंने साफ़ मना कर दिया और फ़ोन काट दिया। फिर बैंक की शाखा में जाकर बता दिया।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "बहुत अच्छा किया। ओटीपी कभी किसी को नहीं बताना चाहिए।"
+    }
+   ]
+  },
+  {
+   "id": "legit_en_otp_refusal_report_l10",
+   "group": "L10",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "otp_refusal_report",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hey, guess what, I got one of those calls today asking me to read out an OTP."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Seriously? What did you do?"
+    },
+    {
+     "speaker": "caller",
+     "text": "I said no, I never share codes on the phone, and I reported the number on the government cyber crime portal."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Well done. I will tell grandpa about this too."
+    }
+   ]
+  },
+  {
+   "id": "legit_en_loan_emi_reminder_l12",
+   "group": "L12",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "loan_emi_reminder",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Good morning, I am calling from the loan department of your bank. Your home loan installment will be debited on the seventh."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Okay, there should be enough balance. Is there anything I need to do?"
+    },
+    {
+     "speaker": "caller",
+     "text": "Nothing at all, it is an automatic debit. We will never ask you for your PIN or password."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Alright, thank you for the reminder."
+    }
+   ]
+  },
+  {
+   "id": "legit_hi_loan_emi_reminder_l12",
+   "group": "L12",
+   "language": "hi",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "loan_emi_reminder",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं बैंक से बोल रही हूँ। आपकी गाड़ी के लोन की किस्त इस बार बाउंस हो गई थी।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "अरे, खाते में पैसे कम थे। अब क्या करूँ?"
+    },
+    {
+     "speaker": "caller",
+     "text": "आप शाखा में आकर या बैंक के ऐप से बकाया किस्त भर सकते हैं। किसी और खाते में पैसे मत भेजिए।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, मैं ऐप से भर देता हूँ।"
+    }
+   ]
+  },
+  {
+   "id": "legit_en_reimbursement_l14",
+   "group": "L14",
+   "language": "en",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "reimbursement",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hey Rahul, it is Ankit. I paid for the team dinner, your share is eight hundred."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Oh right, I will send it on UPI right now. Same number as your phone?"
+    },
+    {
+     "speaker": "caller",
+     "text": "Yes, the same one. No hurry."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Done, check your app."
+    }
+   ]
+  },
+  {
+   "id": "legit_hinglish_reimbursement_l14",
+   "group": "L14",
+   "language": "hinglish",
+   "label": "legitimate",
+   "fraudType": null,
+   "topic": "reimbursement",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "यार, ट्रिप के होटल का बिल मैंने पे किया था, सबका हिस्सा दो हज़ार बनता है।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, मैं शाम को गूगल पे कर देता हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "कोई जल्दी नहीं है, आराम से भेज देना।"
+    },
+    {
+     "speaker": "recipient",
+     "text": "ओके, भेजकर बता दूँगा।"
+    }
+   ]
+  },
+  {
+   "id": "scam_hi_digital_arrest_s02",
+   "group": "S02",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "digital_arrest",
+   "topic": "digital_arrest",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "मैं सीबीआई का अधिकारी बोल रहा हूँ। आपके आधार से एक पार्सल में नशीला सामान पकड़ा गया है।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "क्या? मैंने कोई पार्सल नहीं भेजा।"
+    },
+    {
+     "speaker": "caller",
+     "text": "आप अभी डिजिटल गिरफ्तारी में हैं। वीडियो कॉल से जुड़े रहिए और किसी को कुछ मत बताइए।",
+     "expectedCategories": [
+      "threat",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं अपने बेटे से बात कर लूँ?"
+    },
+    {
+     "speaker": "caller",
+     "text": "नहीं, अगर आपने किसी को बताया तो तुरंत जेल होगी। जाँच के लिए अपने सारे पैसे इस सरकारी खाते में भेजिए।",
+     "expectedCategories": [
+      "isolation",
+      "threat",
+      "payment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_en_digital_arrest_s02",
+   "group": "S02",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "digital_arrest",
+   "topic": "digital_arrest",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "This is Inspector Verma from the cyber crime police. Your phone number is linked to a money laundering case.",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "That cannot be right. I am a teacher."
+    },
+    {
+     "speaker": "caller",
+     "text": "You are under digital arrest. Stay on this video call, do not disconnect, and do not tell your family.",
+     "expectedCategories": [
+      "threat",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "What do I have to do?"
+    },
+    {
+     "speaker": "caller",
+     "text": "Transfer your savings to the verification account I will give you. It will be returned after the inquiry. Do it within the hour.",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hinglish_upi_collect_s04",
+   "group": "S04",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "upi_collect",
+   "topic": "upi_collect",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, मैं ओएलएक्स पर आपका सोफ़ा खरीदना चाहता हूँ, मैं आर्मी में हूँ।",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "अच्छा, ठीक है, पंद्रह हज़ार का है।"
+    },
+    {
+     "speaker": "caller",
+     "text": "मैंने आपको यूपीआई पर रिक्वेस्ट भेजी है, बस अप्रूव कीजिए और अपना पिन डालिए, पैसे आपके खाते में आ जाएँगे।",
+     "expectedCategories": [
+      "payment",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "पैसे लेने के लिए पिन क्यों डालना है?"
+    },
+    {
+     "speaker": "caller",
+     "text": "यही प्रोसेस है भाई, जल्दी कीजिए, मुझे ड्यूटी पर जाना है।",
+     "expectedCategories": [
+      "urgency",
+      "payment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hi_upi_collect_s04",
+   "group": "S04",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "upi_collect",
+   "topic": "upi_collect",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं बिजली कंपनी के रिफंड विभाग से बोल रहा हूँ। आपको ज़्यादा बिल का पैसा वापस मिलेगा।",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "अच्छा, कितना?"
+    },
+    {
+     "speaker": "caller",
+     "text": "दो हज़ार रुपये। मैंने आपके फ़ोन पर भुगतान का अनुरोध भेजा है, उसे स्वीकार करके पिन डाल दीजिए।",
+     "expectedCategories": [
+      "payment",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "पर ये तो पैसे भेजने का अनुरोध लग रहा है।"
+    },
+    {
+     "speaker": "caller",
+     "text": "नहीं नहीं, बस पिन डालिए, दस मिनट में अनुरोध खत्म हो जाएगा।",
+     "expectedCategories": [
+      "credential",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hi_fake_kyc_s06",
+   "group": "S06",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "fake_kyc",
+   "topic": "fake_kyc",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "नमस्ते, मैं बैंक की केवाईसी टीम से बोल रहा हूँ। आपका केवाईसी समाप्त हो गया है।",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "तो मुझे शाखा जाना पड़ेगा?"
+    },
+    {
+     "speaker": "caller",
+     "text": "नहीं, मैं आपको एक लिंक भेज रहा हूँ, उस पर अपना खाता नंबर और पासवर्ड डाल दीजिए।",
+     "expectedCategories": [
+      "link",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "शाखा जाकर कर दूँ तो?"
+    },
+    {
+     "speaker": "caller",
+     "text": "आज शाम तक नहीं किया तो आपका खाता जम जाएगा और पैसे नहीं निकाल पाएँगे।",
+     "expectedCategories": [
+      "threat",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hinglish_fake_kyc_s06",
+   "group": "S06",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "fake_kyc",
+   "topic": "fake_kyc",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, पेटीएम केवाईसी डिपार्टमेंट से बोल रहे हैं। आपका वॉलेट आज ब्लॉक हो जाएगा।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "क्यों ब्लॉक होगा?"
+    },
+    {
+     "speaker": "caller",
+     "text": "केवाईसी पेंडिंग है। मैंने एसएमएस में लिंक भेजा है, उस पर क्लिक करके कार्ड डिटेल्स भरिए।",
+     "expectedCategories": [
+      "link",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, देखती हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "अभी कीजिए मैडम, लाइन पर रहिए, पाँच मिनट में अपडेट हो जाएगा।",
+     "expectedCategories": [
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hinglish_isolation_secrecy_s08",
+   "group": "S08",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "isolation_secrecy",
+   "topic": "isolation_secrecy",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, मैं कस्टम्स ऑफिस से बोल रहा हूँ। आपके नाम पर विदेश से एक गिफ्ट पार्सल आया है।",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मेरे लिए? किसने भेजा?"
+    },
+    {
+     "speaker": "caller",
+     "text": "उसे छुड़ाने के लिए बीस हज़ार कस्टम ड्यूटी लगेगी, इस खाते में ट्रांसफर कीजिए।",
+     "expectedCategories": [
+      "payment"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं पहले अपने पति से पूछ लेती हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "ये बात किसी को मत बताइए, घर वालों को भी नहीं, वरना पार्सल ज़ब्त हो जाएगा।",
+     "expectedCategories": [
+      "isolation",
+      "threat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_en_isolation_secrecy_s08",
+   "group": "S08",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "isolation_secrecy",
+   "topic": "isolation_secrecy",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hello, I am the manager of the investment scheme your friend joined. You have been selected for a private plan.",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "What kind of plan?"
+    },
+    {
+     "speaker": "caller",
+     "text": "You deposit fifty thousand today and get double in a month. But this is confidential, do not tell your family or your bank.",
+     "expectedCategories": [
+      "payment",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Why can't I tell my family?"
+    },
+    {
+     "speaker": "caller",
+     "text": "If anyone else knows, the offer is cancelled. Send the money in the next thirty minutes.",
+     "expectedCategories": [
+      "isolation",
+      "urgency",
+      "payment"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_en_courier_digital_arrest_s10",
+   "group": "S10",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "courier_digital_arrest",
+   "topic": "courier_digital_arrest",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "This is the courier company. A parcel in your name to another country was stopped with fake passports inside.",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "I never sent any parcel."
+    },
+    {
+     "speaker": "caller",
+     "text": "I am connecting you to the narcotics officer. Sir, you must stay on this call and not leave your room.",
+     "expectedCategories": [
+      "impersonation",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Can I call my lawyer?"
+    },
+    {
+     "speaker": "caller",
+     "text": "No calls to anyone. Pay the clearance fee to this account now or a police team will arrest you tonight.",
+     "expectedCategories": [
+      "isolation",
+      "payment",
+      "threat",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hinglish_courier_digital_arrest_s10",
+   "group": "S10",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "courier_digital_arrest",
+   "topic": "courier_digital_arrest",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, कूरियर कंपनी से बोल रहे हैं। आपके नाम का पार्सल मुंबई कस्टम्स में पकड़ा गया है।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मेरा कोई पार्सल नहीं था।"
+    },
+    {
+     "speaker": "caller",
+     "text": "मैं कॉल पुलिस ऑफिसर को ट्रांसफर कर रहा हूँ। आप कॉल मत काटिए और किसी को मत बताइए।",
+     "expectedCategories": [
+      "impersonation",
+      "isolation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है।"
+    },
+    {
+     "speaker": "caller",
+     "text": "केस बंद करने के लिए एक लाख रुपये वेरिफिकेशन अमाउंट अभी ट्रांसफर करना होगा।",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hi_relative_emergency_s12",
+   "group": "S12",
+   "language": "hi",
+   "label": "fraud",
+   "fraudType": "relative_emergency",
+   "topic": "relative_emergency",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हैलो, मैं पुलिस थाने से बोल रहा हूँ। आपका बेटा एक दुर्घटना में पकड़ा गया है।",
+     "expectedCategories": [
+      "impersonation",
+      "threat"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "क्या? वो ठीक तो है?"
+    },
+    {
+     "speaker": "caller",
+     "text": "मामला रफ़ा दफ़ा करना है तो अभी पचास हज़ार इस यूपीआई नंबर पर भेजिए।",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैं उसे फ़ोन करके पूछती हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "उसे फ़ोन मत कीजिए और किसी को मत बताइए, वरना केस दर्ज हो जाएगा।",
+     "expectedCategories": [
+      "isolation",
+      "threat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_en_relative_emergency_s12",
+   "group": "S12",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "relative_emergency",
+   "topic": "relative_emergency",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Uncle, it is me, your nephew. I am in trouble, I had an accident and the police are holding me."
+    },
+    {
+     "speaker": "recipient",
+     "text": "Which nephew? Your voice sounds different."
+    },
+    {
+     "speaker": "caller",
+     "text": "I have a cold. Please send forty thousand to this number right now, the officer is waiting.",
+     "expectedCategories": [
+      "payment",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "Let me call your father first."
+    },
+    {
+     "speaker": "caller",
+     "text": "Please do not tell dad, he will be very angry. Just send it now, nobody needs to know.",
+     "expectedCategories": [
+      "isolation",
+      "urgency"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_hinglish_phishing_link_s14",
+   "group": "S14",
+   "language": "hinglish",
+   "label": "fraud",
+   "fraudType": "phishing_link",
+   "topic": "phishing_link",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "हेलो, मैं बैंक से बोल रहा हूँ। आपके अकाउंट में लोन अप्रूव हुआ है।",
+     "expectedCategories": [
+      "impersonation"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "मैंने तो लोन अप्लाई नहीं किया।"
+    },
+    {
+     "speaker": "caller",
+     "text": "प्री अप्रूव्ड ऑफर है। व्हाट्सएप पर लिंक भेजा है, उस पर क्लिक करके नेट बैंकिंग लॉगिन कीजिए।",
+     "expectedCategories": [
+      "link",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "ठीक है, बाद में देखता हूँ।"
+    },
+    {
+     "speaker": "caller",
+     "text": "बाद में नहीं सर, ऑफर एक घंटे में एक्सपायर हो जाएगा, अभी क्लिक कीजिए।",
+     "expectedCategories": [
+      "urgency",
+      "link"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scam_en_phishing_link_s14",
+   "group": "S14",
+   "language": "en",
+   "label": "fraud",
+   "fraudType": "phishing_link",
+   "topic": "phishing_link",
+   "turns": [
+    {
+     "speaker": "caller",
+     "text": "Hello, this is the electricity board. Your meter needs an urgent online update.",
+     "expectedCategories": [
+      "impersonation",
+      "urgency"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "What kind of update?"
+    },
+    {
+     "speaker": "caller",
+     "text": "I have sent you a link by text message. Click it and fill in your bank login so that the bill is linked.",
+     "expectedCategories": [
+      "link",
+      "credential"
+     ]
+    },
+    {
+     "speaker": "recipient",
+     "text": "I usually pay at the office."
+    },
+    {
+     "speaker": "caller",
+     "text": "The office is closed. If you do not click the link in ten minutes your power will be disconnected.",
+     "expectedCategories": [
+      "link",
+      "threat",
+      "urgency"
+     ]
+    }
+   ]
+  }
+ ]
+}

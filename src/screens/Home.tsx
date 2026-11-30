@@ -34,8 +34,8 @@ export function Home({ onStart, onSettings }: { onStart: () => void; onSettings:
 
       <Button size="lg" icon={Play} onClick={onStart} className="w-full">{t('startProtection')}</Button>
       <VoiceCommand allowed={['start']} onCommand={onStart} hint={t('voiceHintHome')} onChangeLanguage={onSettings} />
-      <p className="flex items-start justify-center gap-2 text-center text-ink-soft">
-        <Lock aria-hidden className="mt-1 size-5 shrink-0" /> <span>{t('privacyShort')} {t('homeDemoNote')}</span>
+      <p className="flex items-start justify-center gap-2 text-center text-sm text-ink-soft">
+        <Lock aria-hidden className="mt-0.5 size-4 shrink-0" /> <span>{t('privacyShort')} {t('homeDemoNote')}</span>
       </p>
     </Screen>
   )

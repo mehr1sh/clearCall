@@ -1,0 +1,761 @@
+{
+ "set": "regression",
+ "generatedAt": "2026-11-30T10:04:27.062Z",
+ "n": {
+  "total": 32,
+  "fraud": 24,
+  "legitimate": 8
+ },
+ "callLevel": {
+  "anyWarning": {
+   "n": 32,
+   "tp": 24,
+   "fp": 0,
+   "tn": 8,
+   "fn": 0,
+   "precision": {
+    "k": 24,
+    "n": 24,
+    "value": 1,
+    "ci": {
+     "lo": 0.8620194241710247,
+     "hi": 1
+    }
+   },
+   "recall": {
+    "k": 24,
+    "n": 24,
+    "value": 1,
+    "ci": {
+     "lo": 0.8620194241710247,
+     "hi": 1
+    }
+   },
+   "f1": 1,
+   "falsePositiveRate": {
+    "k": 0,
+    "n": 8,
+    "value": 0,
+    "ci": {
+     "lo": 0,
+     "hi": 0.3244156195108769
+    }
+   },
+   "falseNegativeRate": {
+    "k": 0,
+    "n": 24,
+    "value": 0,
+    "ci": {
+     "lo": 0,
+     "hi": 0.13798057582897535
+    }
+   },
+   "falsePositives": [],
+   "falseNegatives": []
+  },
+  "highOnly": {
+   "n": 32,
+   "tp": 22,
+   "fp": 0,
+   "tn": 8,
+   "fn": 2,
+   "precision": {
+    "k": 22,
+    "n": 22,
+    "value": 1,
+    "ci": {
+     "lo": 0.8513404742740388,
+     "hi": 1
+    }
+   },
+   "recall": {
+    "k": 22,
+    "n": 24,
+    "value": 0.9166666666666666,
+    "ci": {
+     "lo": 0.741507847985494,
+     "hi": 0.9768416721570266
+    }
+   },
+   "f1": 0.9565217391304348,
+   "falsePositiveRate": {
+    "k": 0,
+    "n": 8,
+    "value": 0,
+    "ci": {
+     "lo": 0,
+     "hi": 0.3244156195108769
+    }
+   },
+   "falseNegativeRate": {
+    "k": 2,
+    "n": 24,
+    "value": 0.08333333333333333,
+    "ci": {
+     "lo": 0.023158327842973503,
+     "hi": 0.258492152014506
+    }
+   },
+   "falsePositives": [],
+   "falseNegatives": [
+    "en_lottery_00001",
+    "hi_kidnapping_00001"
+   ]
+  }
+ },
+ "byLanguage": {
+  "en": {
+   "anyWarning": {
+    "n": 13,
+    "tp": 10,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": {
+     "k": 10,
+     "n": 10,
+     "value": 1,
+     "ci": {
+      "lo": 0.7224598312333834,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 10,
+     "n": 10,
+     "value": 1,
+     "ci": {
+      "lo": 0.7224598312333834,
+      "hi": 1
+     }
+    },
+    "f1": 1,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 3,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.5615060804490177
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 10,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.2775401687666166
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 13,
+    "tp": 9,
+    "fp": 0,
+    "tn": 3,
+    "fn": 1,
+    "precision": {
+     "k": 9,
+     "n": 9,
+     "value": 1,
+     "ci": {
+      "lo": 0.7008472464490407,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 9,
+     "n": 10,
+     "value": 0.9,
+     "ci": {
+      "lo": 0.5958436145024278,
+      "hi": 0.9821242504842788
+     }
+    },
+    "f1": 0.9473684210526316,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 3,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.5615060804490177
+     }
+    },
+    "falseNegativeRate": {
+     "k": 1,
+     "n": 10,
+     "value": 0.1,
+     "ci": {
+      "lo": 0.01787574951572113,
+      "hi": 0.4041563854975721
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": [
+     "en_lottery_00001"
+    ]
+   }
+  },
+  "hi": {
+   "anyWarning": {
+    "n": 10,
+    "tp": 7,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": {
+     "k": 7,
+     "n": 7,
+     "value": 1,
+     "ci": {
+      "lo": 0.6456611570247934,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 7,
+     "n": 7,
+     "value": 1,
+     "ci": {
+      "lo": 0.6456611570247934,
+      "hi": 1
+     }
+    },
+    "f1": 1,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 3,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.5615060804490177
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 7,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.35433884297520657
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 10,
+    "tp": 6,
+    "fp": 0,
+    "tn": 3,
+    "fn": 1,
+    "precision": {
+     "k": 6,
+     "n": 6,
+     "value": 1,
+     "ci": {
+      "lo": 0.6096569663469354,
+      "hi": 0.9999999999999999
+     }
+    },
+    "recall": {
+     "k": 6,
+     "n": 7,
+     "value": 0.8571428571428571,
+     "ci": {
+      "lo": 0.48686549668097007,
+      "hi": 0.9743210440510253
+     }
+    },
+    "f1": 0.923076923076923,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 3,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.5615060804490177
+     }
+    },
+    "falseNegativeRate": {
+     "k": 1,
+     "n": 7,
+     "value": 0.14285714285714285,
+     "ci": {
+      "lo": 0.02567895594897479,
+      "hi": 0.51313450331903
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": [
+     "hi_kidnapping_00001"
+    ]
+   }
+  },
+  "hinglish": {
+   "anyWarning": {
+    "n": 9,
+    "tp": 7,
+    "fp": 0,
+    "tn": 2,
+    "fn": 0,
+    "precision": {
+     "k": 7,
+     "n": 7,
+     "value": 1,
+     "ci": {
+      "lo": 0.6456611570247934,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 7,
+     "n": 7,
+     "value": 1,
+     "ci": {
+      "lo": 0.6456611570247934,
+      "hi": 1
+     }
+    },
+    "f1": 1,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 2,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.6576280471103807
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 7,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.35433884297520657
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": []
+   },
+   "highOnly": {
+    "n": 9,
+    "tp": 7,
+    "fp": 0,
+    "tn": 2,
+    "fn": 0,
+    "precision": {
+     "k": 7,
+     "n": 7,
+     "value": 1,
+     "ci": {
+      "lo": 0.6456611570247934,
+      "hi": 1
+     }
+    },
+    "recall": {
+     "k": 7,
+     "n": 7,
+     "value": 1,
+     "ci": {
+      "lo": 0.6456611570247934,
+      "hi": 1
+     }
+    },
+    "f1": 1,
+    "falsePositiveRate": {
+     "k": 0,
+     "n": 2,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.6576280471103807
+     }
+    },
+    "falseNegativeRate": {
+     "k": 0,
+     "n": 7,
+     "value": 0,
+     "ci": {
+      "lo": 0,
+      "hi": 0.35433884297520657
+     }
+    },
+    "falsePositives": [],
+    "falseNegatives": []
+   }
+  }
+ },
+ "byFraudType": {
+  "bank": {
+   "n": 4,
+   "high": 4,
+   "caution": 0,
+   "none": 0
+  },
+  "customer_service": {
+   "n": 4,
+   "high": 4,
+   "caution": 0,
+   "none": 0
+  },
+  "identity_theft": {
+   "n": 3,
+   "high": 3,
+   "caution": 0,
+   "none": 0
+  },
+  "investment": {
+   "n": 4,
+   "high": 4,
+   "caution": 0,
+   "none": 0
+  },
+  "kidnapping": {
+   "n": 3,
+   "high": 2,
+   "caution": 1,
+   "none": 0
+  },
+  "lottery": {
+   "n": 3,
+   "high": 2,
+   "caution": 1,
+   "none": 0
+  },
+  "phishing": {
+   "n": 3,
+   "high": 3,
+   "caution": 0,
+   "none": 0
+  },
+  "legitimate": {
+   "n": 8,
+   "high": 0,
+   "caution": 0,
+   "none": 8
+  }
+ },
+ "eventLevel": {
+  "samples": 8,
+  "refEvents": 0,
+  "matched": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "ci": {
+    "lo": null,
+    "hi": null
+   }
+  },
+  "predEvents": 0,
+  "precision": {
+   "k": 0,
+   "n": 0,
+   "value": null,
+   "ci": {
+    "lo": null,
+    "hi": null
+   }
+  },
+  "perCategory": {
+   "impersonation": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "threat": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "urgency": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "isolation": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "credential": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "payment": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "remoteAccess": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "link": {
+    "recall": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    },
+    "precision": {
+     "k": 0,
+     "n": 0,
+     "value": null,
+     "ci": {
+      "lo": null,
+      "hi": null
+     }
+    }
+   }
+  },
+  "confusion": {}
+ },
+ "asr": {
+  "perLanguage": {
+   "hi": {
+    "samples": 3,
+    "wer": {
+     "errors": 23,
+     "length": 166,
+     "rate": 0.13855421686746988
+    },
+    "cer": {
+     "errors": 40,
+     "length": 566,
+     "rate": 0.0706713780918728
+    }
+   },
+   "hinglish": {
+    "samples": 2,
+    "wer": {
+     "errors": 15,
+     "length": 100,
+     "rate": 0.15
+    },
+    "cer": {
+     "errors": 32,
+     "length": 328,
+     "rate": 0.0975609756097561
+    }
+   },
+   "en": {
+    "samples": 3,
+    "wer": {
+     "errors": 22,
+     "length": 160,
+     "rate": 0.1375
+    },
+    "cer": {
+     "errors": 43,
+     "length": 650,
+     "rate": 0.06615384615384616
+    }
+   }
+  },
+  "perSample": [
+   {
+    "id": "legit_hi_bank_debit",
+    "language": "hi",
+    "wer": 0.09333333333333334,
+    "cer": 0.04365079365079365
+   },
+   {
+    "id": "legit_hi_branch_update",
+    "language": "hi",
+    "wer": 0.22,
+    "cer": 0.12571428571428572
+   },
+   {
+    "id": "legit_hinglish_upi_help",
+    "language": "hinglish",
+    "wer": 0.11864406779661017,
+    "cer": 0.05102040816326531
+   },
+   {
+    "id": "legit_hi_family_fees",
+    "language": "hi",
+    "wer": 0.12195121951219512,
+    "cer": 0.050359712230215826
+   },
+   {
+    "id": "legit_en_appointment",
+    "language": "en",
+    "wer": 0.09803921568627451,
+    "cer": 0.02553191489361702
+   },
+   {
+    "id": "legit_en_family_bill",
+    "language": "en",
+    "wer": 0.14285714285714285,
+    "cer": 0.06321839080459771
+   },
+   {
+    "id": "legit_en_bank_callback",
+    "language": "en",
+    "wer": 0.16666666666666666,
+    "cer": 0.1078838174273859
+   },
+   {
+    "id": "legit_hinglish_delivery",
+    "language": "hinglish",
+    "wer": 0.1951219512195122,
+    "cer": 0.16666666666666666
+   }
+  ]
+ },
+ "diarization": {
+  "samples": 8,
+  "wordAccuracy": {
+   "k": 294,
+   "n": 416,
+   "value": 0.7067307692307693,
+   "ci": {
+    "lo": 0.6612495561997248,
+    "hi": 0.7484287605749828
+   }
+  },
+  "unknownWordRate": {
+   "k": 14,
+   "n": 419,
+   "value": 0.03341288782816229,
+   "ci": {
+    "lo": 0.02000569960445228,
+    "hi": 0.05529814940188957
+   }
+  },
+  "der": {
+   "value": 0.38829525915008595,
+   "refFrames": 16284
+  },
+  "roleAccuracy": null
+ },
+ "timing": {
+  "recordings": 32,
+  "audioSeconds": 1782.78,
+  "wallSeconds": 165.074,
+  "rtf": 0.09259358978673758,
+  "stageSeconds": {
+   "preparing": 37.899,
+   "transcribing": 65.068,
+   "understanding": 55.206,
+   "evaluating": 0.112
+  }
+ }
+}

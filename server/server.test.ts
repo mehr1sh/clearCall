@@ -23,6 +23,8 @@ const tone = (file: string, extra: string[] = [], secs = 3) => {
 // Fake model service: lets the API pipeline run end to end without the real models.
 let fake: Server
 let fakeMode: 'ok' | 'not_ready' = 'ok'
+let diarMode: 'ok' | 'error' = 'ok'
+let fakePort = 0
 const words = [
   { word: 'This', start: 0.2, end: 0.4 }, { word: 'is', start: 0.4, end: 0.5 }, { word: 'the', start: 0.5, end: 0.6 }, { word: 'police.', start: 0.6, end: 1.0 },
   { word: 'Tell', start: 1.8, end: 2.0 }, { word: 'me', start: 2.0, end: 2.1 }, { word: 'the', start: 2.1, end: 2.2 }, { word: 'OTP.', start: 2.2, end: 2.6 },
@@ -37,7 +39,11 @@ beforeAll(async () => {
       if (fakeMode === 'not_ready' && req.url !== '/health') { res.statusCode = 503; res.end(JSON.stringify({ detail: 'SraVaani is not loaded' })); return }
       if (req.url === '/health') res.end(JSON.stringify({ asr: { id: 'ARTPARK-IISc/SraVaani-1.0', device: 'cpu', loaded: true }, classifier: { id: 'LatentAILabs/yama-indic', device: 'cpu', loaded: true }, cuda: { available: false } }))
       else if (req.url === '/transcribe') res.end(JSON.stringify({ text: words.map((w) => w.word).join(' '), words, chunks: [{ start: 0, end: 3 }], device: 'cpu', elapsedMs: 5, timestampSource: 'model-word-timestamps' }))
-      else if (req.url === '/classify') {
+      else if (req.url === '/diarize') {
+        if (diarMode === 'error') { res.statusCode = 500; res.end('{}'); return }
+        const turns = [{ speakerId: 'SPEAKER_00', start: 0.1, end: 1.2 }, { speakerId: 'SPEAKER_01', start: 1.6, end: 2.8 }]
+        res.end(JSON.stringify({ turns, exclusiveTurns: turns, overlaps: [], speakers: ['SPEAKER_00', 'SPEAKER_01'], device: 'cpu', elapsedMs: 4, peakVramMB: null }))
+      } else if (req.url === '/classify') {
         const { items } = JSON.parse(body) as { items: { id: string; text: string }[] }
         const z = { impersonation: 0, threat: 0, urgency: 0, isolation: 0, credential: 0, payment: 0, remoteAccess: 0, link: 0, verification: 0, refusal: 0 }
         res.end(JSON.stringify({ device: 'cpu', elapsedMs: 3, results: items.map((i) => ({ id: i.id, scores: { ...z, impersonation: /police/.test(i.text) ? 0.95 : 0.05, credential: /OTP/.test(i.text) ? 0.96 : 0.03 } })) }))
@@ -46,6 +52,7 @@ beforeAll(async () => {
   })
   await new Promise<void>((r) => fake.listen(0, '127.0.0.1', () => r()))
   const port = (fake.address() as { port: number }).port
+  fakePort = port
   const { config } = await import('./config')
   config.mlUrl = `http://127.0.0.1:${port}`
 })
@@ -225,5 +232,97 @@ describe('API sessions (fake model service)', async () => {
     expect(list.samples.map((s: { id: string }) => s.id)).toEqual(['ok'])
     const r = await app.inject({ method: 'POST', url: '/api/sessions', payload: { sampleId: 'evil' } })
     expect(r.statusCode).toBe(404)
+  })
+})
+
+describe('contract v2: speakers, diarization fallback and role selection (fake services)', async () => {
+  let app: FastifyInstance
+  const { buildApp } = await import('./index')
+  const { initTmpRoot } = await import('./sessions/session-manager')
+  const { config } = await import('./config')
+  const { parseAnalysisResult } = await import('../src/analysis/schema')
+  beforeAll(async () => { await initTmpRoot(); app = await buildApp() })
+  afterAll(async () => { await app?.close(); config.diarizeUrl = '' })
+
+  const upload = async () => {
+    const data = readFileSync(path.join(tmp, 'a.mp3'))
+    const boundary = '----v2' + Date.now()
+    const body = Buffer.concat([
+      Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="call.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n`),
+      data,
+      Buffer.from(`\r\n--${boundary}--\r\n`),
+    ])
+    const res = await app.inject({ method: 'POST', url: '/api/sessions', body, headers: { 'content-type': `multipart/form-data; boundary=${boundary}` } })
+    const { sessionId, token } = res.json() as { sessionId: string; token: string }
+    for (let i = 0; i < 100; i++) {
+      const st = (await app.inject({ url: `/api/sessions/${sessionId}/status`, headers: { 'x-session-token': token } })).json()
+      if (st.state === 'done' || st.state === 'error') break
+      await new Promise((r) => setTimeout(r, 50))
+    }
+    const r = (await app.inject({ url: `/api/sessions/${sessionId}/results`, headers: { 'x-session-token': token } })).json() as AnalysisResult
+    return { sessionId, token, r }
+  }
+  const setRole = (id: string, token: string, payload: unknown) =>
+    app.inject({ method: 'POST', url: `/api/sessions/${id}/speakers`, headers: { 'x-session-token': token, 'content-type': 'application/json' }, payload: JSON.stringify(payload) })
+
+  it('returns a valid v2 result with unknown speakers when diarization is disabled', async () => {
+    config.diarizeUrl = ''
+    const { r } = await upload()
+    expect(() => parseAnalysisResult(r)).not.toThrow()
+    expect(r.contractVersion).toBe('2.0.0')
+    expect(r.diarization.status).toBe('skipped')
+    expect(r.speakers).toEqual([])
+    expect(r.transcript.segments.every((s) => s.speakerId === null && s.speakerRole === 'unknown')).toBe(true)
+    const ids = new Set(r.evidence.map((e) => e.id))
+    expect(r.warnings.length).toBeGreaterThan(0)
+    for (const w of r.warnings) {
+      expect(w.evidenceIds.every((id) => ids.has(id))).toBe(true)
+      expect(w.attribution).toBe('unknown')
+    }
+    expect(r.policy.version).toMatch(/^2\./)
+  })
+
+  it('keeps analysing when the diarization service is unreachable or fails', async () => {
+    config.diarizeUrl = 'http://127.0.0.1:9' // nothing listens here
+    const a = await upload()
+    expect(a.r.diarization.status).toBe('unavailable')
+    expect(a.r.warnings.at(-1)?.riskLevel).toBe('high')
+    config.diarizeUrl = `http://127.0.0.1:${fakePort}`
+    diarMode = 'error'
+    const b = await upload()
+    expect(b.r.diarization.status).toBe('failed')
+    expect(b.r.warnings.at(-1)?.riskLevel).toBe('high')
+    diarMode = 'ok'
+  })
+
+  it('aligns diarized speakers to segments without inventing roles, and lets the user mark the caller', async () => {
+    config.diarizeUrl = `http://127.0.0.1:${fakePort}`
+    const { sessionId, token, r } = await upload()
+    expect(r.diarization.status).toBe('ok')
+    expect(r.speakers.map((s) => [s.speakerId, s.index, s.role, s.roleSource])).toEqual([
+      ['SPEAKER_00', 1, 'unknown', 'unknown'],
+      ['SPEAKER_01', 2, 'unknown', 'unknown'],
+    ])
+    expect(r.transcript.segments.map((s) => s.speakerId)).toEqual(['SPEAKER_00', 'SPEAKER_01'])
+    expect(r.warnings.every((w) => w.attribution === 'unknown')).toBe(true)
+
+    expect((await setRole(sessionId, token, { speakerId: 'SPEAKER_01', role: 'boss' })).statusCode).toBe(400)
+    expect((await setRole(sessionId, token, { speakerId: 'SPEAKER_09', role: 'caller' })).statusCode).toBe(404)
+    expect((await setRole(sessionId, 'wrong', { speakerId: 'SPEAKER_01', role: 'caller' })).statusCode).toBe(404)
+
+    const asCaller = (await setRole(sessionId, token, { speakerId: 'SPEAKER_01', role: 'caller' })).json() as AnalysisResult
+    expect(() => parseAnalysisResult(asCaller)).not.toThrow()
+    expect(asCaller.speakers.find((s) => s.speakerId === 'SPEAKER_01')).toMatchObject({ role: 'caller', roleSource: 'user_selected' })
+    const otp = asCaller.warnings.find((w) => w.categories.includes('credential'))
+    expect(otp?.riskLevel).toBe('high')
+    expect(asCaller.evidence.find((e) => e.category === 'credential')).toMatchObject({ speakerId: 'SPEAKER_01', speakerRole: 'caller', polarity: 'positive' })
+
+    // The same words spoken by the recipient are not a caller's request.
+    const asRecipient = (await setRole(sessionId, token, { speakerId: 'SPEAKER_01', role: 'recipient' })).json() as AnalysisResult
+    expect(asRecipient.evidence.filter((e) => e.category === 'credential' && e.polarity === 'positive')).toEqual([])
+    expect(asRecipient.warnings.some((w) => w.categories.includes('credential'))).toBe(false)
+
+    const reset = (await setRole(sessionId, token, { speakerId: 'SPEAKER_01', role: 'unknown' })).json() as AnalysisResult
+    expect(reset.speakers.every((s) => s.role === 'unknown' && s.roleSource === 'unknown')).toBe(true)
   })
 })

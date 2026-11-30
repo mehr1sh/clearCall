@@ -88,14 +88,14 @@ export function Processing({ source, language, onDone, onCancel }: {
   return (
     <Screen title={t('processingTitle')}>
       <p className="text-lg text-ink-soft">{t('processingBody')}</p>
-      <ol aria-label={t('processingTitle')} className="flex flex-col gap-2" aria-live="polite">
+      <ol aria-label={t('processingTitle')} className="flex flex-col rounded-3xl border border-line bg-surface px-4 py-2" aria-live="polite">
         {STAGES.map((s, i) => {
           const done = i < current
           const active = i === current && !error
           const failed = i === current && Boolean(error)
           return (
             <li key={s} aria-current={active ? 'step' : undefined}
-              className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${active ? 'border-teal bg-teal-soft' : failed ? 'border-danger-line bg-danger-soft' : 'border-line bg-surface'}`}>
+              className={`flex min-h-12 items-center gap-3 py-2 ${failed ? 'text-danger-ink' : ''}`}>
               {done ? <CheckCircle2 aria-hidden className="size-6 shrink-0 text-teal" />
                 : active ? <Loader2 aria-hidden className="size-6 shrink-0 animate-spin text-teal" />
                 : failed ? <AlertTriangle aria-hidden className="size-6 shrink-0 text-danger-ink" />
@@ -115,6 +115,7 @@ export function Processing({ source, language, onDone, onCancel }: {
       <div className="mt-auto flex flex-col gap-3">
         {error && <Button onClick={() => setAttempt((a) => a + 1)}>{t('tryAgain')}</Button>}
         <Button variant="secondary" icon={X} onClick={onCancel}>{t('cancel')}</Button>
+        <p className="text-center text-sm text-ink-soft">{t('cancelNote')}</p>
       </div>
     </Screen>
   )
