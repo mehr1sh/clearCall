@@ -196,9 +196,14 @@ Problems these checks found and fixed:
 - **No FraudAlign-MCS reference data:** access is pending, so there is no fraud-side WER or per-category scoring.
 - **No real phone-line audio:** no 8 kHz narrowband, noise or overlapping speech.
 - **No ASR or classification on Tamil, Telugu, Bengali, Marathi, Kannada or Malayalam audio.**
-- **Docker images:** see section 6.
 - **No Android device testing** (as before).
 
 ## 6. Docker
 
-See the commands in README.md. Results of the build and run are recorded below.
+| Check | Result |
+|---|---|
+| `docker compose build` (web, api, ml with CPU PyTorch) | All 3 images built |
+| `docker compose up -d` | `/api/health`: backend ok, FFmpeg ok, SraVaani **loaded on cpu** (1.4 s), Yama **loaded on cpu** (4.0 s) |
+| SPA fallback | `GET /some/route` → 200 |
+| Real analysis through nginx → api → ml (`hinglish_bank_00001`) | Same 3 High Risk warnings at 18.84 s, 22.66 s and 64.3 s as the native GPU run. Stage times: preparing 0.7 s, transcribing 2.2 s, understanding 19.4 s (Yama on CPU). 22 s wall time. DELETE → 204 |
+| GPU compose override (`docker-compose.gpu.yml`) | **Not run:** the NVIDIA Container Toolkit is not installed on this machine. The native GPU path above was tested instead |
